@@ -73,10 +73,10 @@ class MechanicalOnOffThermostat(Thermostat):
         config["properties"] = config.get(
             "properties", MechanicalOnOffThermostat_template["properties"],
         )
-        params = config.pop("params", {})
+        params = config.get("params", {})
         if isinstance(params, dict):
             kwargs = {**params, **kwargs}
-        super().__init__(**config, **kwargs)
+        super().__init__(config=config, **kwargs)
         self.temperature = self["temperature_sensor"].observedProperty  # type: ignore
 
 
@@ -112,10 +112,10 @@ class MechanicalModulatingThermostat(Thermostat):
         config["properties"] = config.get(
             "properties", MechanicalModulatingThermostat_template["properties"],
         )
-        params = config.pop("params", {})
+        params = config.get("params", {})
         if isinstance(params, dict):
             kwargs = {**params, **kwargs}
-        super().__init__(**config, **kwargs)
+        super().__init__(config=config, **kwargs)
 
 
 NetworkThermostat_template = {
@@ -146,10 +146,10 @@ class NetworkThermostat(Thermostat):
         config["properties"] = config.get(
             "properties", NetworkThermostat_template["properties"],
         )
-        params = config.pop("params", {})
+        params = config.get("params", {})
         if isinstance(params, dict):
             kwargs = {**params, **kwargs}
-        super().__init__(**config, **kwargs)
+        super().__init__(config=config, **kwargs)
 
 
 NetworkRoomSensor_template = {
@@ -178,10 +178,10 @@ class NetworkRoomSensor(Equipment):
         config["properties"] = config.get(
             "properties", NetworkRoomSensor_template["properties"],
         )
-        params = config.pop("params", {})
+        params = config.get("params", {})
         if isinstance(params, dict):
             kwargs = {**params, **kwargs}
-        super().__init__(**config, **kwargs)
+        super().__init__(config=config, **kwargs)
 
 
 HighStaticPressureStat_template = {
@@ -204,10 +204,10 @@ class HighStaticPressureStat(Pressurestat):
         config["properties"] = config.get(
             "properties", HighStaticPressureStat_template["properties"],
         )
-        params = config.pop("params", {})
+        params = config.get("params", {})
         if isinstance(params, dict):
             kwargs = {**params, **kwargs}
-        super().__init__(**config, **kwargs)
+        super().__init__(config=config, **kwargs)
 
 
 flowswitch_template = {
@@ -231,9 +231,9 @@ class FlowSwitch(Equipment):
         config["properties"] = config.get(
             "properties", flowswitch_template["properties"],
         )
-        params = config.pop("params", {})
+        params = config.get("params", {})
         if isinstance(params, dict):
             kwargs = {**params, **kwargs}
-        super().__init__(**config, **kwargs)
+        super().__init__(config=config, **kwargs)
 
 

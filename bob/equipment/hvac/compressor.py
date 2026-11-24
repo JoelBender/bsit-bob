@@ -50,7 +50,7 @@ class AirCompressor(Compressor):
             "properties", compressor_template["properties"],
         )
         kwargs = {**config.get("params", {}), **kwargs}  # type: ignore[dict-item]
-        super().__init__(**config, **kwargs)  # type: ignore[misc]
+        super().__init__(config=config, **kwargs)
 
 
 class RefrigerationGasCompressor(Compressor):
@@ -72,7 +72,7 @@ class RefrigerationGasCompressor(Compressor):
             "properties", compressor_template["properties"],
         )
         kwargs = {**config.get("params", {}), **kwargs}  # type: ignore[dict-item]
-        super().__init__(**config, **kwargs)  # type: ignore[misc]
+        super().__init__(config=config, **kwargs)
         self.dischargePort.paired_to(self.returnPort)  # type: ignore
 
     def set_gas_type(self, gas: Refrigerant):

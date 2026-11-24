@@ -44,4 +44,4 @@ class ParticleCounter(Equipment):
             "properties", particlecounter_template["properties"],
         )
         kwargs = {**config.get("params", {}), **kwargs}  # type: ignore[dict-item]
-        super().__init__(**config, **kwargs)  # type: ignore[misc]
+        super().__init__(config=config, **kwargs)

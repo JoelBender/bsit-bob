@@ -40,5 +40,5 @@ class SCR(Equipment):
     def __init__(self, config: dict = SCR_template, **kwargs):
         config["properties"] = config.get("properties", SCR_template["properties"])
         kwargs = {**config.get("params", {}), **kwargs}
-        super().__init__(**config, **kwargs)  # type: ignore[misc]
+        super().__init__(config=config, **kwargs)
         self.electricalOutlet.paired_to(self.electricalInlet)  # type: ignore[attr-defined]
