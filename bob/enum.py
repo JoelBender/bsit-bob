@@ -254,6 +254,9 @@ Water.Steam = Steam = Water("Steam")
 # Light
 Light.Visible = Light("Visible")
 Light.Infrared = Light("Infrared")
+# signals carried by infrared light, such as over optical fiber
+Light.Infrared.Signal = InfraredSignal = Light.Infrared("Signal")
+InfraredSignal.FiberEthernet = InfraredSignal("FiberEthernet")
 Light.Ultraviolet = Light("Ultraviolet")
 Occupant = Medium("Occupant")
 
