@@ -92,22 +92,6 @@ class Setpoint(Property):
 INCLUDE_INVERSE: Any
 SCRATCH: Any
 
-# Missing system connection points
-class InletSystemConnectionPoint(ConnectionPoint):
-    def __init__(self, **kwargs: Any) -> None: ...
-
-class OutletSystemConnectionPoint(ConnectionPoint):
-    def __init__(self, **kwargs: Any) -> None: ...
-
-class ZoneConnectionPoint(ConnectionPoint):
-    def __init__(self, **kwargs: Any) -> None: ...
-
-class InletZoneConnectionPoint(ZoneConnectionPoint):
-    def __init__(self, **kwargs: Any) -> None: ...
-
-class OutletZoneConnectionPoint(ZoneConnectionPoint):
-    def __init__(self, **kwargs: Any) -> None: ...
-
 # Container and Equipment classes
 class Container(Node):
     def __init__(self, **kwargs: Any) -> None: ...

@@ -5,11 +5,8 @@ from ..core import (
     Connection,
     ConnectionPoint,
     InletConnectionPoint,
-    InletZoneConnectionPoint,
     Medium,
     OutletConnectionPoint,
-    OutletZoneConnectionPoint,
-    ZoneConnectionPoint,
 )
 from ..enum import Air
 from .pipe import Pipe
@@ -46,19 +43,6 @@ class AirOutletConnectionPoint(AirConnectionPoint, OutletConnectionPoint):
 
 class AirBidirectionalConnectionPoint(AirConnectionPoint, BidirectionalConnectionPoint):
     _class_iri = S223.BidirectionalConnectionPoint
-
-
-class AirZoneConnectionPoint(ZoneConnectionPoint):
-    hasMedium: Medium = Air
-    _class_iri = BOB.ZoneConnectionPoint
-
-
-class AirInletZoneConnectionPoint(AirZoneConnectionPoint, InletZoneConnectionPoint):
-    _class_iri = BOB.InletZoneConnectionPoint
-
-
-class AirOutletZoneConnectionPoint(AirZoneConnectionPoint, OutletZoneConnectionPoint):
-    _class_iri = BOB.OutletZoneConnectionPoint
 
 
 class CompressedAirConnection(Pipe):

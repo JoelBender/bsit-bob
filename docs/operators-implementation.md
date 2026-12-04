@@ -77,22 +77,7 @@ This page is generated from the codebase. It lists operator overloads (dunder me
 - __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
 - __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
 - __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.connections.air.AirInletZoneConnectionPoint
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
 ## bob.connections.air.AirOutletConnectionPoint
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.connections.air.AirOutletZoneConnectionPoint
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.connections.air.AirZoneConnectionPoint
 - __gt__(self, value, /)  —  Return self>value.
 - __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
 - __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
@@ -2007,17 +1992,7 @@ This page is generated from the codebase. It lists operator overloads (dunder me
 - __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
 - __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
 - __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.connections.light.LightInletZoneConnectionPoint
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
 ## bob.connections.light.LightOutletConnectionPoint
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.connections.light.LightOutletZoneConnectionPoint
 - __gt__(self, value, /)  —  Return self>value.
 - __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
 - __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
@@ -2037,27 +2012,7 @@ This page is generated from the codebase. It lists operator overloads (dunder me
 - __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
 - __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
 - __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.connections.light.LightVisibleInletZoneConnectionPoint
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
 ## bob.connections.light.LightVisibleOutletConnectionPoint
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.connections.light.LightVisibleOutletZoneConnectionPoint
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.connections.light.LightVisibleZoneConnectionPoint
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.connections.light.LightZoneConnectionPoint
 - __gt__(self, value, /)  —  Return self>value.
 - __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
 - __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
@@ -2377,22 +2332,7 @@ This page is generated from the codebase. It lists operator overloads (dunder me
 - __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
 - __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
 - __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.connections.occupancy.OccupancyInletZoneConnectionPoint
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
 ## bob.connections.occupancy.OccupancyOutletConnectionPoint
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.connections.occupancy.OccupancyOutletZoneConnectionPoint
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.connections.occupancy.OccupancyZoneConnectionPoint
 - __gt__(self, value, /)  —  Return self>value.
 - __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
 - __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
@@ -2429,11 +2369,6 @@ This page is generated from the codebase. It lists operator overloads (dunder me
 - __matmul__(self, other: 'Any') -> 'Any'  —  Add an external reference to the node property @ ref
 - __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
 ## bob.core.BidirectionalConnectionPoint
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.core.BidirectionalZoneConnectionPoint
 - __gt__(self, value, /)  —  Return self>value.
 - __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
 - __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
@@ -2523,11 +2458,6 @@ This page is generated from the codebase. It lists operator overloads (dunder me
 - __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
 - __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
 - __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.core.InletZoneConnectionPoint
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
 ## bob.core.Junction
 - __gt__(self, value, /)  —  Return self>value.
 - __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
@@ -2553,11 +2483,6 @@ This page is generated from the codebase. It lists operator overloads (dunder me
 ## bob.core.OptionalConnectionPoint
 - __gt__(self, value, /)  —  Return self>value.
 ## bob.core.OutletConnectionPoint
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.core.OutletZoneConnectionPoint
 - __gt__(self, value, /)  —  Return self>value.
 - __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
 - __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
@@ -2616,11 +2541,6 @@ This page is generated from the codebase. It lists operator overloads (dunder me
 - __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
 ## bob.core.Zone
 - __gt__(self, other: 'Node') -> 'Node'  —  This node contains some other node.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.core.ZoneConnectionPoint
-- __gt__(self, value, /)  —  Return self>value.
 - __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
 - __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
 - __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
