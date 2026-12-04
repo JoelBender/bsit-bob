@@ -99,7 +99,9 @@ from bob.equipment.hvac.boiler import Boiler
 from bob.equipment.hvac.chilledbeam import ChilledBeam
 from bob.equipment.hvac.chiller import Chiller
 from bob.equipment.hvac.coil import (
+    ChilledWaterCoil,
     Coil,
+    CoolingCoil,
     DXCoolingCoil,
     ElectricalHeatingCoil,
     HotWaterCoil,
@@ -226,6 +228,7 @@ SAME_NAMED = [
     row(ConcentrationSensor, S223.ConcentrationSensor),
     row(Connection, S223.Connection),
     row(Controller, S223.Controller),
+    row(CoolingCoil, S223.CoolingCoil),
     row(CoolingTower, S223.CoolingTower),
     row(CopyMachine, S223.CopyMachine),
     row(CorrelatedColorTemperatureSensor, S223.CorrelatedColorTemperatureSensor),
@@ -345,7 +348,6 @@ SAME_NAMED = [
 # s223 classes whose objects are only built by differently named classes for
 # now; these rows move to the standard names as those classes are added
 OTHER_NAMES = [
-    row(DXCoolingCoil, S223.CoolingCoil),
     row(ElectricalConnection, S223.Conductor),
     row(ElectricalHeatingCoil, S223.ElectricResistanceElement),
     row(HotWaterCoil, S223.HeatingCoil),
@@ -392,6 +394,8 @@ ANCESTORS = [
     also(CompressedAirConnection, S223.Pipe),
     also(ThreeWayValveMixing, S223.ThreeWayValve),
     also(ThreeWayValveDiverting, S223.ThreeWayValve),
+    also(DXCoolingCoil, S223.CoolingCoil),
+    also(ChilledWaterCoil, S223.CoolingCoil),
     also(
         ThreePhaseElectricalMeter,
         S223.ElectricityMeter,

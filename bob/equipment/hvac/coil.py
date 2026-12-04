@@ -80,8 +80,24 @@ class WaterCoil(Coil):
         self.waterOutlet.paired_to(self.waterInlet)  # type: ignore
 
 
-class DXCoolingCoil(Coil):
+class CoolingCoil(Coil):
+    """A coil that cools the air passing over it.  The subclasses name what
+    carries the cold, such as chilled water or refrigerant.
+    """
+
     _class_iri = S223.CoolingCoil
+
+    def __init__(self, config: dict | None = None, **kwargs):
+        super().__init__(config=config, **kwargs)
+        self += Role.Cooling  # type: ignore
+
+
+class DXCoolingCoil(CoolingCoil):
+    """A direct-expansion cooling coil, cooled by refrigerant evaporating in
+    it.
+    """
+
+    _class_iri = BOB.DXCoolingCoil
     refrigerantInlet: RefrigerantInletConnectionPoint
     refrigerantOutlet: RefrigerantOutletConnectionPoint
 
@@ -89,12 +105,13 @@ class DXCoolingCoil(Coil):
         _config = template_update({}, config)
         kwargs = {**_config.pop("params", {}), **kwargs}
         super().__init__(config=_config, **kwargs)
-        self += Role.Cooling  # type: ignore
         self.refrigerantOutlet.paired_to(self.refrigerantInlet)  # type: ignore
 
 
-class ChilledWaterCoil(Coil):
-    _class_iri = S223.CoolingCoil
+class ChilledWaterCoil(CoolingCoil):
+    """A cooling coil with chilled water flowing through it."""
+
+    _class_iri = BOB.ChilledWaterCoil
     chilledWaterInlet: ChilledWaterInletConnectionPoint
     chilledWaterOutlet: ChilledWaterOutletConnectionPoint
 
@@ -102,7 +119,6 @@ class ChilledWaterCoil(Coil):
         _config = template_update({}, config)
         kwargs = {**_config.pop("params", {}), **kwargs}
         super().__init__(config=_config, **kwargs)
-        self += Role.Cooling  # type: ignore
         self.chilledWaterOutlet.paired_to(self.chilledWaterInlet)  # type: ignore
 
 
