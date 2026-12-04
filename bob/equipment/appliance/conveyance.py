@@ -18,3 +18,14 @@ class Elevator(_ElectricalEquipment):
             "electricalInlet": ElectricalInletConnectionPoint,
         },
     }
+
+
+class Escalator(_ElectricalEquipment):
+    """A moving staircase that carries people between floors."""
+
+    _class_iri: URIRef = S223.Escalator
+    _template = {
+        "cp": {
+            "electricalInlet": ElectricalInletConnectionPoint,
+        },
+    }

@@ -49,7 +49,7 @@ from bob.equipment.appliance.computer import (
     PersonalComputer,
     ServerComputer,
 )
-from bob.equipment.appliance.conveyance import Elevator
+from bob.equipment.appliance.conveyance import Elevator, Escalator
 from bob.equipment.appliance.display import ElectronicDisplay, Monitor, Television
 from bob.equipment.appliance.kitchen import (
     CoffeeMaker,
@@ -233,6 +233,7 @@ SAME_NAMED = [
     row(EnumeratedActuatableProperty, S223.EnumeratedActuatableProperty),
     row(EnumeratedObservableProperty, S223.EnumeratedObservableProperty),
     row(Equipment, S223.Equipment),
+    row(Escalator, S223.Escalator),
     row(EthernetSwitch, S223.EthernetSwitch, with_kwargs(EthernetSwitch, ports=2, data_rate=1000)),
     row(Fan, S223.Fan),
     row(FanCoilUnit, S223.FanCoilUnit),
