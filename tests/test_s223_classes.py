@@ -73,6 +73,7 @@ from bob.equipment.hvac.heatexchanger import AirHeatExchanger, HydronicHeatExcha
 from bob.equipment.hvac.humidifier import Humidifier
 from bob.equipment.hvac.pump import Pump
 from bob.equipment.hvac.radiator import Radiator
+from bob.equipment.hvac.solar import SolarThermalCollector
 from bob.equipment.hvac.stats import Humidistat, Thermostat
 from bob.equipment.hvac.valve import ThreeWayValveMixing, TwoWayValve, Valve
 from bob.equipment.hvac.vav import SingleDuctTerminal
@@ -211,6 +212,7 @@ SAME_NAMED = [
     row(Shower, S223.Shower),
     row(SingleDuctTerminal, S223.SingleDuctTerminal),
     row(Sink, S223.Sink),
+    row(SolarThermalCollector, S223.SolarThermalCollector),
     row(System, S223.System),
     row(TemperatureSensor, S223.TemperatureSensor, with_kwargs(TemperatureSensor, ofMedium=Air)),
     row(Thermostat, S223.Thermostat),
