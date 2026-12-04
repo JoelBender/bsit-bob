@@ -7,14 +7,9 @@ from bob.core import (
     Medium,
     Substance,
     bind_model_namespace,
-    data_graph,
-    dump,
-    schema_graph,
 )
 from bob.enum import CO2, O2, Air, Argon, Constituent, Fluid, Nitrogen
 from bob.sensor.gas import CO2Sensor
-
-from .header import ttl_test_header
 
 model_name = Path(__file__).stem
 _namespace = bind_model_namespace("ex", f"urn:ex/{model_name}/")
@@ -65,10 +60,3 @@ def test_dump_test_media_model(bob_fixture):
     myair.add_constituent(Argon)
     myair.add_constituent(CO2)
     s = CO2Sensor(label="CO2 Sensor")
-    # dump the result
-    dump(
-        data_graph,
-        filename=f"tests/ttl/{model_name}.data.ttl",
-        header=ttl_test_header(model_name),
-    )
-    dump(schema_graph, filename=f"tests/ttl/{model_name}.schema.ttl")

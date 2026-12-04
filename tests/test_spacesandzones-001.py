@@ -1,10 +1,8 @@
 from pathlib import Path
 
-from bob.core import bind_model_namespace, dump
+from bob.core import bind_model_namespace
 from bob.space.hvac import HVACSpace, HVACZone
 from bob.space.physical import Building, Floor, Office, Roof
-
-from .header import ttl_test_header
 
 model_name = Path(__file__).stem
 _namespace = bind_model_namespace("ex", f"urn:ex/{model_name}/")
@@ -48,5 +46,3 @@ def test_spaceandzones(bob_fixture):
     # Here, Zone1 contains office1 and office2
     office1_hvac < zone1
     office2_hvac < zone1
-
-    dump(filename=f"tests/ttl/{model_name}.ttl", header=ttl_test_header(model_name))

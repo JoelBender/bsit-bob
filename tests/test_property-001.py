@@ -6,10 +6,7 @@ from bob.core import (
     Property,
     QuantifiableProperty,
     bind_model_namespace,
-    dump,
 )
-
-from .header import ttl_test_header
 
 model_name = Path(__file__).stem
 _namespace = bind_model_namespace("ex", f"urn:ex/{model_name}/")
@@ -37,5 +34,3 @@ def test_create_properties(bob_fixture):
         label = "test 2"
 
     p8 = TestProperty2(8)
-
-    dump(filename=f"tests/ttl/{model_name}.ttl", header=ttl_test_header(model_name))

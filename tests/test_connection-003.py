@@ -7,11 +7,8 @@ from bob.core import (
     InletConnectionPoint,
     OutletConnectionPoint,
     bind_model_namespace,
-    dump,
 )
 from bob.enum import Air
-
-from .header import ttl_test_header
 
 model_name = Path(__file__).stem
 _namespace = bind_model_namespace("ex", f"urn:ex/{model_name}/")
@@ -28,4 +25,3 @@ def test_connect_from_and_to(bob_fixture):
     c = Connection(hasMedium=Air)
     cp1 >> c
     c >> cp2
-    dump(filename=f"tests/ttl/{model_name}.ttl", header=ttl_test_header(model_name))

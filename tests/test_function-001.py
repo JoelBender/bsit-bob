@@ -1,10 +1,8 @@
 from pathlib import Path
 
-from bob.core import UNIT, Property, bind_model_namespace, dump
+from bob.core import UNIT, Property, bind_model_namespace
 from bob.functions import Function, FunctionInput, FunctionOutput
 from bob.properties.temperature import Temperature
-
-from .header import ttl_test_header
 
 model_name = Path(__file__).stem
 _namespace = bind_model_namespace("ex", f"urn:ex/{model_name}/")
@@ -30,7 +28,6 @@ def test_function_creation(bob_fixture):
     assert len(f.outputs) == 1
     assert len(f.inputs) == 3
 
-    dump(filename=f"tests/ttl/{model_name}.ttl", header=ttl_test_header(model_name))
 
 def test_function_declaration(bob_fixture):
     """Create a function with inputs and outputs.
@@ -55,5 +52,3 @@ def test_function_declaration(bob_fixture):
     assert f.inputs["input2"] == t2
     # inserted without attr, which creates a default label
     assert f.outputs["label_t3"] == t3
-
-    dump(filename=f"tests/ttl/{model_name}.ttl", header=ttl_test_header(model_name))

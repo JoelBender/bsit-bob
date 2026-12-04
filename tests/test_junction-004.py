@@ -1,9 +1,7 @@
 from pathlib import Path
 
 from bob.connections.air import AirInletConnectionPoint
-from bob.core import Equipment, Junction, bind_model_namespace, dump
-
-from .header import ttl_test_header
+from bob.core import Equipment, Junction, bind_model_namespace
 
 model_name = Path(__file__).stem
 _namespace = bind_model_namespace("ex", f"urn:ex/{model_name}/")
@@ -32,5 +30,3 @@ def test_junction_mapsTo_many(bob_fixture):
     # make an additional connection point for the junction and map it to
     # the container
     j.maps_to(x.airInlet)
-
-    dump(filename=f"tests/ttl/{model_name}.ttl", header=ttl_test_header(model_name))

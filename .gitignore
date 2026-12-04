@@ -21,3 +21,4 @@ bob/.ipynb_checkpoints
 /*.log
 /docs/_static
 /docs/_build
+/tests/ttl/

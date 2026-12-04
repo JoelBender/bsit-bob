@@ -7,10 +7,7 @@ from bob.core import (
     Equipment,
     System,
     bind_model_namespace,
-    dump,
 )
-
-from .header import ttl_test_header
 
 model_name = Path(__file__).stem
 _namespace = bind_model_namespace("ex", f"urn:ex:{model_name}/")
@@ -40,5 +37,3 @@ def test_systems_002(bob_fixture):
 
     # one system connection point from another
     y.cIn << x.cOut
-
-    dump(filename=f"tests/ttl/{model_name}.ttl", header=ttl_test_header(model_name))

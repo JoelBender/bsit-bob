@@ -8,11 +8,8 @@ from bob.core import (
     Equipment,
     System,
     bind_model_namespace,
-    dump,
 )
 from bob.enum import Air
-
-from .header import ttl_test_header
 
 model_name = Path(__file__).stem
 _namespace = bind_model_namespace("ex", f"urn:ex/{model_name}/")
@@ -43,5 +40,3 @@ def test_systems_007(bob_fixture):
     # connection from and to a system connection point, chained
     c = Connection(hasMedium=Air)
     x.cOut >> c >> y.cIn
-
-    dump(filename=f"tests/ttl/{model_name}.ttl", header=ttl_test_header(model_name))

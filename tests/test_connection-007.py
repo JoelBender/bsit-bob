@@ -1,12 +1,10 @@
 from pathlib import Path
 
 from bob.connections.air import AirConnection
-from bob.core import bind_model_namespace, dump
+from bob.core import bind_model_namespace
 from bob.equipment.hvac.fan import Fan
 from bob.space.hvac import HVACSpace, HVACZone
 from bob.space.physical import Building, Floor, MechanicalRoom, Office
-
-from .header import ttl_test_header
 
 model_name = Path(__file__).stem
 _namespace = bind_model_namespace("ex", f"urn:ex/{model_name}/")
@@ -64,4 +62,3 @@ def test_junction_or_connection(bob_fixture):
     # and the zone ?
     # zone1.airInlet.mapsTo = supply_duct
     # zone1.airOutlet.mapsTo = return_plenum
-    dump(filename=f"tests/ttl/{model_name}.ttl", header=ttl_test_header(model_name))
