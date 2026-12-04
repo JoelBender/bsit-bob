@@ -64,7 +64,7 @@ from bob.equipment.appliance.kitchen import (
 )
 from bob.equipment.appliance.laundry import ClothesWasher, ElectricClothesDryer
 from bob.equipment.architectural.door import Door
-from bob.equipment.architectural.window import Window
+from bob.equipment.architectural.window import Window, WindowShade
 from bob.equipment.control.controller import Controller
 from bob.equipment.electricity.converter import (
     ElectricEnergyConverter,
@@ -306,6 +306,7 @@ SAME_NAMED = [
     row(WaterToAirHeatPump, S223.WaterToAirHeatPump),
     row(WaterToWaterHeatPump, S223.WaterToWaterHeatPump),
     row(Window, S223.Window),
+    row(WindowShade, S223.WindowShade),
     row(WiredEthernetOutlet, S223.WiredEthernetOutlet),
     row(Zone, S223.Zone),
     row(ZoneGroup, S223.ZoneGroup),
