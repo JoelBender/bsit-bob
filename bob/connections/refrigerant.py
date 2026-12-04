@@ -2,21 +2,21 @@ from ..core import (
     BOB,
     S223,
     BidirectionalConnectionPoint,
-    Connection,
     ConnectionPoint,
     InletConnectionPoint,
     Medium,
     OutletConnectionPoint,
 )
 from ..enum import Refrigerant
+from .pipe import Pipe
 
 _namespace = BOB
 
 
-class RefrigerantConnection(Connection):
+class RefrigerantConnection(Pipe):
     _volatile = ("hasMedium",)
     hasMedium: Medium = Refrigerant
-    _class_iri = S223.Connection
+    _class_iri = S223.Pipe
 
 
 class RefrigerantConnectionPoint(ConnectionPoint):

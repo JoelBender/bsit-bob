@@ -28,6 +28,7 @@ from bob.connections.liquid import (
     WaterConnection,
 )
 from bob.connections.pipe import Pipe
+from bob.connections.refrigerant import RefrigerantConnection
 from bob.core import (
     S223,
     UNIT,
@@ -375,6 +376,7 @@ ANCESTORS = [
     also(CondenserConnection, S223.Pipe),
     also(Glycol15PercentConnection, S223.Pipe),
     also(Glycol30PercentConnection, S223.Pipe),
+    also(RefrigerantConnection, S223.Pipe),
     also(
         ThreePhaseElectricalMeter,
         S223.ElectricityMeter,
