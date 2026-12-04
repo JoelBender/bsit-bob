@@ -72,7 +72,7 @@ from bob.equipment.hvac.valve import ThreeWayValveMixing, TwoWayValve, Valve
 from bob.equipment.hvac.vav import SingleDuctTerminal
 from bob.equipment.lighting.light import Luminaire
 from bob.equipment.network.switch import EthernetSwitch, PoESwitch
-from bob.equipment.plumbing.fixture import Bathtub
+from bob.equipment.plumbing.fixture import Bathtub, Shower
 from bob.equipment.plumbing.valve import Drain, Faucet
 from bob.externalreference.bacnet import BACnetExternalReference
 from bob.functions import Function
@@ -186,6 +186,7 @@ SAME_NAMED = [
     row(QuantifiableObservableProperty, S223.QuantifiableObservableProperty),
     row(QuantifiableProperty, S223.QuantifiableProperty),
     row(Sensor, S223.Sensor),
+    row(Shower, S223.Shower),
     row(SingleDuctTerminal, S223.SingleDuctTerminal),
     row(System, S223.System),
     row(TemperatureSensor, S223.TemperatureSensor, with_kwargs(TemperatureSensor, ofMedium=Air)),

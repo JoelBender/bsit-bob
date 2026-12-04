@@ -24,3 +24,9 @@ class Bathtub(_WaterFixture):
     """A tub filled with water for bathing."""
 
     _class_iri: URIRef = S223.Bathtub
+
+
+class Shower(_WaterFixture):
+    """A fixture that sprays water over a person."""
+
+    _class_iri: URIRef = S223.Shower
