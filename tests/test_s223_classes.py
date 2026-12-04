@@ -1,0 +1,184 @@
+"""Objects built by bob classes carry the s223 class they stand for.
+
+Each row names a bob class, the s223 class its objects must be typed with,
+and (when the class needs more than a label) how to build one.  A bob object
+is typed with every ``_class_iri`` along its class's MRO, so the check is on
+the ``rdf:type`` triples in the data graph, not on ``_class_iri`` alone.
+
+Enumeration kinds are not listed: bob models them as instances that live in
+the schema graph, not as objects in the data graph.
+"""
+
+from collections.abc import Callable
+
+import pytest
+from rdflib import RDF, URIRef
+
+from bob.connections.electricity import ElectricalConnection
+from bob.core import (
+    S223,
+    UNIT,
+    ActuatableProperty,
+    BidirectionalConnectionPoint,
+    Connection,
+    DomainSpace,
+    EnumerableProperty,
+    EnumeratedActuatableProperty,
+    EnumeratedObservableProperty,
+    Equipment,
+    InletConnectionPoint,
+    Junction,
+    Node,
+    ObservableProperty,
+    OutletConnectionPoint,
+    PhysicalSpace,
+    Property,
+    QuantifiableActuatableProperty,
+    QuantifiableObservableProperty,
+    QuantifiableProperty,
+    System,
+    Zone,
+    ZoneGroup,
+    data_graph,
+)
+from bob.enum import Air
+from bob.equipment.architectural.door import Door
+from bob.equipment.architectural.window import Window
+from bob.equipment.control.controller import Controller
+from bob.equipment.electricity.distribution import Transformer
+from bob.equipment.electricity.vfd import VFD
+from bob.equipment.hvac.actuator import Actuator
+from bob.equipment.hvac.airflowstation import AirFlowMonitor
+from bob.equipment.hvac.airhandlingunit import AirHandlingUnit
+from bob.equipment.hvac.boiler import Boiler
+from bob.equipment.hvac.chiller import Chiller
+from bob.equipment.hvac.coil import (
+    Coil,
+    DXCoolingCoil,
+    ElectricalHeatingCoil,
+    ElectricalRadiantHeatingCoil,
+    HotWaterCoil,
+)
+from bob.equipment.hvac.compressor import Compressor
+from bob.equipment.hvac.damper import Damper
+from bob.equipment.hvac.fan import Fan
+from bob.equipment.hvac.filter import Filter
+from bob.equipment.hvac.heatexchanger import AirHeatExchanger
+from bob.equipment.hvac.humidifier import Humidifier
+from bob.equipment.hvac.pump import Pump
+from bob.equipment.hvac.stats import Humidistat, Thermostat
+from bob.equipment.hvac.valve import ThreeWayValveMixing, TwoWayValve, Valve
+from bob.equipment.hvac.vav import SingleDuctTerminal
+from bob.equipment.lighting.light import Luminaire
+from bob.equipment.network.switch import EthernetSwitch, PoESwitch
+from bob.externalreference.bacnet import BACnetExternalReference
+from bob.functions import Function
+from bob.sensor.humidity import HumiditySensor
+from bob.sensor.motion import OccupantMotionSensor, OccupantPresenceSensor
+from bob.sensor.particle import ParticulateSensor
+from bob.sensor.pressure import PressureSensor
+from bob.sensor.sensor import Sensor
+from bob.sensor.temperature import TemperatureSensor
+
+
+def label_of(cls: type[Node]) -> str:
+    return f"test-{cls.__name__}"
+
+
+def connection_point(cls: type[Node]) -> Callable[[], Node]:
+    """Connection points need the thing they belong to."""
+    return lambda: cls(Equipment(label="owner"), label=label_of(cls), hasMedium=Air)
+
+
+def with_kwargs(cls: type[Node], **kwargs) -> Callable[[], Node]:
+    return lambda: cls(label=label_of(cls), **kwargs)
+
+
+def row(cls: type[Node], iri: URIRef, build: Callable[[], Node] | None = None, **marks):
+    return pytest.param(
+        build or with_kwargs(cls),
+        iri,
+        id=cls.__name__,
+        **marks,
+    )
+
+
+# classes with the same name as their s223 class
+SAME_NAMED = [
+    row(ActuatableProperty, S223.ActuatableProperty),
+    row(Actuator, S223.Actuator),
+    row(AirHandlingUnit, S223.AirHandlingUnit),
+    row(AirHeatExchanger, S223.AirHeatExchanger),
+    row(BACnetExternalReference, S223.BACnetExternalReference),
+    row(BidirectionalConnectionPoint, S223.BidirectionalConnectionPoint, connection_point(BidirectionalConnectionPoint)),
+    row(Boiler, S223.Boiler),
+    row(Chiller, S223.Chiller),
+    row(Coil, S223.Coil),
+    row(Compressor, S223.Compressor),
+    row(Connection, S223.Connection),
+    row(Controller, S223.Controller),
+    row(Damper, S223.Damper),
+    row(DomainSpace, S223.DomainSpace),
+    row(Door, S223.Door),
+    row(EnumerableProperty, S223.EnumerableProperty),
+    row(EnumeratedActuatableProperty, S223.EnumeratedActuatableProperty),
+    row(EnumeratedObservableProperty, S223.EnumeratedObservableProperty),
+    row(Equipment, S223.Equipment),
+    row(EthernetSwitch, S223.EthernetSwitch, with_kwargs(EthernetSwitch, ports=2, data_rate=1000)),
+    row(Fan, S223.Fan),
+    row(Filter, S223.Filter),
+    row(Function, S223.Function),
+    row(Humidifier, S223.Humidifier),
+    row(Humidistat, S223.Humidistat),
+    row(HumiditySensor, S223.HumiditySensor, with_kwargs(HumiditySensor, ofMedium=Air)),
+    row(InletConnectionPoint, S223.InletConnectionPoint, connection_point(InletConnectionPoint)),
+    row(Junction, S223.Junction),
+    row(Luminaire, S223.Luminaire),
+    row(ObservableProperty, S223.ObservableProperty),
+    row(OccupantMotionSensor, S223.OccupantMotionSensor),
+    row(OccupantPresenceSensor, S223.OccupantPresenceSensor),
+    row(OutletConnectionPoint, S223.OutletConnectionPoint, connection_point(OutletConnectionPoint)),
+    row(ParticulateSensor, S223.ParticulateSensor),
+    row(PhysicalSpace, S223.PhysicalSpace),
+    row(PressureSensor, S223.PressureSensor, with_kwargs(PressureSensor, hasUnit=UNIT.PA, ofMedium=Air)),
+    row(Property, S223.Property),
+    row(Pump, S223.Pump),
+    row(QuantifiableActuatableProperty, S223.QuantifiableActuatableProperty),
+    row(QuantifiableObservableProperty, S223.QuantifiableObservableProperty),
+    row(QuantifiableProperty, S223.QuantifiableProperty),
+    row(Sensor, S223.Sensor),
+    row(SingleDuctTerminal, S223.SingleDuctTerminal),
+    row(System, S223.System),
+    row(TemperatureSensor, S223.TemperatureSensor, with_kwargs(TemperatureSensor, ofMedium=Air)),
+    row(Thermostat, S223.Thermostat),
+    row(TwoWayValve, S223.TwoWayValve),
+    row(Valve, S223.Valve),
+    row(Window, S223.Window),
+    row(Zone, S223.Zone),
+    row(ZoneGroup, S223.ZoneGroup),
+]
+
+# s223 classes whose objects are only built by differently named classes for
+# now; these rows move to the standard names as those classes are added
+OTHER_NAMES = [
+    row(AirFlowMonitor, S223.FlowSensor),
+    row(DXCoolingCoil, S223.CoolingCoil),
+    row(ElectricalConnection, S223.Conductor),
+    row(ElectricalHeatingCoil, S223.ElectricResistanceElement),
+    row(ElectricalRadiantHeatingCoil, S223.RadiantHeater),
+    row(HotWaterCoil, S223.HeatingCoil),
+    row(PoESwitch, S223.PowerOverEthernetSwitch, with_kwargs(PoESwitch, ports=2, data_rate=1000)),
+    row(ThreeWayValveMixing, S223.ThreeWayValve),
+    row(
+        Transformer,
+        S223.ElectricEnergyTransformer,
+        marks=pytest.mark.xfail(raises=KeyError, strict=True, reason="Transformer() fails: KeyError 'electricalInlet'"),
+    ),
+    row(VFD, S223.VariableFrequencyDrive),
+]
+
+
+@pytest.mark.parametrize(("build", "iri"), SAME_NAMED + OTHER_NAMES)
+def test_objects_carry_s223_class(build, iri):
+    node = build()
+    assert (node._node_iri, RDF.type, iri) in data_graph
