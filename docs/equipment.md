@@ -100,9 +100,9 @@ Legend: Signature shows __init__ (minus self). s223 term is derived from _class_
 - Summary: A Equipment is normally a physical entity that one might buy from a vendor - a tangible object designed to accomplish a specific task.
 - s223 term: `ElectricResistanceElement` (<https://explore.open223.info/s223/ElectricResistanceElement>)
 
-### ElectricalRadiantHeatingCoil
-- Signature: `ElectricalRadiantHeatingCoil(config: Dict = None, **kwargs)`
-- Summary: A Equipment is normally a physical entity that one might buy from a vendor - a tangible object designed to accomplish a specific task.
+### RadiantHeater
+- Signature: `RadiantHeater(config: Dict = None, **kwargs)`
+- Summary: An electric heater, such as a radiant panel or a heated floor, that
 - s223 term: `RadiantHeater` (<https://explore.open223.info/s223/RadiantHeater>)
 
 ### HeatpumpCoil

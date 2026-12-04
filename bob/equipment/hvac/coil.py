@@ -13,6 +13,7 @@ from ...connections.electricity import (
     Electricity_240VLL_1Ph_60HzInletConnectionPoint,
     Electricity_600VLL_3Ph_60HzInletConnectionPoint,
 )
+from ...connections.light import LightInfraredOutletConnectionPoint
 from ...connections.liquid import (
     ChilledWaterInletConnectionPoint,
     ChilledWaterOutletConnectionPoint,
@@ -176,9 +177,14 @@ electricalradiant_template: dict[str, dict] = {
 
 
 # Baseboard, radiant panel, heating floor
-class ElectricalRadiantHeatingCoil(Equipment):
+class RadiantHeater(Equipment):
+    """An electric heater, such as a radiant panel or a heated floor, that
+    warms people and surfaces mostly by giving off infrared radiation.
+    """
+
     _class_iri = S223.RadiantHeater
     airContact: AirBidirectionalConnectionPoint
+    infraredOutlet: LightInfraredOutletConnectionPoint
 
     def __init__(self, config: dict | None = None, **kwargs):
         _config = template_update(electricalradiant_template, config)

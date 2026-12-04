@@ -102,8 +102,8 @@ from bob.equipment.hvac.coil import (
     Coil,
     DXCoolingCoil,
     ElectricalHeatingCoil,
-    ElectricalRadiantHeatingCoil,
     HotWaterCoil,
+    RadiantHeater,
 )
 from bob.equipment.hvac.compressor import Compressor
 from bob.equipment.hvac.coolingtower import CoolingTower
@@ -303,6 +303,7 @@ SAME_NAMED = [
     row(QuantifiableActuatableProperty, S223.QuantifiableActuatableProperty),
     row(QuantifiableObservableProperty, S223.QuantifiableObservableProperty),
     row(QuantifiableProperty, S223.QuantifiableProperty),
+    row(RadiantHeater, S223.RadiantHeater),
     row(Radiator, S223.Radiator),
     row(Refrigerator, S223.Refrigerator),
     row(RFOutlet, S223.RFOutlet),
@@ -340,7 +341,6 @@ OTHER_NAMES = [
     row(DXCoolingCoil, S223.CoolingCoil),
     row(ElectricalConnection, S223.Conductor),
     row(ElectricalHeatingCoil, S223.ElectricResistanceElement),
-    row(ElectricalRadiantHeatingCoil, S223.RadiantHeater),
     row(HotWaterCoil, S223.HeatingCoil),
     row(ThreeWayValveMixing, S223.ThreeWayValve),
 ]
