@@ -62,6 +62,7 @@ from bob.equipment.hvac.coil import (
     HotWaterCoil,
 )
 from bob.equipment.hvac.compressor import Compressor
+from bob.equipment.hvac.coolingtower import CoolingTower
 from bob.equipment.hvac.damper import Damper
 from bob.equipment.hvac.fan import Fan
 from bob.equipment.hvac.filter import Filter
@@ -151,6 +152,7 @@ SAME_NAMED = [
     row(ConcentrationSensor, S223.ConcentrationSensor),
     row(Connection, S223.Connection),
     row(Controller, S223.Controller),
+    row(CoolingTower, S223.CoolingTower),
     row(CorrelatedColorTemperatureSensor, S223.CorrelatedColorTemperatureSensor),
     row(Damper, S223.Damper),
     row(DomainSpace, S223.DomainSpace),
