@@ -48,6 +48,7 @@ from bob.equipment.control.controller import Controller
 from bob.equipment.electricity.converter import (
     ElectricEnergyConverter,
     ElectricEnergyDCDCConverter,
+    ElectricEnergyInverter,
 )
 from bob.equipment.electricity.distribution import ElectricityOutlet, Transformer
 from bob.equipment.electricity.generation import Battery, Generator, PhotovoltaicModule, Turbine
@@ -189,6 +190,7 @@ SAME_NAMED = [
     row(ElectricCurrentSensor, S223.ElectricCurrentSensor),
     row(ElectricEnergyConverter, S223.ElectricEnergyConverter),
     row(ElectricEnergyDCDCConverter, S223.ElectricEnergyDCDCConverter),
+    row(ElectricEnergyInverter, S223.ElectricEnergyInverter),
     row(ElectricityMeter, S223.ElectricityMeter),
     row(ElectricityOutlet, S223.ElectricityOutlet),
     row(EnumerableProperty, S223.EnumerableProperty),
@@ -300,6 +302,7 @@ ANCESTORS = [
     also(FanPoweredTerminal, S223.TerminalUnit),
     also(DualDuctTerminal, S223.TerminalUnit),
     also(ElectricEnergyDCDCConverter, S223.ElectricEnergyConverter),
+    also(ElectricEnergyInverter, S223.ElectricEnergyConverter),
     also(
         ThreePhaseElectricalMeter,
         S223.ElectricityMeter,

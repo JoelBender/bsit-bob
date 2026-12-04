@@ -1,6 +1,7 @@
 from rdflib import URIRef
 
 from ...connections.electricity import (
+    Electricity_ACOutletConnectionPoint,
     Electricity_DCInletConnectionPoint,
     Electricity_DCOutletConnectionPoint,
     ElectricalInletConnectionPoint,
@@ -34,5 +35,19 @@ class ElectricEnergyDCDCConverter(ElectricEnergyConverter):
         "cp": {
             "electricalInlet": Electricity_DCInletConnectionPoint,
             "electricalOutlet": Electricity_DCOutletConnectionPoint,
+        },
+    }
+
+
+class ElectricEnergyInverter(ElectricEnergyConverter):
+    """A converter that turns DC electricity into AC, such as the inverter
+    on a solar array or a battery.
+    """
+
+    _class_iri: URIRef = S223.ElectricEnergyInverter
+    _template = {
+        "cp": {
+            "electricalInlet": Electricity_DCInletConnectionPoint,
+            "electricalOutlet": Electricity_ACOutletConnectionPoint,
         },
     }
