@@ -30,10 +30,10 @@ Legend: Signature shows __init__ (minus self). s223 term is derived from _class_
 - s223 term: `ElectricEnergyTransformer` (<https://explore.open223.info/s223/ElectricEnergyTransformer>)
 
 ## bob.equipment.electricity.distribution
-### CircuitBreaker
-- Signature: `CircuitBreaker(config: Dict = {}, **kwargs)`
-- Summary: A Equipment is normally a physical entity that one might buy from a vendor - a tangible object designed to accomplish a specific task.
-- s223 term: `ElectricBreaker` (<https://explore.open223.info/s223/ElectricBreaker>)
+### ElectricityBreaker
+- Signature: `ElectricityBreaker(config: Optional[Dict] = None, **kwargs)`
+- Summary: A circuit breaker: a switch that opens by itself to cut the circuit
+- s223 term: `ElectricityBreaker` (<https://explore.open223.info/s223/ElectricityBreaker>)
 
 ## bob.equipment.electricity.meter
 ### ThreePhaseElectricalMeter

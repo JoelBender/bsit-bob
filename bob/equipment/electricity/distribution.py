@@ -5,7 +5,6 @@ from ...connections.electricity import (
 from ...core import (
     BOB,
     S223,
-    Equipment,
     URIRef,
 )
 from . import _ElectricalEquipment
@@ -13,15 +12,18 @@ from . import _ElectricalEquipment
 _namespace = BOB
 
 
-class CircuitBreaker(Equipment):
-    _class_iri = S223.ElectricBreaker
-    # electricalInlet: ElectricalInletConnectionPoint
-    # electricalOutlet: ElectricalOutletConnectionPoint
+class ElectricityBreaker(_ElectricalEquipment):
+    """A circuit breaker: a switch that opens by itself to cut the circuit
+    when the current is too high.
+    """
 
-
-    def __init__(self, config: dict = {}, **kwargs):
-        kwargs = {**config.get("params", {}), **kwargs}
-        super().__init__(**kwargs)
+    _class_iri: URIRef = S223.ElectricityBreaker
+    _template = {
+        "cp": {
+            "electricalInlet": ElectricalInletConnectionPoint,
+            "electricalOutlet": ElectricalOutletConnectionPoint,
+        },
+    }
 
 
 class ElectricityOutlet(_ElectricalEquipment):

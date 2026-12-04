@@ -51,7 +51,7 @@ from bob.equipment.electricity.converter import (
     ElectricEnergyInverter,
     ElectricEnergyTransformer,
 )
-from bob.equipment.electricity.distribution import ElectricityOutlet
+from bob.equipment.electricity.distribution import ElectricityBreaker, ElectricityOutlet
 from bob.equipment.electricity.generation import Battery, Generator, PhotovoltaicModule, Turbine
 from bob.equipment.electricity.meter import ElectricityMeter, ThreePhaseElectricalMeter
 from bob.equipment.electricity.motor import Motor
@@ -193,6 +193,7 @@ SAME_NAMED = [
     row(ElectricEnergyDCDCConverter, S223.ElectricEnergyDCDCConverter),
     row(ElectricEnergyInverter, S223.ElectricEnergyInverter),
     row(ElectricEnergyTransformer, S223.ElectricEnergyTransformer),
+    row(ElectricityBreaker, S223.ElectricityBreaker),
     row(ElectricityMeter, S223.ElectricityMeter),
     row(ElectricityOutlet, S223.ElectricityOutlet),
     row(EnumerableProperty, S223.EnumerableProperty),
