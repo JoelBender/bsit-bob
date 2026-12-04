@@ -49,7 +49,7 @@ from bob.equipment.appliance.computer import (
     PersonalComputer,
     ServerComputer,
 )
-from bob.equipment.appliance.display import ElectronicDisplay, Monitor
+from bob.equipment.appliance.display import ElectronicDisplay, Monitor, Television
 from bob.equipment.architectural.door import Door
 from bob.equipment.architectural.window import Window
 from bob.equipment.control.controller import Controller
@@ -265,6 +265,7 @@ SAME_NAMED = [
     row(Sink, S223.Sink),
     row(SolarThermalCollector, S223.SolarThermalCollector),
     row(System, S223.System),
+    row(Television, S223.Television),
     row(TemperatureSensor, S223.TemperatureSensor, with_kwargs(TemperatureSensor, ofMedium=Air)),
     row(TerminalUnit, S223.TerminalUnit),
     row(ThermalEnergyStorageUnit, S223.ThermalEnergyStorageUnit),
@@ -320,6 +321,7 @@ ANCESTORS = [
     also(PersonalComputer, S223.Computer),
     also(ServerComputer, S223.Computer),
     also(Monitor, S223.ElectronicDisplay),
+    also(Television, S223.ElectronicDisplay),
     also(
         ThreePhaseElectricalMeter,
         S223.ElectricityMeter,

@@ -26,3 +26,9 @@ class Monitor(ElectronicDisplay):
     """A display that shows the output of a computer."""
 
     _class_iri: URIRef = S223.Monitor
+
+
+class Television(ElectronicDisplay):
+    """A display for watching broadcast or streamed programs."""
+
+    _class_iri: URIRef = S223.Television
