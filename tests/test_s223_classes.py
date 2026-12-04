@@ -84,7 +84,12 @@ from bob.equipment.hvac.solar import SolarThermalCollector
 from bob.equipment.hvac.stats import Humidistat, Thermostat
 from bob.equipment.hvac.thermalstorage import ThermalEnergyStorageUnit
 from bob.equipment.hvac.valve import ThreeWayValveMixing, TwoWayValve, Valve
-from bob.equipment.hvac.vav import DualDuctTerminal, SingleDuctTerminal, TerminalUnit
+from bob.equipment.hvac.vav import (
+    DualDuctTerminal,
+    FanPoweredTerminal,
+    SingleDuctTerminal,
+    TerminalUnit,
+)
 from bob.equipment.lighting.light import Luminaire
 from bob.equipment.network.outlet import (
     FiberEthernetOutlet,
@@ -183,6 +188,7 @@ SAME_NAMED = [
     row(EthernetSwitch, S223.EthernetSwitch, with_kwargs(EthernetSwitch, ports=2, data_rate=1000)),
     row(Fan, S223.Fan),
     row(FanCoilUnit, S223.FanCoilUnit),
+    row(FanPoweredTerminal, S223.FanPoweredTerminal),
     row(Faucet, S223.Faucet),
     row(FiberEthernetOutlet, S223.FiberEthernetOutlet),
     row(Filter, S223.Filter),
@@ -277,6 +283,7 @@ ANCESTORS = [
     also(WaterToAirHeatPump, S223.HeatPump),
     also(WaterToWaterHeatPump, S223.HeatPump),
     also(SingleDuctTerminal, S223.TerminalUnit),
+    also(FanPoweredTerminal, S223.TerminalUnit),
     also(DualDuctTerminal, S223.TerminalUnit),
     also(
         ThreePhaseElectricalMeter,

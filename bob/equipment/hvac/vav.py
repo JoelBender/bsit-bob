@@ -5,6 +5,7 @@ from rdflib import URIRef
 from ...connections.air import AirInletConnectionPoint, AirOutletConnectionPoint
 from ...core import BOB, S223, Equipment
 from ...equipment.hvac.damper import Damper
+from ...equipment.hvac.fan import Fan
 from ...template import configure_relations, template_update
 
 # logging
@@ -17,6 +18,13 @@ single_duct_terminal_template = {
     "equipment": {
         ("damper", Damper): {"comment": "Terminal unit damper"},
         # ("flow_sensor", AirFlowSensor): {"comment": "Air flow sensor"}
+    },
+}
+
+fan_powered_terminal_template = {
+    "equipment": {
+        ("damper", Damper): {"comment": "Primary air damper"},
+        ("fan", Fan): {"comment": "Terminal unit fan"},
     },
 }
 
@@ -65,3 +73,12 @@ class DualDuctTerminal(TerminalUnit):
     _class_iri: URIRef = S223.DualDuctTerminal
     _pair_air_inlet = False
     hotAirInlet: AirInletConnectionPoint
+
+
+class FanPoweredTerminal(TerminalUnit):
+    """A terminal unit with its own fan as well as a primary air damper; the
+    fan can mix in air from the plenum or the space.
+    """
+
+    _class_iri: URIRef = S223.FanPoweredTerminal
+    _template = fan_powered_terminal_template
