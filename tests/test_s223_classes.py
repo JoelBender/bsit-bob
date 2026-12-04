@@ -171,7 +171,6 @@ SAME_NAMED = [
 # s223 classes whose objects are only built by differently named classes for
 # now; these rows move to the standard names as those classes are added
 OTHER_NAMES = [
-    row(AirFlowMonitor, S223.FlowSensor),
     row(DXCoolingCoil, S223.CoolingCoil),
     row(ElectricalConnection, S223.Conductor),
     row(ElectricalHeatingCoil, S223.ElectricResistanceElement),
@@ -194,6 +193,8 @@ ANCESTORS = [
     also(OccupantPresenceSensor, S223.OccupancySensor),
     also(AirFlowSensor, S223.FlowSensor),
     also(WaterFlowSensor, S223.FlowSensor),
+    also(AirFlowMonitor, S223.FlowSensor),
+    also(AirFlowMonitor, S223.Sensor),
 ]
 
 
