@@ -1,6 +1,7 @@
 from ..core import (
     BOB,
     S223,
+    BidirectionalConnectionPoint,
     Connection,
     ConnectionPoint,
     InletConnectionPoint,
@@ -37,6 +38,59 @@ class ElectricalInletConnectionPoint(InletConnectionPoint, ElectricalConnectionP
 
 class ElectricalOutletConnectionPoint(OutletConnectionPoint, ElectricalConnectionPoint):
     _class_iri = S223.OutletConnectionPoint
+
+
+# === AC and DC, any voltage, phase or frequency
+
+
+class Electricity_ACConnection(ElectricalConnection):
+    hasMedium = Electricity.AC
+    _class_iri = S223.Conductor
+
+
+class Electricity_ACConnectionPoint(ElectricalConnectionPoint):
+    hasMedium = Electricity.AC
+
+
+class Electricity_ACInletConnectionPoint(
+    ElectricalInletConnectionPoint, Electricity_ACConnectionPoint,
+):
+    _class_iri = S223.InletConnectionPoint
+
+
+class Electricity_ACOutletConnectionPoint(
+    ElectricalOutletConnectionPoint, Electricity_ACConnectionPoint,
+):
+    _class_iri = S223.OutletConnectionPoint
+
+
+class Electricity_DCConnection(ElectricalConnection):
+    hasMedium = Electricity.DC
+    _class_iri = S223.Conductor
+
+
+class Electricity_DCConnectionPoint(ElectricalConnectionPoint):
+    hasMedium = Electricity.DC
+
+
+class Electricity_DCInletConnectionPoint(
+    ElectricalInletConnectionPoint, Electricity_DCConnectionPoint,
+):
+    _class_iri = S223.InletConnectionPoint
+
+
+class Electricity_DCOutletConnectionPoint(
+    ElectricalOutletConnectionPoint, Electricity_DCConnectionPoint,
+):
+    _class_iri = S223.OutletConnectionPoint
+
+
+class Electricity_DCBidirectionalConnectionPoint(
+    BidirectionalConnectionPoint, Electricity_DCConnectionPoint,
+):
+    """For equipment that both takes and gives DC power, such as a battery."""
+
+    _class_iri = S223.BidirectionalConnectionPoint
 
 
 # === AC-10000VLL-1Ph-60Hz
