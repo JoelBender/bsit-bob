@@ -16,6 +16,7 @@ from rdflib import RDF, URIRef
 
 from bob.connections.air import AirConnection, Duct
 from bob.connections.electricity import ElectricalConnection
+from bob.connections.pipe import Pipe
 from bob.core import (
     S223,
     UNIT,
@@ -277,6 +278,7 @@ SAME_NAMED = [
     row(PersonalComputer, S223.PersonalComputer),
     row(PhotovoltaicModule, S223.PhotovoltaicModule),
     row(PhysicalSpace, S223.PhysicalSpace),
+    row(Pipe, S223.Pipe),
     row(PressureSensor, S223.PressureSensor, with_kwargs(PressureSensor, hasUnit=UNIT.PA, ofMedium=Air)),
     row(Property, S223.Property),
     row(Pump, S223.Pump),
