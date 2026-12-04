@@ -73,6 +73,7 @@ from bob.equipment.lighting.light import Luminaire
 from bob.equipment.network.switch import EthernetSwitch, PoESwitch
 from bob.externalreference.bacnet import BACnetExternalReference
 from bob.functions import Function
+from bob.sensor.electricity import VoltageSensor
 from bob.sensor.humidity import HumiditySensor
 from bob.sensor.motion import OccupancySensor, OccupantMotionSensor, OccupantPresenceSensor
 from bob.sensor.particle import ParticulateSensor
@@ -159,6 +160,7 @@ SAME_NAMED = [
     row(Thermostat, S223.Thermostat),
     row(TwoWayValve, S223.TwoWayValve),
     row(Valve, S223.Valve),
+    row(VoltageSensor, S223.VoltageSensor),
     row(Window, S223.Window),
     row(Zone, S223.Zone),
     row(ZoneGroup, S223.ZoneGroup),

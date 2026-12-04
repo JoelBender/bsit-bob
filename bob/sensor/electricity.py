@@ -13,7 +13,9 @@ _namespace = BOB
 
 
 class VoltageSensor(Sensor):
-    _class_iri = S223.Sensor
+    """A sensor that observes an electric voltage."""
+
+    _class_iri = S223.VoltageSensor
     observes: PropertyReference  # type: ignore[assignment]
     hasMinRange: PropertyReference  # type: ignore[assignment]
     hasMaxRange: PropertyReference  # type: ignore[assignment]
