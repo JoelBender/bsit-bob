@@ -96,6 +96,7 @@ from bob.equipment.electricity.vfd import VariableFrequencyDrive
 from bob.equipment.g36 import (
     G36ChilledWaterCoil,
     G36ChilledWaterValve,
+    G36ElectricHeatingCoil,
     G36HotWaterCoil,
     G36HotWaterValve,
 )
@@ -285,6 +286,7 @@ SAME_NAMED = [
     row(Furnace, S223.Furnace),
     row(G36ChilledWaterCoil, G36.ChilledWaterCoil),
     row(G36ChilledWaterValve, G36.ChilledWaterValve),
+    row(G36ElectricHeatingCoil, G36.ElectricHeatingCoil),
     row(G36HotWaterCoil, G36.HotWaterCoil),
     row(G36HotWaterValve, G36.HotWaterValve),
     row(GaugePressureSensor, S223.GaugePressureSensor, with_kwargs(GaugePressureSensor, hasUnit=UNIT.PA, ofMedium=Air)),

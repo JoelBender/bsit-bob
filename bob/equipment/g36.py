@@ -17,7 +17,7 @@ from ..connections.liquid import (
 )
 from ..core import BOB, G36
 from ..template import configure_relations, template_update
-from .hvac.coil import ChilledWaterCoil, HotWaterCoil
+from .hvac.coil import ChilledWaterCoil, ElectricalHeatingCoil, HotWaterCoil
 from .hvac.valve import Valve
 
 _namespace = BOB
@@ -73,3 +73,11 @@ class G36HotWaterCoil(HotWaterCoil):
     """
 
     _class_iri: URIRef = G36.HotWaterCoil
+
+
+class G36ElectricHeatingCoil(ElectricalHeatingCoil):
+    """An electric heating coil.  Its ``modulation`` command sets the heat
+    output as a percentage.
+    """
+
+    _class_iri: URIRef = G36.ElectricHeatingCoil
