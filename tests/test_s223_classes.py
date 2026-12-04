@@ -100,6 +100,7 @@ from bob.equipment.g36 import (
     G36ElectricHeatingCoil,
     G36HotWaterCoil,
     G36HotWaterValve,
+    G36TwoPositionDamper,
 )
 from bob.equipment.hvac.actuator import Actuator
 from bob.equipment.hvac.airflowstation import AirFlowMonitor
@@ -291,6 +292,7 @@ SAME_NAMED = [
     row(G36ElectricHeatingCoil, G36.ElectricHeatingCoil),
     row(G36HotWaterCoil, G36.HotWaterCoil),
     row(G36HotWaterValve, G36.HotWaterValve),
+    row(G36TwoPositionDamper, G36.TwoPositionDamper),
     row(GaugePressureSensor, S223.GaugePressureSensor, with_kwargs(GaugePressureSensor, hasUnit=UNIT.PA, ofMedium=Air)),
     row(Generator, S223.Generator),
     row(GroundToAirHeatPump, S223.GroundToAirHeatPump),

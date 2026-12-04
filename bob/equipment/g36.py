@@ -16,6 +16,7 @@ from ..connections.liquid import (
     HotWaterOutletConnectionPoint,
 )
 from ..core import BOB, G36
+from ..properties.states import OpenCloseCommand
 from ..template import configure_relations, template_update
 from .hvac.coil import ChilledWaterCoil, ElectricalHeatingCoil, HotWaterCoil
 from .hvac.damper import Damper
@@ -88,3 +89,20 @@ class G36Damper(Damper):
     """A modulating damper."""
 
     _class_iri: URIRef = G36.Damper
+
+
+g36_two_position_damper_template: dict[str, dict] = {
+    "properties": {("openCloseCommand", OpenCloseCommand): {}},
+}
+
+
+class G36TwoPositionDamper(Damper):
+    """A damper that is either open or closed, commanded by its
+    ``openCloseCommand``.
+    """
+
+    _class_iri: URIRef = G36.TwoPositionDamper
+
+    def __init__(self, config: dict | None = None, **kwargs):
+        _config = template_update(g36_two_position_damper_template, config)
+        super().__init__(config=_config, **kwargs)
