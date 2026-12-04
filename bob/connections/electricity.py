@@ -12,16 +12,29 @@ from ..enum import ElectricalPhaseIdentifier, Electricity
 _namespace = BOB
 
 # === Generic
-# Undefined Electrical
 
 
-class ElectricalConnection(Connection):
+class Conductor(Connection):
+    """A connection that carries electricity, such as a wire, cable or bus
+    bar.  The ``Electricity_*Connection`` subclasses set the voltage, phases
+    and frequency.
+    """
+
     hasMedium = Electricity
     _class_iri = S223.Conductor
 
     def electrical_phase(self, phase: ElectricalPhaseIdentifier = None):
         self.hasElectricalPhase = phase
         self._data_graph.add((self._node_iri, S223.hasElectricalPhase, phase._node_iri))
+
+
+class ElectricalConnection(Conductor):
+    """A conductor carrying electricity of any voltage, phase or frequency;
+    the parent of the ``Electricity_*Connection`` classes.
+    """
+
+    hasMedium = Electricity
+    _class_iri = S223.Conductor
 
 
 class ElectricalConnectionPoint(ConnectionPoint):

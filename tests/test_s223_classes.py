@@ -15,7 +15,11 @@ import pytest
 from rdflib import RDF, URIRef
 
 from bob.connections.air import AirConnection, CompressedAirConnection, Duct
-from bob.connections.electricity import ElectricalConnection
+from bob.connections.electricity import (
+    Conductor,
+    ElectricalConnection,
+    Electricity_480VLL_3Ph_60HzConnection,
+)
 from bob.connections.liquid import (
     ChilledWaterConnection,
     CondensateConnection,
@@ -242,6 +246,7 @@ SAME_NAMED = [
     row(Computer, S223.Computer),
     row(ComputerPrinter, S223.ComputerPrinter),
     row(ConcentrationSensor, S223.ConcentrationSensor),
+    row(Conductor, S223.Conductor),
     row(Connection, S223.Connection),
     row(Controller, S223.Controller),
     row(CoolingCoil, S223.CoolingCoil),
@@ -374,13 +379,6 @@ SAME_NAMED = [
     row(ZoneGroup, S223.ZoneGroup),
 ]
 
-# s223 classes whose objects are only built by differently named classes for
-# now; these rows move to the standard names as those classes are added
-OTHER_NAMES = [
-    row(ElectricalConnection, S223.Conductor),
-]
-
-
 # standard types that objects of subclasses and variants must also carry
 ANCESTORS = [
     also(OccupantMotionSensor, S223.OccupancySensor),
@@ -429,6 +427,8 @@ ANCESTORS = [
     also(G36FanWithVFD, G36.Fan),
     also(G36ZoneGroup, S223.ZoneGroup),
     also(G36Zone, S223.Zone),
+    also(ElectricalConnection, S223.Conductor),
+    also(Electricity_480VLL_3Ph_60HzConnection, S223.Conductor),
     also(
         ThreePhaseElectricalMeter,
         S223.ElectricityMeter,
@@ -437,7 +437,7 @@ ANCESTORS = [
 ]
 
 
-@pytest.mark.parametrize(("build", "iri"), SAME_NAMED + OTHER_NAMES + ANCESTORS)
+@pytest.mark.parametrize(("build", "iri"), SAME_NAMED + ANCESTORS)
 def test_objects_carry_s223_class(build, iri):
     node = build()
     assert (node._node_iri, RDF.type, iri) in data_graph
