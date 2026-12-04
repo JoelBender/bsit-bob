@@ -16,6 +16,17 @@ from rdflib import RDF, URIRef
 
 from bob.connections.air import AirConnection, Duct
 from bob.connections.electricity import ElectricalConnection
+from bob.connections.liquid import (
+    ChilledWaterConnection,
+    CondensateConnection,
+    CondenserConnection,
+    Glycol15PercentConnection,
+    Glycol30PercentConnection,
+    HotWaterConnection,
+    MixedWaterConnection,
+    SteamConnection,
+    WaterConnection,
+)
 from bob.connections.pipe import Pipe
 from bob.core import (
     S223,
@@ -355,6 +366,15 @@ ANCESTORS = [
     also(Television, S223.ElectronicDisplay),
     also(MicrowaveOven, S223.ElectricOven),
     also(AirConnection, S223.Duct),
+    also(WaterConnection, S223.Pipe),
+    also(HotWaterConnection, S223.Pipe),
+    also(MixedWaterConnection, S223.Pipe),
+    also(SteamConnection, S223.Pipe),
+    also(ChilledWaterConnection, S223.Pipe),
+    also(CondensateConnection, S223.Pipe),
+    also(CondenserConnection, S223.Pipe),
+    also(Glycol15PercentConnection, S223.Pipe),
+    also(Glycol30PercentConnection, S223.Pipe),
     also(
         ThreePhaseElectricalMeter,
         S223.ElectricityMeter,
