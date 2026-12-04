@@ -36,3 +36,9 @@ class Sink(_WaterFixture):
     """A basin with a water supply and a drain, for washing."""
 
     _class_iri: URIRef = S223.Sink
+
+
+class FlushToilet(_WaterFixture):
+    """A toilet that uses a flush of water to empty its bowl."""
+
+    _class_iri: URIRef = S223.FlushToilet

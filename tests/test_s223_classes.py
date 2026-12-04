@@ -72,7 +72,7 @@ from bob.equipment.hvac.valve import ThreeWayValveMixing, TwoWayValve, Valve
 from bob.equipment.hvac.vav import SingleDuctTerminal
 from bob.equipment.lighting.light import Luminaire
 from bob.equipment.network.switch import EthernetSwitch, PoESwitch
-from bob.equipment.plumbing.fixture import Bathtub, Shower, Sink
+from bob.equipment.plumbing.fixture import Bathtub, FlushToilet, Shower, Sink
 from bob.equipment.plumbing.valve import Drain, Faucet
 from bob.externalreference.bacnet import BACnetExternalReference
 from bob.functions import Function
@@ -160,6 +160,7 @@ SAME_NAMED = [
     row(Faucet, S223.Faucet),
     row(Filter, S223.Filter),
     row(FlowSensor, S223.FlowSensor),
+    row(FlushToilet, S223.FlushToilet),
     row(Function, S223.Function),
     row(GaugePressureSensor, S223.GaugePressureSensor, with_kwargs(GaugePressureSensor, hasUnit=UNIT.PA, ofMedium=Air)),
     row(Humidifier, S223.Humidifier),
