@@ -326,7 +326,7 @@ NormalAlarmEnum = EnumerationKind("NormalAlarm", _alt_namespace=P223)
 NormalFaultEnum = EnumerationKind("NormalFault", _alt_namespace=P223)
 Occupancy = EnumerationKind("Occupancy")
 Phase = EnumerationKind("Phase")
-Position = EnumerationKind("Position")
+Position = Binary("Position")
 
 OverriddenAuto = EnumerationKind("OverriddenAuto", _alt_namespace=P223)
 ProtocolEnum = EnumerationKind("Protocol", _alt_namespace=P223)
