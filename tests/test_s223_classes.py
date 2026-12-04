@@ -65,6 +65,7 @@ from bob.equipment.hvac.compressor import Compressor
 from bob.equipment.hvac.coolingtower import CoolingTower
 from bob.equipment.hvac.damper import Damper
 from bob.equipment.hvac.fan import Fan
+from bob.equipment.hvac.fancoil import FanCoilUnit
 from bob.equipment.hvac.filter import Filter
 from bob.equipment.hvac.fumehood import FumeHood
 from bob.equipment.hvac.furnace import Furnace
@@ -169,6 +170,7 @@ SAME_NAMED = [
     row(Equipment, S223.Equipment),
     row(EthernetSwitch, S223.EthernetSwitch, with_kwargs(EthernetSwitch, ports=2, data_rate=1000)),
     row(Fan, S223.Fan),
+    row(FanCoilUnit, S223.FanCoilUnit),
     row(Faucet, S223.Faucet),
     row(FiberEthernetOutlet, S223.FiberEthernetOutlet),
     row(Filter, S223.Filter),
