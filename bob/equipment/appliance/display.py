@@ -1,0 +1,22 @@
+"""Electronic displays."""
+
+from rdflib import URIRef
+
+from ...connections.electricity import ElectricalInletConnectionPoint
+from ...connections.network import SignalInletConnectionPoint
+from ...core import BOB, S223
+from ..electricity import _ElectricalEquipment
+
+_namespace = BOB
+
+
+class ElectronicDisplay(_ElectricalEquipment):
+    """A screen that shows the picture carried by the signal it takes in."""
+
+    _class_iri: URIRef = S223.ElectronicDisplay
+    _template = {
+        "cp": {
+            "electricalInlet": ElectricalInletConnectionPoint,
+            "signalInlet": SignalInletConnectionPoint,
+        },
+    }
