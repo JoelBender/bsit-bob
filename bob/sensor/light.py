@@ -13,8 +13,16 @@ from .sensor import Sensor, split_kwargs
 _namespace = BOB
 
 
-class DaylightSensor(Sensor):
-    _class_iri = S223.Sensor
+class LightSensor(Sensor):
+    """A sensor that observes some aspect of light."""
+
+    _class_iri = S223.LightSensor
+
+
+class DaylightSensor(LightSensor):
+    """A light sensor that detects whether daylight is present."""
+
+    _class_iri = BOB.DaylightSensor
     # measuresMedium: Medium = Light
     observes: PropertyReference  # visible light level -- units?
 
