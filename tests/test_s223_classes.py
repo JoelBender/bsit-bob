@@ -46,6 +46,7 @@ from bob.equipment.architectural.door import Door
 from bob.equipment.architectural.window import Window
 from bob.equipment.control.controller import Controller
 from bob.equipment.electricity.distribution import Transformer
+from bob.equipment.electricity.generation import Battery
 from bob.equipment.electricity.meter import ElectricityMeter, ThreePhaseElectricalMeter
 from bob.equipment.electricity.vfd import VFD
 from bob.equipment.hvac.actuator import Actuator
@@ -162,6 +163,7 @@ SAME_NAMED = [
     row(AirToAirHeatPump, S223.AirToAirHeatPump),
     row(BACnetExternalReference, S223.BACnetExternalReference),
     row(Bathtub, S223.Bathtub),
+    row(Battery, S223.Battery),
     row(BidirectionalConnectionPoint, S223.BidirectionalConnectionPoint, connection_point(BidirectionalConnectionPoint)),
     row(Boiler, S223.Boiler),
     row(ChilledBeam, S223.ChilledBeam),
