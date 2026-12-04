@@ -13,7 +13,7 @@ from ..core import (
     InletConnectionPoint,
     OutletConnectionPoint,
 )
-from ..enum import InfraredSignal, PowerAndSignal, Signal
+from ..enum import RF, InfraredSignal, PowerAndSignal, Signal
 
 _namespace = BOB
 
@@ -102,6 +102,22 @@ class USBInletConnectionPoint(InletConnectionPoint, USBConnectionPoint):
 
 
 class USBOutletConnectionPoint(OutletConnectionPoint, USBConnectionPoint):
+    _class_iri = S223.OutletConnectionPoint
+
+
+# === Radio frequency (for example, coaxial cable to an antenna or a TV)
+
+
+class RFConnectionPoint(ConnectionPoint):
+    _class_iri = BOB.RFConnectionPoint
+    hasMedium = RF
+
+
+class RFInletConnectionPoint(InletConnectionPoint, RFConnectionPoint):
+    _class_iri = S223.InletConnectionPoint
+
+
+class RFOutletConnectionPoint(OutletConnectionPoint, RFConnectionPoint):
     _class_iri = S223.OutletConnectionPoint
 
 

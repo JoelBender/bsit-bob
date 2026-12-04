@@ -9,6 +9,8 @@ from ...connections.network import (
     EthernetOutletConnectionPoint,
     FiberEthernetInletConnectionPoint,
     FiberEthernetOutletConnectionPoint,
+    RFInletConnectionPoint,
+    RFOutletConnectionPoint,
     USBInletConnectionPoint,
     USBOutletConnectionPoint,
 )
@@ -57,3 +59,13 @@ class USBOutlet(_SignalOutlet):
     _class_iri: URIRef = S223.USBOutlet
     signalInlet: USBInletConnectionPoint
     signalOutlet: USBOutletConnectionPoint
+
+
+class RFOutlet(_SignalOutlet):
+    """A wall jack for radio-frequency signals, such as a coaxial outlet for
+    an antenna or cable TV.
+    """
+
+    _class_iri: URIRef = S223.RFOutlet
+    signalInlet: RFInletConnectionPoint
+    signalOutlet: RFOutletConnectionPoint
