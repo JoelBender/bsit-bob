@@ -99,3 +99,15 @@ class CoffeeMaker(_ElectricalEquipment):
             "electricalInlet": ElectricalInletConnectionPoint,
         },
     }
+
+
+class ElectricWaterDispenser(_ElectricalEquipment):
+    """An appliance that serves drinking water, often chilled or heated."""
+
+    _class_iri: URIRef = S223.ElectricWaterDispenser
+    _template = {
+        "cp": {
+            "electricalInlet": ElectricalInletConnectionPoint,
+            "waterInlet": WaterInletConnectionPoint,
+        },
+    }
