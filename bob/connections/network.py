@@ -89,6 +89,22 @@ class FiberEthernetOutletConnectionPoint(OutletConnectionPoint, FiberEthernetCon
     _class_iri = S223.OutletConnectionPoint
 
 
+# === USB
+
+
+class USBConnectionPoint(ConnectionPoint):
+    _class_iri = BOB.USBConnectionPoint
+    hasMedium = Signal.USB
+
+
+class USBInletConnectionPoint(InletConnectionPoint, USBConnectionPoint):
+    _class_iri = S223.InletConnectionPoint
+
+
+class USBOutletConnectionPoint(OutletConnectionPoint, USBConnectionPoint):
+    _class_iri = S223.OutletConnectionPoint
+
+
 # === Networks - PoE
 
 

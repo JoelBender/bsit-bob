@@ -9,6 +9,8 @@ from ...connections.network import (
     EthernetOutletConnectionPoint,
     FiberEthernetInletConnectionPoint,
     FiberEthernetOutletConnectionPoint,
+    USBInletConnectionPoint,
+    USBOutletConnectionPoint,
 )
 from ...core import BOB, S223, Equipment
 from ...template import configure_relations, template_update
@@ -47,3 +49,11 @@ class FiberEthernetOutlet(_SignalOutlet):
     _class_iri: URIRef = S223.FiberEthernetOutlet
     signalInlet: FiberEthernetInletConnectionPoint
     signalOutlet: FiberEthernetOutletConnectionPoint
+
+
+class USBOutlet(_SignalOutlet):
+    """A wall or panel jack for USB."""
+
+    _class_iri: URIRef = S223.USBOutlet
+    signalInlet: USBInletConnectionPoint
+    signalOutlet: USBOutletConnectionPoint

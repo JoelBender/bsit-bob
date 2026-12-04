@@ -71,7 +71,7 @@ from bob.equipment.hvac.stats import Humidistat, Thermostat
 from bob.equipment.hvac.valve import ThreeWayValveMixing, TwoWayValve, Valve
 from bob.equipment.hvac.vav import SingleDuctTerminal
 from bob.equipment.lighting.light import Luminaire
-from bob.equipment.network.outlet import FiberEthernetOutlet, WiredEthernetOutlet
+from bob.equipment.network.outlet import FiberEthernetOutlet, USBOutlet, WiredEthernetOutlet
 from bob.equipment.network.switch import EthernetSwitch, PoESwitch
 from bob.equipment.plumbing.fixture import Bathtub, FlushToilet, Shower, Sink, WaterOutlet
 from bob.equipment.plumbing.valve import Drain, Faucet
@@ -196,6 +196,7 @@ SAME_NAMED = [
     row(TemperatureSensor, S223.TemperatureSensor, with_kwargs(TemperatureSensor, ofMedium=Air)),
     row(Thermostat, S223.Thermostat),
     row(TwoWayValve, S223.TwoWayValve),
+    row(USBOutlet, S223.USBOutlet),
     row(Valve, S223.Valve),
     row(VoltageSensor, S223.VoltageSensor),
     row(WaterOutlet, S223.WaterOutlet),
