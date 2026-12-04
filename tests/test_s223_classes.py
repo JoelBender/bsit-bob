@@ -70,7 +70,7 @@ from bob.equipment.hvac.filter import Filter
 from bob.equipment.hvac.fumehood import FumeHood
 from bob.equipment.hvac.furnace import Furnace
 from bob.equipment.hvac.heatexchanger import AirHeatExchanger, HydronicHeatExchanger
-from bob.equipment.hvac.heatpump import AirToAirHeatPump, HeatPump
+from bob.equipment.hvac.heatpump import AirToAirHeatPump, GroundToAirHeatPump, HeatPump
 from bob.equipment.hvac.humidifier import Humidifier
 from bob.equipment.hvac.pump import Pump
 from bob.equipment.hvac.radiator import Radiator
@@ -185,6 +185,7 @@ SAME_NAMED = [
     row(Function, S223.Function),
     row(Furnace, S223.Furnace),
     row(GaugePressureSensor, S223.GaugePressureSensor, with_kwargs(GaugePressureSensor, hasUnit=UNIT.PA, ofMedium=Air)),
+    row(GroundToAirHeatPump, S223.GroundToAirHeatPump),
     row(HeatPump, S223.HeatPump),
     row(Humidifier, S223.Humidifier),
     row(Humidistat, S223.Humidistat),
@@ -262,6 +263,7 @@ ANCESTORS = [
     also(CO2Sensor, S223.ConcentrationSensor),
     also(DaylightSensor, S223.LightSensor),
     also(AirToAirHeatPump, S223.HeatPump),
+    also(GroundToAirHeatPump, S223.HeatPump),
     also(
         ThreePhaseElectricalMeter,
         S223.ElectricityMeter,
