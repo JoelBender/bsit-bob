@@ -94,7 +94,7 @@ prefixes = {
     "scratch": "http://data.ashrae.org/standard223/si-builder/prototype#",
     "bob": "https://github.com/JoelBender/bsit-bob/",
     "ex": "http://example/",
-    "g36": "http://data.ashrae.org/standard223/1.0/extension/g36#",
+    "g36": "http://data.ashrae.org/standard223/1.0/extensions/g36#",
     "qudt": "http://qudt.org/schema/qudt/",
     "qudtqk": "http://qudt.org/vocab/quantitykind/",
     "unit": "http://qudt.org/vocab/unit/",
