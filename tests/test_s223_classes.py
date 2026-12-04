@@ -127,7 +127,13 @@ from bob.equipment.hvac.radiator import Radiator
 from bob.equipment.hvac.solar import SolarThermalCollector
 from bob.equipment.hvac.stats import Humidistat, Thermostat
 from bob.equipment.hvac.thermalstorage import ThermalEnergyStorageUnit
-from bob.equipment.hvac.valve import ThreeWayValveMixing, TwoWayValve, Valve
+from bob.equipment.hvac.valve import (
+    ThreeWayValve,
+    ThreeWayValveDiverting,
+    ThreeWayValveMixing,
+    TwoWayValve,
+    Valve,
+)
 from bob.equipment.hvac.vav import (
     DualDuctTerminal,
     FanPoweredTerminal,
@@ -319,6 +325,7 @@ SAME_NAMED = [
     row(TerminalUnit, S223.TerminalUnit),
     row(ThermalEnergyStorageUnit, S223.ThermalEnergyStorageUnit),
     row(Thermostat, S223.Thermostat),
+    row(ThreeWayValve, S223.ThreeWayValve),
     row(Turbine, S223.Turbine),
     row(TwoWayValve, S223.TwoWayValve),
     row(USBOutlet, S223.USBOutlet),
@@ -342,7 +349,6 @@ OTHER_NAMES = [
     row(ElectricalConnection, S223.Conductor),
     row(ElectricalHeatingCoil, S223.ElectricResistanceElement),
     row(HotWaterCoil, S223.HeatingCoil),
-    row(ThreeWayValveMixing, S223.ThreeWayValve),
 ]
 
 
@@ -384,6 +390,8 @@ ANCESTORS = [
     also(RefrigerantConnection, S223.Pipe),
     also(NaturalGasConnection, S223.Pipe),
     also(CompressedAirConnection, S223.Pipe),
+    also(ThreeWayValveMixing, S223.ThreeWayValve),
+    also(ThreeWayValveDiverting, S223.ThreeWayValve),
     also(
         ThreePhaseElectricalMeter,
         S223.ElectricityMeter,

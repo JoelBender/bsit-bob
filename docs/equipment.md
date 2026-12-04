@@ -295,15 +295,20 @@ Legend: Signature shows __init__ (minus self). s223 term is derived from _class_
 - Summary: Base class for a valve. Must be subclassed to provide inlet and outlet
 - s223 term: `Valve` (<https://explore.open223.info/s223/Valve>)
 
+### ThreeWayValve
+- Signature: `ThreeWayValve(config: Dict = None, **kwargs)`
+- Summary: A valve with three ports.  Use ``ThreeWayValveMixing`` or
+- s223 term: `ThreeWayValve` (<https://explore.open223.info/s223/ThreeWayValve>)
+
 ### ThreeWayValveDiverting
 - Signature: `ThreeWayValveDiverting(config: Dict = None, **kwargs)`
 - Summary: A diverting valve has 1 inlet and 2 outlets
-- s223 term: `ThreeWayValve` (<https://explore.open223.info/s223/ThreeWayValve>)
+- s223 term: `ThreeWayValve` (<https://explore.open223.info/s223/ThreeWayValve>), through its parent `ThreeWayValve`
 
 ### ThreeWayValveMixing
 - Signature: `ThreeWayValveMixing(config: Dict = None, **kwargs)`
 - Summary: A mixing valve has 2 inlet and 1 outlet
-- s223 term: `ThreeWayValve` (<https://explore.open223.info/s223/ThreeWayValve>)
+- s223 term: `ThreeWayValve` (<https://explore.open223.info/s223/ThreeWayValve>), through its parent `ThreeWayValve`
 
 ### TwoWayValve
 - Signature: `TwoWayValve(config: Dict = None, **kwargs)`
