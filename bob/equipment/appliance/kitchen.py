@@ -24,3 +24,14 @@ class MicrowaveOven(ElectricOven):
     """An electric oven that cooks food with microwaves."""
 
     _class_iri: URIRef = S223.MicrowaveOven
+
+
+class ElectricCooktop(_ElectricalEquipment):
+    """A cooking surface with electric burners or induction zones."""
+
+    _class_iri: URIRef = S223.ElectricCooktop
+    _template = {
+        "cp": {
+            "electricalInlet": ElectricalInletConnectionPoint,
+        },
+    }
