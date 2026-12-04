@@ -181,9 +181,7 @@ Legend: Signature shows __init__ (minus self). s223 term is derived from _class_
 
 ## bob.properties.setpoint
 ### Setpoint
-- Signature: `Setpoint(**kwargs)`
-- Summary: A property to be expressed as a quantity, it has units.
-- s223 term: `Setpoint` (<https://explore.open223.info/s223/Setpoint>)
+- The same class as `bob.core.Setpoint`, imported here.
 
 ## bob.properties.states
 ### DaylightDetected
