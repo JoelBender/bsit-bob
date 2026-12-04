@@ -18,6 +18,7 @@ from ..connections.liquid import (
 from ..core import BOB, G36
 from ..template import configure_relations, template_update
 from .hvac.coil import ChilledWaterCoil, ElectricalHeatingCoil, HotWaterCoil
+from .hvac.damper import Damper
 from .hvac.valve import Valve
 
 _namespace = BOB
@@ -81,3 +82,9 @@ class G36ElectricHeatingCoil(ElectricalHeatingCoil):
     """
 
     _class_iri: URIRef = G36.ElectricHeatingCoil
+
+
+class G36Damper(Damper):
+    """A modulating damper."""
+
+    _class_iri: URIRef = G36.Damper
