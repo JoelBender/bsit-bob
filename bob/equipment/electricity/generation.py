@@ -40,3 +40,12 @@ class PhotovoltaicModule(_ElectricalEquipment):
             "electricalOutlet": Electricity_DCOutletConnectionPoint,
         },
     }
+
+
+class Turbine(_ElectricalEquipment):
+    """Equipment in which a moving fluid, such as steam, gas, water or wind,
+    turns a rotor to make electricity.
+    """
+
+    _class_iri: URIRef = S223.Turbine
+    _template = {"cp": {"electricalOutlet": ElectricalOutletConnectionPoint}}

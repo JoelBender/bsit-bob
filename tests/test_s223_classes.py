@@ -46,7 +46,7 @@ from bob.equipment.architectural.door import Door
 from bob.equipment.architectural.window import Window
 from bob.equipment.control.controller import Controller
 from bob.equipment.electricity.distribution import ElectricityOutlet, Transformer
-from bob.equipment.electricity.generation import Battery, Generator, PhotovoltaicModule
+from bob.equipment.electricity.generation import Battery, Generator, PhotovoltaicModule, Turbine
 from bob.equipment.electricity.meter import ElectricityMeter, ThreePhaseElectricalMeter
 from bob.equipment.electricity.motor import Motor
 from bob.equipment.electricity.vfd import VFD
@@ -243,6 +243,7 @@ SAME_NAMED = [
     row(TerminalUnit, S223.TerminalUnit),
     row(ThermalEnergyStorageUnit, S223.ThermalEnergyStorageUnit),
     row(Thermostat, S223.Thermostat),
+    row(Turbine, S223.Turbine),
     row(TwoWayValve, S223.TwoWayValve),
     row(USBOutlet, S223.USBOutlet),
     row(Valve, S223.Valve),
