@@ -2654,11 +2654,6 @@ This page is generated from the codebase. It lists operator overloads (dunder me
 - __iadd__(self, role: 'EnumerationKind') -> 'Node'  —  Add a role to an equipment
 - __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
 - __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.equipment.electricity._VFD
-- __gt__(self, other: 'Node') -> 'Node'  —  This node contains some other node.
-- __iadd__(self, role: 'EnumerationKind') -> 'Node'  —  Add a role to an equipment
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
 ## bob.equipment.electricity.distribution.ElectricityBreaker
 - __gt__(self, other: 'Node') -> 'Node'  —  This node contains some other node.
 - __iadd__(self, role: 'EnumerationKind') -> 'Node'  —  Add a role to an equipment
@@ -2676,7 +2671,7 @@ This page is generated from the codebase. It lists operator overloads (dunder me
 - __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
 - [WARN] import failed: bob.equipment.electricity.starter: cannot import name '_MotorStarter' from 'bob.equipment.electricity' (D:\0Programmes\Ashrae\github\bsit-bob\.venv\Lib\site-packages\bob\equipment\electricity\__init__.py)
 - [WARN] import failed: bob.equipment.electricity.switch: cannot import name '_Producer' from 'bob.core' (D:\0Programmes\Ashrae\github\bsit-bob\.venv\Lib\site-packages\bob\core.py)
-## bob.equipment.electricity.vfd.VFD
+## bob.equipment.electricity.vfd.VariableFrequencyDrive
 - __gt__(self, other: 'Node') -> 'Node'  —  This node contains some other node.
 - __iadd__(self, role: 'EnumerationKind') -> 'Node'  —  Add a role to an equipment
 - __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.

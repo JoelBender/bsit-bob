@@ -44,9 +44,9 @@ Legend: Signature shows __init__ (minus self). s223 term is derived from _class_
 - [WARN] bob.equipment.electricity.starter: import failed: cannot import name '_MotorStarter' from 'bob.equipment.electricity' (D:\0Programmes\Ashrae\github\bsit-bob\.venv\Lib\site-packages\bob\equipment\electricity\__init__.py)
 - [WARN] bob.equipment.electricity.switch: import failed: cannot import name '_Producer' from 'bob.core' (D:\0Programmes\Ashrae\github\bsit-bob\.venv\Lib\site-packages\bob\core.py)
 ## bob.equipment.electricity.vfd
-### VFD
-- Signature: `VFD(config: Optional[Dict] = None, **kwargs)`
-- Summary: This is required here so actuatesProperty gets its namespace from S223
+### VariableFrequencyDrive
+- Signature: `VariableFrequencyDrive(config: Optional[Dict] = None, **kwargs)`
+- Summary: A drive that sets a motor's speed by changing the frequency and
 - s223 term: `VariableFrequencyDrive` (<https://explore.open223.info/s223/VariableFrequencyDrive>)
 
 ## bob.equipment.hvac.actuator

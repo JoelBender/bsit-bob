@@ -55,7 +55,7 @@ from bob.equipment.electricity.distribution import ElectricityBreaker, Electrici
 from bob.equipment.electricity.generation import Battery, Generator, PhotovoltaicModule, Turbine
 from bob.equipment.electricity.meter import ElectricityMeter, ThreePhaseElectricalMeter
 from bob.equipment.electricity.motor import Motor
-from bob.equipment.electricity.vfd import VFD
+from bob.equipment.electricity.vfd import VariableFrequencyDrive
 from bob.equipment.hvac.actuator import Actuator
 from bob.equipment.hvac.airflowstation import AirFlowMonitor
 from bob.equipment.hvac.airhandlingunit import AirHandlingUnit
@@ -258,6 +258,7 @@ SAME_NAMED = [
     row(TwoWayValve, S223.TwoWayValve),
     row(USBOutlet, S223.USBOutlet),
     row(Valve, S223.Valve),
+    row(VariableFrequencyDrive, S223.VariableFrequencyDrive),
     row(VoltageSensor, S223.VoltageSensor),
     row(WaterOutlet, S223.WaterOutlet),
     row(WaterToAirHeatPump, S223.WaterToAirHeatPump),
@@ -278,7 +279,6 @@ OTHER_NAMES = [
     row(HotWaterCoil, S223.HeatingCoil),
     row(PoESwitch, S223.PowerOverEthernetSwitch, with_kwargs(PoESwitch, ports=2, data_rate=1000)),
     row(ThreeWayValveMixing, S223.ThreeWayValve),
-    row(VFD, S223.VariableFrequencyDrive),
 ]
 
 
