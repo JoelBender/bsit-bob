@@ -4,7 +4,6 @@ from typing import Dict, Optional
 from ..core import (
     G36,
     Domain,
-    DomainSpace,
     Zone,
     ZoneGroup,
 )
@@ -124,10 +123,6 @@ class G36Zone(Zone):
 
     _class_iri = G36.Zone
     hasDomain = Domain.HVAC  # type: ignore[attr-defined]
-
-
-class G36ZoneFromDomainSpace(DomainSpace):
-    _class_iri = G36.Zone
 
 
 VAV_CoolingOnly_template = {
