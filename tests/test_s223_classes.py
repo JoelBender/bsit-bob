@@ -66,6 +66,7 @@ from bob.equipment.hvac.coolingtower import CoolingTower
 from bob.equipment.hvac.damper import Damper
 from bob.equipment.hvac.fan import Fan
 from bob.equipment.hvac.filter import Filter
+from bob.equipment.hvac.fumehood import FumeHood
 from bob.equipment.hvac.heatexchanger import AirHeatExchanger
 from bob.equipment.hvac.humidifier import Humidifier
 from bob.equipment.hvac.pump import Pump
@@ -172,6 +173,7 @@ SAME_NAMED = [
     row(Filter, S223.Filter),
     row(FlowSensor, S223.FlowSensor),
     row(FlushToilet, S223.FlushToilet),
+    row(FumeHood, S223.FumeHood),
     row(Function, S223.Function),
     row(GaugePressureSensor, S223.GaugePressureSensor, with_kwargs(GaugePressureSensor, hasUnit=UNIT.PA, ofMedium=Air)),
     row(Humidifier, S223.Humidifier),
