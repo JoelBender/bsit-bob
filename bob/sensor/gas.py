@@ -26,7 +26,7 @@ _namespace = BOB
 
 
 class GasConcentrationSetpoint(Setpoint):
-    _class_iri = S223.Setpoint
+    _class_iri = BOB.GasConcentrationSetpoint
     hasQuantityKind: URIRef = QUANTITYKIND.DimensionlessRatio
     hasUnit: URIRef = UNIT.PPM
 

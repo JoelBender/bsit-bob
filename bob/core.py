@@ -1230,11 +1230,27 @@ class QuantifiableActuatableProperty(QuantifiableProperty, ActuatableProperty):
 # an aspect would be much more appropriate - Christian
 #
 class Setpoint(QuantifiableProperty):
-    _class_iri: URIRef = S223.Setpoint
+    """A quantity to be held, such as a temperature setpoint.  The standard
+    has no setpoint class: a setpoint is a quantifiable property with the
+    Setpoint aspect, linked from the property it applies to by
+    ``hasSetpoint``.  Objects get the aspect by default, on top of any
+    ``hasAspect`` given.
+    """
+
+    _class_iri: URIRef = BOB.Setpoint
     hasDeadband: Literal
     hasValue: Literal
 
     def __init__(self, **kwargs):
+        from .enum import Aspect  # bob.enum imports this module
+
+        aspects = kwargs.pop("hasAspect", [])
+        if not isinstance(aspects, list):
+            aspects = [aspects]
+        if Aspect.Setpoint not in aspects:  # type: ignore[attr-defined]
+            aspects = [Aspect.Setpoint, *aspects]  # type: ignore[attr-defined]
+        kwargs["hasAspect"] = aspects
+
         _properties = {}
         for k, v in self.__annotations__.items():
             if k in kwargs:

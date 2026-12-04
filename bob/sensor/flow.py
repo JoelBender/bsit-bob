@@ -17,7 +17,7 @@ _namespace = BOB
 
 
 class FlowSetpoint(Setpoint):
-    _class_iri = S223.Setpoint
+    _class_iri = BOB.FlowSetpoint
     hasQuantityKind: URIRef = QUANTITYKIND.VolumeFlowRate
     hasUnit: URIRef
 
