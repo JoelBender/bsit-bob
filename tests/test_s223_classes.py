@@ -77,7 +77,7 @@ from bob.sensor.electricity import ElectricCurrentSensor, VoltageSensor
 from bob.sensor.flow import AirFlowSensor, FlowSensor, WaterFlowSensor
 from bob.sensor.gas import CO2Sensor, ConcentrationSensor
 from bob.sensor.humidity import HumiditySensor
-from bob.sensor.light import DaylightSensor, LightSensor
+from bob.sensor.light import DaylightSensor, IlluminanceSensor, LightSensor
 from bob.sensor.motion import (
     OccupancySensor,
     OccupantCountSensor,
@@ -148,6 +148,7 @@ SAME_NAMED = [
     row(Humidifier, S223.Humidifier),
     row(Humidistat, S223.Humidistat),
     row(HumiditySensor, S223.HumiditySensor, with_kwargs(HumiditySensor, ofMedium=Air)),
+    row(IlluminanceSensor, S223.IlluminanceSensor),
     row(InletConnectionPoint, S223.InletConnectionPoint, connection_point(InletConnectionPoint)),
     row(Junction, S223.Junction),
     row(LightSensor, S223.LightSensor),

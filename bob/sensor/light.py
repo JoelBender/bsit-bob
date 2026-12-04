@@ -1,5 +1,6 @@
 from typing import Any, Dict
 
+from bob.properties.light import Brightness
 from bob.properties.states import DaylightDetected
 
 from ..core import (
@@ -32,6 +33,27 @@ class DaylightSensor(LightSensor):
         observed_property = DaylightDetected(
             label="observed_property",  # needs more focus
             ofMedium=Light.Visible,
+            **_property_kwargs,
+        )
+        _sensor_kwargs["observed_property"] = observed_property
+
+        super().__init__(config=config, **_sensor_kwargs)
+
+
+class IlluminanceSensor(LightSensor):
+    """A light sensor that observes illuminance (light level, in lux by
+    default) of visible light.
+    """
+
+    _class_iri = S223.IlluminanceSensor
+    observes: PropertyReference
+
+    def __init__(self, config: dict[str, Any] = {}, **kwargs: Any) -> None:
+        _sensor_kwargs, _property_kwargs = split_kwargs(kwargs)
+        _property_kwargs.setdefault("ofMedium", Light.Visible)
+
+        observed_property = Brightness(
+            label="observed_property",
             **_property_kwargs,
         )
         _sensor_kwargs["observed_property"] = observed_property
