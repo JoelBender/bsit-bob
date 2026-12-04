@@ -51,6 +51,7 @@ from bob.equipment.appliance.computer import (
 )
 from bob.equipment.appliance.display import ElectronicDisplay, Monitor, Television
 from bob.equipment.appliance.kitchen import (
+    Dishwasher,
     ElectricCooktop,
     ElectricOven,
     Freezer,
@@ -202,6 +203,7 @@ SAME_NAMED = [
     row(CopyMachine, S223.CopyMachine),
     row(CorrelatedColorTemperatureSensor, S223.CorrelatedColorTemperatureSensor),
     row(Damper, S223.Damper),
+    row(Dishwasher, S223.Dishwasher),
     row(DomainSpace, S223.DomainSpace),
     row(Door, S223.Door),
     row(Drain, S223.Drain),

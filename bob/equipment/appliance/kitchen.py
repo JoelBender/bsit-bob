@@ -3,7 +3,10 @@
 from rdflib import URIRef
 
 from ...connections.electricity import ElectricalInletConnectionPoint
-from ...connections.liquid import WaterInletConnectionPoint
+from ...connections.liquid import (
+    WaterInletConnectionPoint,
+    WaterOutletConnectionPoint,
+)
 from ...core import BOB, S223
 from ..electricity import _ElectricalEquipment
 
@@ -68,5 +71,20 @@ class IceMaker(_ElectricalEquipment):
         "cp": {
             "electricalInlet": ElectricalInletConnectionPoint,
             "waterInlet": WaterInletConnectionPoint,
+        },
+    }
+
+
+class Dishwasher(_ElectricalEquipment):
+    """An appliance that washes dishes, taking in clean water and draining
+    the used water.
+    """
+
+    _class_iri: URIRef = S223.Dishwasher
+    _template = {
+        "cp": {
+            "electricalInlet": ElectricalInletConnectionPoint,
+            "waterInlet": WaterInletConnectionPoint,
+            "waterOutlet": WaterOutletConnectionPoint,
         },
     }
