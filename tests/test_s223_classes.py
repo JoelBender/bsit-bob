@@ -72,6 +72,7 @@ from bob.equipment.hvac.furnace import Furnace
 from bob.equipment.hvac.heatexchanger import AirHeatExchanger, HydronicHeatExchanger
 from bob.equipment.hvac.humidifier import Humidifier
 from bob.equipment.hvac.pump import Pump
+from bob.equipment.hvac.radiator import Radiator
 from bob.equipment.hvac.stats import Humidistat, Thermostat
 from bob.equipment.hvac.valve import ThreeWayValveMixing, TwoWayValve, Valve
 from bob.equipment.hvac.vav import SingleDuctTerminal
@@ -204,6 +205,7 @@ SAME_NAMED = [
     row(QuantifiableActuatableProperty, S223.QuantifiableActuatableProperty),
     row(QuantifiableObservableProperty, S223.QuantifiableObservableProperty),
     row(QuantifiableProperty, S223.QuantifiableProperty),
+    row(Radiator, S223.Radiator),
     row(RFOutlet, S223.RFOutlet),
     row(Sensor, S223.Sensor),
     row(Shower, S223.Shower),
