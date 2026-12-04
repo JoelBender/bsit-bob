@@ -49,7 +49,7 @@ from bob.equipment.appliance.computer import (
     PersonalComputer,
     ServerComputer,
 )
-from bob.equipment.appliance.display import ElectronicDisplay
+from bob.equipment.appliance.display import ElectronicDisplay, Monitor
 from bob.equipment.architectural.door import Door
 from bob.equipment.architectural.window import Window
 from bob.equipment.control.controller import Controller
@@ -237,6 +237,7 @@ SAME_NAMED = [
     row(Junction, S223.Junction),
     row(LightSensor, S223.LightSensor),
     row(Luminaire, S223.Luminaire),
+    row(Monitor, S223.Monitor),
     row(Motor, S223.Motor),
     row(ObservableProperty, S223.ObservableProperty),
     row(OccupancySensor, S223.OccupancySensor),
@@ -318,6 +319,7 @@ ANCESTORS = [
     also(ElectricEnergyTransformer, S223.ElectricEnergyConverter),
     also(PersonalComputer, S223.Computer),
     also(ServerComputer, S223.Computer),
+    also(Monitor, S223.ElectronicDisplay),
     also(
         ThreePhaseElectricalMeter,
         S223.ElectricityMeter,
