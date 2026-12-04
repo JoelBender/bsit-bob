@@ -30,3 +30,9 @@ class Shower(_WaterFixture):
     """A fixture that sprays water over a person."""
 
     _class_iri: URIRef = S223.Shower
+
+
+class Sink(_WaterFixture):
+    """A basin with a water supply and a drain, for washing."""
+
+    _class_iri: URIRef = S223.Sink
