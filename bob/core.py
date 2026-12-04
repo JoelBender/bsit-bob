@@ -747,8 +747,13 @@ class Node(metaclass=NodeMetaclass):
                 cls._attr_uriref[attr] = attr_uriref
                 cls._schema_graph.add((attr_uriref, RDF.type, RDF.Property))
                 if sh_property:
+                    # constituents have no class IRI of their own
                     cls._schema_graph.add(
-                        (sh_property, SH["class"], attr_type._class_iri),
+                        (
+                            sh_property,
+                            SH["class"],
+                            attr_type._class_iri or S223.EnumerationKind,
+                        ),
                     )
 
             else:
@@ -1581,6 +1586,14 @@ Domain = EnumerationKind("Domain")
 
 
 class Constituent(EnumerationKind):
+    """A constituent of a medium, such as H2O or CO2.  Each constituent is an
+    enumeration below ``Medium.Constituent`` (s223:Medium-Constituent).
+    """
+
+    # no class of its own: the standard has no s223:Constituent, so
+    # constituents are typed s223:EnumerationKind like other enumerations
+    _class_iri = None
+
     def __init__(self, name, *args, **kwargs) -> None:
         _log.debug("Constituent.__init__ %r", name)
 
@@ -1600,15 +1613,14 @@ class Constituent(EnumerationKind):
         self._schema_graph.add((self._node_iri, RDF.type, self._node_iri))
         self._schema_graph.add((self._node_iri, RDF.type, SH.NodeShape))
 
-        self._schema_graph.add(
-            (self._node_iri, RDFS.subClassOf, _namespace["Constituent"]),
-        )
-
-        # funky parents
+        # its parents are Medium.Constituent and that enumeration's own
+        # parents, as for any other enumeration child
         self._parent = Medium.Constituent
-        Medium.Constituent._children.add(self)
-        Medium._children.add(self)
-        Substance._children.add(self)
+        pnode = Medium.Constituent
+        while pnode:
+            pnode._children.add(self)
+            self._schema_graph.add((self._node_iri, RDFS.subClassOf, pnode._node_iri))
+            pnode = pnode._parent
 
     # def __call__(self, *args, **kwargs):
     #     raise NotImplementedError("no sub-constituents")
