@@ -61,6 +61,7 @@ from bob.equipment.appliance.kitchen import (
     MicrowaveOven,
     Refrigerator,
 )
+from bob.equipment.appliance.laundry import ClothesWasher
 from bob.equipment.architectural.door import Door
 from bob.equipment.architectural.window import Window
 from bob.equipment.control.controller import Controller
@@ -194,6 +195,7 @@ SAME_NAMED = [
     row(Boiler, S223.Boiler),
     row(ChilledBeam, S223.ChilledBeam),
     row(Chiller, S223.Chiller),
+    row(ClothesWasher, S223.ClothesWasher),
     row(CoffeeMaker, S223.CoffeeMaker),
     row(Coil, S223.Coil),
     row(Compressor, S223.Compressor),
