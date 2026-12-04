@@ -74,6 +74,7 @@ from bob.equipment.network.switch import EthernetSwitch, PoESwitch
 from bob.externalreference.bacnet import BACnetExternalReference
 from bob.functions import Function
 from bob.sensor.electricity import VoltageSensor
+from bob.sensor.flow import AirFlowSensor, FlowSensor, WaterFlowSensor
 from bob.sensor.humidity import HumiditySensor
 from bob.sensor.motion import OccupancySensor, OccupantMotionSensor, OccupantPresenceSensor
 from bob.sensor.particle import ParticulateSensor
@@ -133,6 +134,7 @@ SAME_NAMED = [
     row(EthernetSwitch, S223.EthernetSwitch, with_kwargs(EthernetSwitch, ports=2, data_rate=1000)),
     row(Fan, S223.Fan),
     row(Filter, S223.Filter),
+    row(FlowSensor, S223.FlowSensor),
     row(Function, S223.Function),
     row(Humidifier, S223.Humidifier),
     row(Humidistat, S223.Humidistat),
@@ -186,10 +188,12 @@ OTHER_NAMES = [
 ]
 
 
-# standard ancestor types that a parent class used to miss
+# standard types that objects of subclasses and variants must also carry
 ANCESTORS = [
     also(OccupantMotionSensor, S223.OccupancySensor),
     also(OccupantPresenceSensor, S223.OccupancySensor),
+    also(AirFlowSensor, S223.FlowSensor),
+    also(WaterFlowSensor, S223.FlowSensor),
 ]
 
 

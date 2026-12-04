@@ -23,7 +23,9 @@ class FlowSetpoint(Setpoint):
 
 
 class FlowSensor(Sensor):
-    _class_iri = S223.Sensor
+    """A sensor that observes the flow rate of a medium."""
+
+    _class_iri = S223.FlowSensor
     observes: PropertyReference  # Flow
 
     def __init__(self, config: dict[str, Any] = {}, **kwargs: Any) -> None:
@@ -39,7 +41,9 @@ class FlowSensor(Sensor):
 
 
 class AirFlowSensor(FlowSensor):
-    _class_iri = S223.Sensor
+    """A flow sensor for air."""
+
+    _class_iri = BOB.AirFlowSensor
 
     # typical unit : hasUnit=UNIT["FT3-PER-MIN"]
     def __init__(self, config: dict[str, Any] = {}, **kwargs: Any) -> None:
@@ -47,7 +51,9 @@ class AirFlowSensor(FlowSensor):
 
 
 class WaterFlowSensor(FlowSensor):
-    _class_iri = S223.Sensor
+    """A flow sensor for water."""
+
+    _class_iri = BOB.WaterFlowSensor
 
     # typical unit : hasUnit=UNIT["GAL_UK-PER-MIN"]
     def __init__(self, config: dict[str, Any] = {}, **kwargs: Any) -> None:
