@@ -72,6 +72,7 @@ from bob.equipment.hvac.valve import ThreeWayValveMixing, TwoWayValve, Valve
 from bob.equipment.hvac.vav import SingleDuctTerminal
 from bob.equipment.lighting.light import Luminaire
 from bob.equipment.network.switch import EthernetSwitch, PoESwitch
+from bob.equipment.plumbing.valve import Drain
 from bob.externalreference.bacnet import BACnetExternalReference
 from bob.functions import Function
 from bob.sensor.electricity import ElectricCurrentSensor, VoltageSensor
@@ -144,6 +145,7 @@ SAME_NAMED = [
     row(Damper, S223.Damper),
     row(DomainSpace, S223.DomainSpace),
     row(Door, S223.Door),
+    row(Drain, S223.Drain),
     row(DuvSensor, S223.DuvSensor),
     row(ElectricCurrentSensor, S223.ElectricCurrentSensor),
     row(ElectricityMeter, S223.ElectricityMeter),
