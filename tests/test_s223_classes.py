@@ -77,7 +77,12 @@ from bob.sensor.electricity import ElectricCurrentSensor, VoltageSensor
 from bob.sensor.flow import AirFlowSensor, FlowSensor, WaterFlowSensor
 from bob.sensor.gas import CO2Sensor, ConcentrationSensor
 from bob.sensor.humidity import HumiditySensor
-from bob.sensor.light import DaylightSensor, IlluminanceSensor, LightSensor
+from bob.sensor.light import (
+    CorrelatedColorTemperatureSensor,
+    DaylightSensor,
+    IlluminanceSensor,
+    LightSensor,
+)
 from bob.sensor.motion import (
     OccupancySensor,
     OccupantCountSensor,
@@ -132,6 +137,7 @@ SAME_NAMED = [
     row(ConcentrationSensor, S223.ConcentrationSensor),
     row(Connection, S223.Connection),
     row(Controller, S223.Controller),
+    row(CorrelatedColorTemperatureSensor, S223.CorrelatedColorTemperatureSensor),
     row(Damper, S223.Damper),
     row(DomainSpace, S223.DomainSpace),
     row(Door, S223.Door),
