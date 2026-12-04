@@ -18,3 +18,9 @@ class ElectricOven(_ElectricalEquipment):
             "electricalInlet": ElectricalInletConnectionPoint,
         },
     }
+
+
+class MicrowaveOven(ElectricOven):
+    """An electric oven that cooks food with microwaves."""
+
+    _class_iri: URIRef = S223.MicrowaveOven
