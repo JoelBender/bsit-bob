@@ -42,3 +42,9 @@ class FlushToilet(_WaterFixture):
     """A toilet that uses a flush of water to empty its bowl."""
 
     _class_iri: URIRef = S223.FlushToilet
+
+
+class WaterOutlet(_WaterFixture):
+    """A point where water is drawn from the supply, such as a hose bibb or a drinking fountain."""
+
+    _class_iri: URIRef = S223.WaterOutlet

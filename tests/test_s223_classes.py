@@ -72,7 +72,7 @@ from bob.equipment.hvac.valve import ThreeWayValveMixing, TwoWayValve, Valve
 from bob.equipment.hvac.vav import SingleDuctTerminal
 from bob.equipment.lighting.light import Luminaire
 from bob.equipment.network.switch import EthernetSwitch, PoESwitch
-from bob.equipment.plumbing.fixture import Bathtub, FlushToilet, Shower, Sink
+from bob.equipment.plumbing.fixture import Bathtub, FlushToilet, Shower, Sink, WaterOutlet
 from bob.equipment.plumbing.valve import Drain, Faucet
 from bob.externalreference.bacnet import BACnetExternalReference
 from bob.functions import Function
@@ -196,6 +196,7 @@ SAME_NAMED = [
     row(TwoWayValve, S223.TwoWayValve),
     row(Valve, S223.Valve),
     row(VoltageSensor, S223.VoltageSensor),
+    row(WaterOutlet, S223.WaterOutlet),
     row(Window, S223.Window),
     row(Zone, S223.Zone),
     row(ZoneGroup, S223.ZoneGroup),
