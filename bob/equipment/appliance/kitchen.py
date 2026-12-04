@@ -35,3 +35,14 @@ class ElectricCooktop(_ElectricalEquipment):
             "electricalInlet": ElectricalInletConnectionPoint,
         },
     }
+
+
+class Refrigerator(_ElectricalEquipment):
+    """An appliance that keeps food cold, above freezing."""
+
+    _class_iri: URIRef = S223.Refrigerator
+    _template = {
+        "cp": {
+            "electricalInlet": ElectricalInletConnectionPoint,
+        },
+    }

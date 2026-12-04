@@ -50,7 +50,12 @@ from bob.equipment.appliance.computer import (
     ServerComputer,
 )
 from bob.equipment.appliance.display import ElectronicDisplay, Monitor, Television
-from bob.equipment.appliance.kitchen import ElectricCooktop, ElectricOven, MicrowaveOven
+from bob.equipment.appliance.kitchen import (
+    ElectricCooktop,
+    ElectricOven,
+    MicrowaveOven,
+    Refrigerator,
+)
 from bob.equipment.architectural.door import Door
 from bob.equipment.architectural.window import Window
 from bob.equipment.control.controller import Controller
@@ -261,6 +266,7 @@ SAME_NAMED = [
     row(QuantifiableObservableProperty, S223.QuantifiableObservableProperty),
     row(QuantifiableProperty, S223.QuantifiableProperty),
     row(Radiator, S223.Radiator),
+    row(Refrigerator, S223.Refrigerator),
     row(RFOutlet, S223.RFOutlet),
     row(Sensor, S223.Sensor),
     row(ServerComputer, S223.ServerComputer),
