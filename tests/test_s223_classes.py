@@ -46,7 +46,7 @@ from bob.equipment.architectural.door import Door
 from bob.equipment.architectural.window import Window
 from bob.equipment.control.controller import Controller
 from bob.equipment.electricity.distribution import ElectricityOutlet, Transformer
-from bob.equipment.electricity.generation import Battery, Generator
+from bob.equipment.electricity.generation import Battery, Generator, PhotovoltaicModule
 from bob.equipment.electricity.meter import ElectricityMeter, ThreePhaseElectricalMeter
 from bob.equipment.electricity.motor import Motor
 from bob.equipment.electricity.vfd import VFD
@@ -223,6 +223,7 @@ SAME_NAMED = [
     row(OutdoorPhysicalSpace, S223.OutdoorPhysicalSpace),
     row(OutletConnectionPoint, S223.OutletConnectionPoint, connection_point(OutletConnectionPoint)),
     row(ParticulateSensor, S223.ParticulateSensor),
+    row(PhotovoltaicModule, S223.PhotovoltaicModule),
     row(PhysicalSpace, S223.PhysicalSpace),
     row(PressureSensor, S223.PressureSensor, with_kwargs(PressureSensor, hasUnit=UNIT.PA, ofMedium=Air)),
     row(Property, S223.Property),

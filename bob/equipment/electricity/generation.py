@@ -2,8 +2,10 @@ from rdflib import URIRef
 
 from ...connections.electricity import (
     Electricity_DCBidirectionalConnectionPoint,
+    Electricity_DCOutletConnectionPoint,
     ElectricalOutletConnectionPoint,
 )
+from ...connections.light import LightInletConnectionPoint
 from ...core import BOB, S223
 from . import _ElectricalEquipment
 
@@ -26,3 +28,15 @@ class Generator(_ElectricalEquipment):
 
     _class_iri: URIRef = S223.Generator
     _template = {"cp": {"electricalOutlet": ElectricalOutletConnectionPoint}}
+
+
+class PhotovoltaicModule(_ElectricalEquipment):
+    """A solar panel: equipment that turns light into DC electricity."""
+
+    _class_iri: URIRef = S223.PhotovoltaicModule
+    _template = {
+        "cp": {
+            "lightInlet": LightInletConnectionPoint,
+            "electricalOutlet": Electricity_DCOutletConnectionPoint,
+        },
+    }
