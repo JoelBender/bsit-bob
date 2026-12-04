@@ -13,9 +13,9 @@ _log = logging.getLogger(__name__)
 # namespace
 _namespace = BOB
 
-TerminalUnit_template = {
+single_duct_terminal_template = {
     "equipment": {
-        ("damper", Damper): {"comment": "VAV Box Damper including"},
+        ("damper", Damper): {"comment": "Terminal unit damper"},
         # ("flow_sensor", AirFlowSensor): {"comment": "Air flow sensor"}
     },
 }
@@ -25,17 +25,19 @@ class TerminalUnit(Equipment):
     """Equipment at the end of an air distribution system that controls the
     air delivered to a space, such as a VAV box.
 
-    The outlet is paired with the inlet; subclasses that mix more than one
-    inlet stream set ``_pair_air_inlet`` to false.
+    Subclasses set ``_template`` to the equipment they contain.  The outlet
+    is paired with the inlet; subclasses that mix more than one inlet stream
+    set ``_pair_air_inlet`` to false.
     """
 
     _class_iri: URIRef = S223.TerminalUnit
+    _template: dict = {}
     _pair_air_inlet: bool = True
     airInlet: AirInletConnectionPoint
     airOutlet: AirOutletConnectionPoint
 
     def __init__(self, config: dict | None = None, **kwargs):
-        _config = template_update({}, config=config)
+        _config = template_update(self._template, config=config)
         kwargs = {**_config.pop("params", {}), **kwargs}
         _log.info(f"{self.__class__.__name__}.__init__ {_config} {kwargs}")
         _relations = _config.pop("relations", [])
@@ -46,6 +48,9 @@ class TerminalUnit(Equipment):
 
 
 class SingleDuctTerminal(TerminalUnit):
-    """A terminal unit fed by a single supply air duct."""
+    """A terminal unit fed by a single supply air duct, with a damper that
+    sets the air flow.
+    """
 
     _class_iri: URIRef = S223.SingleDuctTerminal
+    _template = single_duct_terminal_template
