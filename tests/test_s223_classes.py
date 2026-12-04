@@ -52,6 +52,7 @@ from bob.equipment.hvac.actuator import Actuator
 from bob.equipment.hvac.airflowstation import AirFlowMonitor
 from bob.equipment.hvac.airhandlingunit import AirHandlingUnit
 from bob.equipment.hvac.boiler import Boiler
+from bob.equipment.hvac.chilledbeam import ChilledBeam
 from bob.equipment.hvac.chiller import Chiller
 from bob.equipment.hvac.coil import (
     Coil,
@@ -143,6 +144,7 @@ SAME_NAMED = [
     row(Bathtub, S223.Bathtub),
     row(BidirectionalConnectionPoint, S223.BidirectionalConnectionPoint, connection_point(BidirectionalConnectionPoint)),
     row(Boiler, S223.Boiler),
+    row(ChilledBeam, S223.ChilledBeam),
     row(Chiller, S223.Chiller),
     row(Coil, S223.Coil),
     row(Compressor, S223.Compressor),
