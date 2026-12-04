@@ -48,6 +48,7 @@ from bob.equipment.control.controller import Controller
 from bob.equipment.electricity.distribution import ElectricityOutlet, Transformer
 from bob.equipment.electricity.generation import Battery, Generator
 from bob.equipment.electricity.meter import ElectricityMeter, ThreePhaseElectricalMeter
+from bob.equipment.electricity.motor import Motor
 from bob.equipment.electricity.vfd import VFD
 from bob.equipment.hvac.actuator import Actuator
 from bob.equipment.hvac.airflowstation import AirFlowMonitor
@@ -213,6 +214,7 @@ SAME_NAMED = [
     row(Junction, S223.Junction),
     row(LightSensor, S223.LightSensor),
     row(Luminaire, S223.Luminaire),
+    row(Motor, S223.Motor),
     row(ObservableProperty, S223.ObservableProperty),
     row(OccupancySensor, S223.OccupancySensor),
     row(OccupantCountSensor, S223.OccupantCountSensor),
