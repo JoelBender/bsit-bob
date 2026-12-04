@@ -79,3 +79,21 @@ class LightVisibleOutletZoneConnectionPoint(
     LightVisibleZoneConnectionPoint, OutletZoneConnectionPoint,
 ):
     _class_iri = BOB.OutletZoneConnectionPoint
+
+
+class LightInfraredConnectionPoint(ConnectionPoint):
+    """Infrared light, such as the radiant heat given off by a heater."""
+
+    hasMedium = Light.Infrared  # type: ignore[attr-defined]
+
+
+class LightInfraredInletConnectionPoint(
+    LightInfraredConnectionPoint, InletConnectionPoint,
+):
+    _class_iri = S223.InletConnectionPoint
+
+
+class LightInfraredOutletConnectionPoint(
+    LightInfraredConnectionPoint, OutletConnectionPoint,
+):
+    _class_iri = S223.OutletConnectionPoint
