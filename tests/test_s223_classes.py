@@ -99,6 +99,7 @@ from bob.equipment.g36 import (
     G36Damper,
     G36ElectricHeatingCoil,
     G36Fan,
+    G36FanWithVFD,
     G36HotWaterCoil,
     G36HotWaterValve,
     G36TwoPositionDamper,
@@ -292,6 +293,7 @@ SAME_NAMED = [
     row(G36Damper, G36.Damper),
     row(G36ElectricHeatingCoil, G36.ElectricHeatingCoil),
     row(G36Fan, G36.Fan),
+    row(G36FanWithVFD, G36.FanWithVFD),
     row(G36HotWaterCoil, G36.HotWaterCoil),
     row(G36HotWaterValve, G36.HotWaterValve),
     row(G36TwoPositionDamper, G36.TwoPositionDamper),
@@ -421,6 +423,7 @@ ANCESTORS = [
     also(HotWaterCoil, S223.HeatingCoil),
     also(ElectricalHeatingCoil, S223.ElectricResistanceElement),
     also(ImmersedResistanceHeaterElement, S223.ElectricResistanceElement),
+    also(G36FanWithVFD, G36.Fan),
     also(
         ThreePhaseElectricalMeter,
         S223.ElectricityMeter,

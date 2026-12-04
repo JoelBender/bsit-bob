@@ -16,6 +16,7 @@ from ..connections.liquid import (
     HotWaterOutletConnectionPoint,
 )
 from ..core import BOB, G36
+from ..properties.ratio import PercentCommand
 from ..properties.states import OnOffCommand, OpenCloseCommand
 from ..template import configure_relations, template_update
 from .hvac.coil import ChilledWaterCoil, ElectricalHeatingCoil, HotWaterCoil
@@ -122,3 +123,20 @@ class G36Fan(Fan):
 
     def __init__(self, config: dict | None = None, **kwargs):
         super().__init__(config=template_update(self._g36_template, config), **kwargs)
+
+
+g36_fan_with_vfd_template: dict[str, dict] = {
+    "properties": {
+        ("onOffCommand", OnOffCommand): {},
+        ("speedCommand", PercentCommand): {},
+    },
+}
+
+
+class G36FanWithVFD(G36Fan):
+    """A fan driven by a variable frequency drive: started and stopped by its
+    ``onOffCommand``, with its speed set by ``speedCommand`` as a percentage.
+    """
+
+    _class_iri: URIRef = G36.FanWithVFD
+    _g36_template = g36_fan_with_vfd_template
