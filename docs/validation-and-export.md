@@ -14,4 +14,11 @@ Common checks
 
 Exporting TTL
 - si-builder builds an RDF graph; projects typically dump TTL during their own build step.
-- Use the same patterns found in tests to serialize the graph in your pipeline.
+- Serialize the graph with `dump()`:
+```python
+from bob.core import dump
+
+dump(filename="model.ttl")  # the data graph; dump() alone writes to stdout
+```
+- To see the graphs the tests build, run `pytest --ttl`; the files go to
+  `tests/ttl/` (or `--ttl-dir DIR`).

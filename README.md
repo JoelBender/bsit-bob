@@ -38,6 +38,13 @@ pytest .\tests\
 cd /path/to/si-builder
 pytest tests/
 ```
+- To look at the graphs the tests build, add `--ttl`. Each test's data graph is
+  written to `tests/ttl/<module>.<test>.ttl` and the session's schema graph to
+  `tests/ttl/schema.ttl` (ignored by git). Use `--ttl-dir DIR` to write them
+  somewhere else.
+```bash
+pytest tests/ --ttl
+```
 
 Build documentation (HTML)
 This runs helpers, executes examples to generate TTL, renders SVG graphs, and builds Sphinx.
