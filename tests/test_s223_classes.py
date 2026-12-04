@@ -49,8 +49,9 @@ from bob.equipment.electricity.converter import (
     ElectricEnergyConverter,
     ElectricEnergyDCDCConverter,
     ElectricEnergyInverter,
+    ElectricEnergyTransformer,
 )
-from bob.equipment.electricity.distribution import ElectricityOutlet, Transformer
+from bob.equipment.electricity.distribution import ElectricityOutlet
 from bob.equipment.electricity.generation import Battery, Generator, PhotovoltaicModule, Turbine
 from bob.equipment.electricity.meter import ElectricityMeter, ThreePhaseElectricalMeter
 from bob.equipment.electricity.motor import Motor
@@ -191,6 +192,7 @@ SAME_NAMED = [
     row(ElectricEnergyConverter, S223.ElectricEnergyConverter),
     row(ElectricEnergyDCDCConverter, S223.ElectricEnergyDCDCConverter),
     row(ElectricEnergyInverter, S223.ElectricEnergyInverter),
+    row(ElectricEnergyTransformer, S223.ElectricEnergyTransformer),
     row(ElectricityMeter, S223.ElectricityMeter),
     row(ElectricityOutlet, S223.ElectricityOutlet),
     row(EnumerableProperty, S223.EnumerableProperty),
@@ -275,11 +277,6 @@ OTHER_NAMES = [
     row(HotWaterCoil, S223.HeatingCoil),
     row(PoESwitch, S223.PowerOverEthernetSwitch, with_kwargs(PoESwitch, ports=2, data_rate=1000)),
     row(ThreeWayValveMixing, S223.ThreeWayValve),
-    row(
-        Transformer,
-        S223.ElectricEnergyTransformer,
-        marks=pytest.mark.xfail(raises=KeyError, strict=True, reason="Transformer() fails: KeyError 'electricalInlet'"),
-    ),
     row(VFD, S223.VariableFrequencyDrive),
 ]
 
@@ -303,6 +300,7 @@ ANCESTORS = [
     also(DualDuctTerminal, S223.TerminalUnit),
     also(ElectricEnergyDCDCConverter, S223.ElectricEnergyConverter),
     also(ElectricEnergyInverter, S223.ElectricEnergyConverter),
+    also(ElectricEnergyTransformer, S223.ElectricEnergyConverter),
     also(
         ThreePhaseElectricalMeter,
         S223.ElectricityMeter,

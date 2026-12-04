@@ -1,6 +1,7 @@
 from rdflib import URIRef
 
 from ...connections.electricity import (
+    Electricity_ACInletConnectionPoint,
     Electricity_ACOutletConnectionPoint,
     Electricity_DCInletConnectionPoint,
     Electricity_DCOutletConnectionPoint,
@@ -8,6 +9,7 @@ from ...connections.electricity import (
     ElectricalOutletConnectionPoint,
 )
 from ...core import BOB, S223
+from ...properties import ElectricPowerkW
 from . import _ElectricalEquipment
 
 _namespace = BOB
@@ -51,3 +53,21 @@ class ElectricEnergyInverter(ElectricEnergyConverter):
             "electricalOutlet": Electricity_ACOutletConnectionPoint,
         },
     }
+
+
+class ElectricEnergyTransformer(ElectricEnergyConverter):
+    """A converter that changes AC electricity from one voltage to another.
+
+    The connection points default to AC of any voltage; pass the specific
+    classes for the two sides, e.g.
+    ``electricalInlet=Electricity_480VLL_3Ph_60HzInletConnectionPoint``.
+    """
+
+    _class_iri: URIRef = S223.ElectricEnergyTransformer
+    _template = {
+        "cp": {
+            "electricalInlet": Electricity_ACInletConnectionPoint,
+            "electricalOutlet": Electricity_ACOutletConnectionPoint,
+        },
+    }
+    hasPower: ElectricPowerkW

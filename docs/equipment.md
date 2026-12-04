@@ -23,16 +23,17 @@ Legend: Signature shows __init__ (minus self). s223 term is derived from _class_
 - Summary: A controller executes function blocks and connect to other Equipment
 - s223 term: `Controller` (<https://explore.open223.info/s223/Controller>)
 
+## bob.equipment.electricity.converter
+### ElectricEnergyTransformer
+- Signature: `ElectricEnergyTransformer(config: Optional[Dict] = None, **kwargs)`
+- Summary: A converter that changes AC electricity from one voltage to another.
+- s223 term: `ElectricEnergyTransformer` (<https://explore.open223.info/s223/ElectricEnergyTransformer>)
+
 ## bob.equipment.electricity.distribution
 ### CircuitBreaker
 - Signature: `CircuitBreaker(config: Dict = {}, **kwargs)`
 - Summary: A Equipment is normally a physical entity that one might buy from a vendor - a tangible object designed to accomplish a specific task.
 - s223 term: `ElectricBreaker` (<https://explore.open223.info/s223/ElectricBreaker>)
-
-### Transformer
-- Signature: `Transformer(config: Dict = {}, **kwargs)`
-- Summary: A Equipment is normally a physical entity that one might buy from a vendor - a tangible object designed to accomplish a specific task.
-- s223 term: `ElectricEnergyTransformer` (<https://explore.open223.info/s223/ElectricEnergyTransformer>)
 
 ## bob.equipment.electricity.meter
 ### ThreePhaseElectricalMeter
