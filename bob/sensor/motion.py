@@ -17,7 +17,9 @@ _namespace = S223
 
 
 class OccupancySensor(Sensor):
-    _class_iri = S223.Sensor
+    """A sensor that detects people in a space, or counts them."""
+
+    _class_iri = S223.OccupancySensor
 
 
 class OccupantMotionSensor(OccupancySensor):

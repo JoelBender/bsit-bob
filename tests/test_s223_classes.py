@@ -74,7 +74,7 @@ from bob.equipment.network.switch import EthernetSwitch, PoESwitch
 from bob.externalreference.bacnet import BACnetExternalReference
 from bob.functions import Function
 from bob.sensor.humidity import HumiditySensor
-from bob.sensor.motion import OccupantMotionSensor, OccupantPresenceSensor
+from bob.sensor.motion import OccupancySensor, OccupantMotionSensor, OccupantPresenceSensor
 from bob.sensor.particle import ParticulateSensor
 from bob.sensor.pressure import PressureSensor
 from bob.sensor.sensor import Sensor
@@ -101,6 +101,11 @@ def row(cls: type[Node], iri: URIRef, build: Callable[[], Node] | None = None, *
         id=cls.__name__,
         **marks,
     )
+
+
+def also(cls: type[Node], iri: URIRef, build: Callable[[], Node] | None = None):
+    """A standard ancestor (or variant parent) type the objects must also carry."""
+    return pytest.param(build or with_kwargs(cls), iri, id=f"{cls.__name__}-{iri.split('#')[-1]}")
 
 
 # classes with the same name as their s223 class
@@ -135,6 +140,7 @@ SAME_NAMED = [
     row(Junction, S223.Junction),
     row(Luminaire, S223.Luminaire),
     row(ObservableProperty, S223.ObservableProperty),
+    row(OccupancySensor, S223.OccupancySensor),
     row(OccupantMotionSensor, S223.OccupantMotionSensor),
     row(OccupantPresenceSensor, S223.OccupantPresenceSensor),
     row(OutletConnectionPoint, S223.OutletConnectionPoint, connection_point(OutletConnectionPoint)),
@@ -178,7 +184,14 @@ OTHER_NAMES = [
 ]
 
 
-@pytest.mark.parametrize(("build", "iri"), SAME_NAMED + OTHER_NAMES)
+# standard ancestor types that a parent class used to miss
+ANCESTORS = [
+    also(OccupantMotionSensor, S223.OccupancySensor),
+    also(OccupantPresenceSensor, S223.OccupancySensor),
+]
+
+
+@pytest.mark.parametrize(("build", "iri"), SAME_NAMED + OTHER_NAMES + ANCESTORS)
 def test_objects_carry_s223_class(build, iri):
     node = build()
     assert (node._node_iri, RDF.type, iri) in data_graph
