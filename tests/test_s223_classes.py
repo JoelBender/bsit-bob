@@ -54,6 +54,7 @@ from bob.equipment.appliance.kitchen import (
     ElectricCooktop,
     ElectricOven,
     Freezer,
+    IceMaker,
     MicrowaveOven,
     Refrigerator,
 )
@@ -242,6 +243,7 @@ SAME_NAMED = [
     row(Humidistat, S223.Humidistat),
     row(HumiditySensor, S223.HumiditySensor, with_kwargs(HumiditySensor, ofMedium=Air)),
     row(HydronicHeatExchanger, S223.HydronicHeatExchanger),
+    row(IceMaker, S223.IceMaker),
     row(IlluminanceSensor, S223.IlluminanceSensor),
     row(InletConnectionPoint, S223.InletConnectionPoint, connection_point(InletConnectionPoint)),
     row(Junction, S223.Junction),
