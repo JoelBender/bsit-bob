@@ -31,8 +31,18 @@ class GasConcentrationSetpoint(Setpoint):
     hasUnit: URIRef = UNIT.PPM
 
 
-class GasConcentrationSensor(Sensor):
-    _class_iri = S223.Sensor
+class ConcentrationSensor(Sensor):
+    """A sensor that observes how much of a substance is present in a
+    medium.
+    """
+
+    _class_iri = S223.ConcentrationSensor
+
+
+class GasConcentrationSensor(ConcentrationSensor):
+    """A concentration sensor for a gas; give the gas as ofSubstance."""
+
+    _class_iri = BOB.GasConcentrationSensor
     observes: PropertyReference  # GasConcentration  # type: ignore[assignment]
     hasMinRange: PropertyReference  # type: ignore[assignment]
     hasMaxRange: PropertyReference  # type: ignore[assignment]
@@ -57,7 +67,7 @@ class GasConcentrationSensor(Sensor):
 
 
 class CO2Sensor(GasConcentrationSensor):
-    _class_iri = S223.Sensor
+    _class_iri = BOB.CO2Sensor
     "Carbon Dioxide concentration sensor"
     hasMinRange: PropertyReference
     hasMaxRange: PropertyReference
@@ -68,7 +78,7 @@ class CO2Sensor(GasConcentrationSensor):
 
 
 class COSensor(GasConcentrationSensor):
-    _class_iri = S223.Sensor
+    _class_iri = BOB.COSensor
     "Carbon monoxide concentration sensor"
     hasMinRange: PropertyReference
     hasMaxRange: PropertyReference
@@ -79,7 +89,7 @@ class COSensor(GasConcentrationSensor):
 
 
 class NO2Sensor(GasConcentrationSensor):
-    _class_iri = S223.Sensor
+    _class_iri = BOB.NO2Sensor
     "Diesel (NO2) concentration sensor"
     hasMinRange: PropertyReference
     hasMaxRange: PropertyReference
@@ -90,7 +100,7 @@ class NO2Sensor(GasConcentrationSensor):
 
 
 class CH4Sensor(GasConcentrationSensor):
-    _class_iri = S223.Sensor
+    _class_iri = BOB.CH4Sensor
     "Natural gas sensor"
     hasMinRange: PropertyReference
     hasMaxRange: PropertyReference

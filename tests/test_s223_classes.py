@@ -75,6 +75,7 @@ from bob.externalreference.bacnet import BACnetExternalReference
 from bob.functions import Function
 from bob.sensor.electricity import ElectricCurrentSensor, VoltageSensor
 from bob.sensor.flow import AirFlowSensor, FlowSensor, WaterFlowSensor
+from bob.sensor.gas import CO2Sensor, ConcentrationSensor
 from bob.sensor.humidity import HumiditySensor
 from bob.sensor.motion import (
     OccupancySensor,
@@ -127,6 +128,7 @@ SAME_NAMED = [
     row(Chiller, S223.Chiller),
     row(Coil, S223.Coil),
     row(Compressor, S223.Compressor),
+    row(ConcentrationSensor, S223.ConcentrationSensor),
     row(Connection, S223.Connection),
     row(Controller, S223.Controller),
     row(Damper, S223.Damper),
@@ -202,6 +204,7 @@ ANCESTORS = [
     also(WaterFlowSensor, S223.FlowSensor),
     also(AirFlowMonitor, S223.FlowSensor),
     also(AirFlowMonitor, S223.Sensor),
+    also(CO2Sensor, S223.ConcentrationSensor),
 ]
 
 
