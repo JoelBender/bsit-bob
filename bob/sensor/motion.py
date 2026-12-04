@@ -9,7 +9,7 @@ from ..core import (
     PropertyReference,
 )
 from ..enum import Light
-from ..properties import Count
+from ..properties import Count, OccupantCount
 from ..properties import MotionDetection as Motion
 from .sensor import Sensor, split_kwargs
 
@@ -50,7 +50,7 @@ class OccupantCountSensor(OccupancySensor):
     def __init__(self, config: dict[str, Any] = {}, **kwargs: Any) -> None:
         _sensor_kwargs, _property_kwargs = split_kwargs(kwargs)
 
-        observed_property = Count(
+        observed_property = OccupantCount(
             label="observed_property",
             **_property_kwargs,
         )

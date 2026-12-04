@@ -22,3 +22,10 @@ class Count(QuantifiableObservableProperty):
     hasQuantityKind = QUANTITYKIND.Dimensionless
     hasUnit = UNIT["NUM"]
     ofMedium: Medium
+
+
+class OccupantCount(Count):
+    """The number of people in a space."""
+
+    _class_iri = BOB.OccupantCount
+    hasQuantityKind = QUANTITYKIND.Population
