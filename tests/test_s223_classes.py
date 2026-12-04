@@ -70,7 +70,7 @@ from bob.equipment.hvac.filter import Filter
 from bob.equipment.hvac.fumehood import FumeHood
 from bob.equipment.hvac.furnace import Furnace
 from bob.equipment.hvac.heatexchanger import AirHeatExchanger, HydronicHeatExchanger
-from bob.equipment.hvac.heatpump import HeatPump
+from bob.equipment.hvac.heatpump import AirToAirHeatPump, HeatPump
 from bob.equipment.hvac.humidifier import Humidifier
 from bob.equipment.hvac.pump import Pump
 from bob.equipment.hvac.radiator import Radiator
@@ -148,6 +148,7 @@ SAME_NAMED = [
     row(Actuator, S223.Actuator),
     row(AirHandlingUnit, S223.AirHandlingUnit),
     row(AirHeatExchanger, S223.AirHeatExchanger),
+    row(AirToAirHeatPump, S223.AirToAirHeatPump),
     row(BACnetExternalReference, S223.BACnetExternalReference),
     row(Bathtub, S223.Bathtub),
     row(BidirectionalConnectionPoint, S223.BidirectionalConnectionPoint, connection_point(BidirectionalConnectionPoint)),
@@ -260,6 +261,7 @@ ANCESTORS = [
     also(AirFlowMonitor, S223.Sensor),
     also(CO2Sensor, S223.ConcentrationSensor),
     also(DaylightSensor, S223.LightSensor),
+    also(AirToAirHeatPump, S223.HeatPump),
     also(
         ThreePhaseElectricalMeter,
         S223.ElectricityMeter,

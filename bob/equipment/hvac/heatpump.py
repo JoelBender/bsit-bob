@@ -1,5 +1,6 @@
 from rdflib import URIRef
 
+from ...connections.air import AirInletConnectionPoint, AirOutletConnectionPoint
 from ...core import BOB, S223, Equipment
 from ...template import configure_relations, template_update
 
@@ -20,3 +21,18 @@ class HeatPump(Equipment):
         _relations = _config.pop("relations", [])
         super().__init__(config=_config, **kwargs)
         configure_relations(self, _relations)
+
+
+class AirToAirHeatPump(HeatPump):
+    """A heat pump that exchanges heat between indoor air and outdoor air."""
+
+    _class_iri: URIRef = S223.AirToAirHeatPump
+    indoorAirInlet: AirInletConnectionPoint
+    indoorAirOutlet: AirOutletConnectionPoint
+    outdoorAirInlet: AirInletConnectionPoint
+    outdoorAirOutlet: AirOutletConnectionPoint
+
+    def __init__(self, config: dict | None = None, **kwargs):
+        super().__init__(config=config, **kwargs)
+        self.indoorAirOutlet.paired_to(self.indoorAirInlet)  # type: ignore
+        self.outdoorAirOutlet.paired_to(self.outdoorAirInlet)  # type: ignore
