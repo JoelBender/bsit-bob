@@ -42,7 +42,12 @@ from bob.core import (
     data_graph,
 )
 from bob.enum import Air, Electricity
-from bob.equipment.appliance.computer import Computer, PersonalComputer, ServerComputer
+from bob.equipment.appliance.computer import (
+    Computer,
+    ComputerPrinter,
+    PersonalComputer,
+    ServerComputer,
+)
 from bob.equipment.architectural.door import Door
 from bob.equipment.architectural.window import Window
 from bob.equipment.control.controller import Controller
@@ -179,6 +184,7 @@ SAME_NAMED = [
     row(Coil, S223.Coil),
     row(Compressor, S223.Compressor),
     row(Computer, S223.Computer),
+    row(ComputerPrinter, S223.ComputerPrinter),
     row(ConcentrationSensor, S223.ConcentrationSensor),
     row(Connection, S223.Connection),
     row(Controller, S223.Controller),

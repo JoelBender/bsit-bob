@@ -3,6 +3,7 @@
 from rdflib import URIRef
 
 from ...connections.electricity import ElectricalInletConnectionPoint
+from ...connections.network import EthernetInletConnectionPoint
 from ...core import BOB, S223
 from ..electricity import _ElectricalEquipment
 
@@ -32,3 +33,18 @@ class ServerComputer(Computer):
     """
 
     _class_iri: URIRef = S223.ServerComputer
+
+
+class ComputerPrinter(_ElectricalEquipment):
+    """A printer that prints what computers send it.  The data inlet is
+    wired Ethernet by default; pass another signal connection point class to
+    change it.
+    """
+
+    _class_iri: URIRef = S223.ComputerPrinter
+    _template = {
+        "cp": {
+            "electricalInlet": ElectricalInletConnectionPoint,
+            "dataInlet": EthernetInletConnectionPoint,
+        },
+    }
