@@ -104,8 +104,10 @@ from bob.equipment.hvac.coil import (
     CoolingCoil,
     DXCoolingCoil,
     ElectricalHeatingCoil,
+    ElectricResistanceElement,
     HeatingCoil,
     HotWaterCoil,
+    ImmersedResistanceHeaterElement,
     RadiantHeater,
 )
 from bob.equipment.hvac.compressor import Compressor
@@ -248,6 +250,7 @@ SAME_NAMED = [
     row(ElectricEnergyDCDCConverter, S223.ElectricEnergyDCDCConverter),
     row(ElectricEnergyInverter, S223.ElectricEnergyInverter),
     row(ElectricEnergyTransformer, S223.ElectricEnergyTransformer),
+    row(ElectricResistanceElement, S223.ElectricResistanceElement),
     row(ElectricityBreaker, S223.ElectricityBreaker),
     row(ElectricityMeter, S223.ElectricityMeter),
     row(ElectricityOutlet, S223.ElectricityOutlet),
@@ -351,7 +354,6 @@ SAME_NAMED = [
 # now; these rows move to the standard names as those classes are added
 OTHER_NAMES = [
     row(ElectricalConnection, S223.Conductor),
-    row(ElectricalHeatingCoil, S223.ElectricResistanceElement),
 ]
 
 
@@ -398,6 +400,8 @@ ANCESTORS = [
     also(DXCoolingCoil, S223.CoolingCoil),
     also(ChilledWaterCoil, S223.CoolingCoil),
     also(HotWaterCoil, S223.HeatingCoil),
+    also(ElectricalHeatingCoil, S223.ElectricResistanceElement),
+    also(ImmersedResistanceHeaterElement, S223.ElectricResistanceElement),
     also(
         ThreePhaseElectricalMeter,
         S223.ElectricityMeter,

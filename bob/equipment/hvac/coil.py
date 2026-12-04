@@ -10,6 +10,7 @@ from ...connections.air import (
     AirOutletConnectionPoint,
 )
 from ...connections.electricity import (
+    ElectricalInletConnectionPoint,
     Electricity_240VLL_1Ph_60HzInletConnectionPoint,
     Electricity_600VLL_3Ph_60HzInletConnectionPoint,
 )
@@ -167,6 +168,26 @@ class HeatpumpCoil(Coil):
         self.set_medium(["gasPortA", "gasPortB"], gas)  # type: ignore
 
 
+electric_resistance_element_template: dict[str, dict] = {
+    "cp": {"electricalInlet": ElectricalInletConnectionPoint},
+}
+
+
+class ElectricResistanceElement(Equipment):
+    """Equipment that makes heat by passing electricity through a resistance.
+    The subclasses say what it heats, such as air or water, and set a
+    specific electrical inlet.
+    """
+
+    _class_iri = S223.ElectricResistanceElement
+
+    def __init__(self, config: dict | None = None, **kwargs):
+        _config = template_update(electric_resistance_element_template, config)
+        kwargs = {**_config.pop("params", {}), **kwargs}
+        super().__init__(config=_config, **kwargs)
+        self += Role.Heating  # type: ignore
+
+
 # Electrical Coil
 electricalheating_template: dict[str, dict] = {
     "cp": {"electricalInlet": Electricity_600VLL_3Ph_60HzInletConnectionPoint},
@@ -179,8 +200,10 @@ electricalheating_template: dict[str, dict] = {
 }
 
 
-class ElectricalHeatingCoil(Equipment):
-    _class_iri = S223.ElectricResistanceElement
+class ElectricalHeatingCoil(ElectricResistanceElement):
+    """An electric resistance element that heats the air passing over it."""
+
+    _class_iri = BOB.ElectricalHeatingCoil
     airInlet: AirInletConnectionPoint
     airOutlet: AirOutletConnectionPoint
     # Those could come from a valve, SCR, Triac, etc...
@@ -191,7 +214,6 @@ class ElectricalHeatingCoil(Equipment):
         _config = template_update(electricalheating_template, config)
         kwargs = {**_config.pop("params", {}), **kwargs}
         super().__init__(config=_config, **kwargs)
-        self += Role.Heating  # type: ignore
         self.airOutlet.paired_to(self.airInlet)  # type: ignore
 
 
@@ -234,12 +256,15 @@ element_template: dict[str, dict] = {
 }
 
 
-class ImmersedResistanceHeaterElement(Equipment):
-    _class_iri = S223.ElectricResistanceElement
+class ImmersedResistanceHeaterElement(ElectricResistanceElement):
+    """An electric resistance element immersed in the water it heats, as in
+    a water heater.
+    """
+
+    _class_iri = BOB.ImmersedResistanceHeaterElement
     fluidContact: WaterBidirectionalConnectionPoint
 
     def __init__(self, config: dict | None = None, **kwargs):
         _config = template_update(element_template, config)
         kwargs = {**_config.pop("params", {}), **kwargs}
         super().__init__(config=_config, **kwargs)
-        self += Role.Heating  # type: ignore
