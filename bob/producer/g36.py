@@ -3,8 +3,10 @@ from typing import Dict, Optional
 
 from ..core import (
     G36,
+    Domain,
     DomainSpace,
     Zone,
+    ZoneGroup,
 )
 from ..sensor.flow import FlowSetpoint
 from ..sensor.temperature import TemperatureSetpoint
@@ -108,8 +110,11 @@ class G36VAVCoolingOnly0(G36Sequence):
     _class_iri = G36.Function
 
 
-class G36ZoneGroup(Zone):
+class G36ZoneGroup(ZoneGroup):
+    """A group of HVAC zones, as Guideline 36 uses them."""
+
     _class_iri = G36.ZoneGroup
+    hasDomain = Domain.HVAC  # type: ignore[attr-defined]
 
 
 class G36ZoneFromZone(Zone):

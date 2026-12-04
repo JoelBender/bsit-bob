@@ -169,6 +169,7 @@ from bob.equipment.plumbing.fixture import Bathtub, FlushToilet, Shower, Sink, W
 from bob.equipment.plumbing.valve import Drain, Faucet
 from bob.externalreference.bacnet import BACnetExternalReference
 from bob.functions import Function
+from bob.producer.g36 import G36ZoneGroup
 from bob.sensor.electricity import ElectricCurrentSensor, VoltageSensor
 from bob.sensor.flow import AirFlowSensor, FlowSensor, WaterFlowSensor
 from bob.sensor.gas import CO2Sensor, ConcentrationSensor
@@ -297,6 +298,7 @@ SAME_NAMED = [
     row(G36HotWaterCoil, G36.HotWaterCoil),
     row(G36HotWaterValve, G36.HotWaterValve),
     row(G36TwoPositionDamper, G36.TwoPositionDamper),
+    row(G36ZoneGroup, G36.ZoneGroup),
     row(GaugePressureSensor, S223.GaugePressureSensor, with_kwargs(GaugePressureSensor, hasUnit=UNIT.PA, ofMedium=Air)),
     row(Generator, S223.Generator),
     row(GroundToAirHeatPump, S223.GroundToAirHeatPump),
@@ -424,6 +426,7 @@ ANCESTORS = [
     also(ElectricalHeatingCoil, S223.ElectricResistanceElement),
     also(ImmersedResistanceHeaterElement, S223.ElectricResistanceElement),
     also(G36FanWithVFD, G36.Fan),
+    also(G36ZoneGroup, S223.ZoneGroup),
     also(
         ThreePhaseElectricalMeter,
         S223.ElectricityMeter,

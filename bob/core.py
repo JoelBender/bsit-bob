@@ -3054,7 +3054,7 @@ class ZoneGroup(Container, Node):
     """
 
     _class_iri: URIRef = S223.ZoneGroup
-    # hasDomain: Domain
+    hasDomain: Domain
 
     def __init__(self, **kwargs: Any) -> None:
         _log.debug(f"Zone.__init__ {kwargs}")
