@@ -45,7 +45,10 @@ from bob.enum import Air, Electricity
 from bob.equipment.architectural.door import Door
 from bob.equipment.architectural.window import Window
 from bob.equipment.control.controller import Controller
-from bob.equipment.electricity.converter import ElectricEnergyConverter
+from bob.equipment.electricity.converter import (
+    ElectricEnergyConverter,
+    ElectricEnergyDCDCConverter,
+)
 from bob.equipment.electricity.distribution import ElectricityOutlet, Transformer
 from bob.equipment.electricity.generation import Battery, Generator, PhotovoltaicModule, Turbine
 from bob.equipment.electricity.meter import ElectricityMeter, ThreePhaseElectricalMeter
@@ -185,6 +188,7 @@ SAME_NAMED = [
     row(DuvSensor, S223.DuvSensor),
     row(ElectricCurrentSensor, S223.ElectricCurrentSensor),
     row(ElectricEnergyConverter, S223.ElectricEnergyConverter),
+    row(ElectricEnergyDCDCConverter, S223.ElectricEnergyDCDCConverter),
     row(ElectricityMeter, S223.ElectricityMeter),
     row(ElectricityOutlet, S223.ElectricityOutlet),
     row(EnumerableProperty, S223.EnumerableProperty),
@@ -295,6 +299,7 @@ ANCESTORS = [
     also(SingleDuctTerminal, S223.TerminalUnit),
     also(FanPoweredTerminal, S223.TerminalUnit),
     also(DualDuctTerminal, S223.TerminalUnit),
+    also(ElectricEnergyDCDCConverter, S223.ElectricEnergyConverter),
     also(
         ThreePhaseElectricalMeter,
         S223.ElectricityMeter,
