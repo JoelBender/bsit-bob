@@ -69,7 +69,7 @@ from bob.equipment.hvac.fancoil import FanCoilUnit
 from bob.equipment.hvac.filter import Filter
 from bob.equipment.hvac.fumehood import FumeHood
 from bob.equipment.hvac.furnace import Furnace
-from bob.equipment.hvac.heatexchanger import AirHeatExchanger
+from bob.equipment.hvac.heatexchanger import AirHeatExchanger, HydronicHeatExchanger
 from bob.equipment.hvac.humidifier import Humidifier
 from bob.equipment.hvac.pump import Pump
 from bob.equipment.hvac.stats import Humidistat, Thermostat
@@ -183,6 +183,7 @@ SAME_NAMED = [
     row(Humidifier, S223.Humidifier),
     row(Humidistat, S223.Humidistat),
     row(HumiditySensor, S223.HumiditySensor, with_kwargs(HumiditySensor, ofMedium=Air)),
+    row(HydronicHeatExchanger, S223.HydronicHeatExchanger),
     row(IlluminanceSensor, S223.IlluminanceSensor),
     row(InletConnectionPoint, S223.InletConnectionPoint, connection_point(InletConnectionPoint)),
     row(Junction, S223.Junction),
