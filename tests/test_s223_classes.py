@@ -50,6 +50,7 @@ from bob.equipment.appliance.computer import (
     ServerComputer,
 )
 from bob.equipment.appliance.display import ElectronicDisplay, Monitor, Television
+from bob.equipment.appliance.kitchen import ElectricOven
 from bob.equipment.architectural.door import Door
 from bob.equipment.architectural.window import Window
 from bob.equipment.control.controller import Controller
@@ -207,6 +208,7 @@ SAME_NAMED = [
     row(ElectricityBreaker, S223.ElectricityBreaker),
     row(ElectricityMeter, S223.ElectricityMeter),
     row(ElectricityOutlet, S223.ElectricityOutlet),
+    row(ElectricOven, S223.ElectricOven),
     row(ElectronicDisplay, S223.ElectronicDisplay),
     row(EnumerableProperty, S223.EnumerableProperty),
     row(EnumeratedActuatableProperty, S223.EnumeratedActuatableProperty),
