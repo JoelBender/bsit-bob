@@ -75,6 +75,7 @@ from bob.equipment.hvac.pump import Pump
 from bob.equipment.hvac.radiator import Radiator
 from bob.equipment.hvac.solar import SolarThermalCollector
 from bob.equipment.hvac.stats import Humidistat, Thermostat
+from bob.equipment.hvac.thermalstorage import ThermalEnergyStorageUnit
 from bob.equipment.hvac.valve import ThreeWayValveMixing, TwoWayValve, Valve
 from bob.equipment.hvac.vav import SingleDuctTerminal
 from bob.equipment.lighting.light import Luminaire
@@ -215,6 +216,7 @@ SAME_NAMED = [
     row(SolarThermalCollector, S223.SolarThermalCollector),
     row(System, S223.System),
     row(TemperatureSensor, S223.TemperatureSensor, with_kwargs(TemperatureSensor, ofMedium=Air)),
+    row(ThermalEnergyStorageUnit, S223.ThermalEnergyStorageUnit),
     row(Thermostat, S223.Thermostat),
     row(TwoWayValve, S223.TwoWayValve),
     row(USBOutlet, S223.USBOutlet),
