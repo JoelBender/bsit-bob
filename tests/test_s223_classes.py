@@ -51,6 +51,7 @@ from bob.equipment.appliance.computer import (
 )
 from bob.equipment.appliance.display import ElectronicDisplay, Monitor, Television
 from bob.equipment.appliance.kitchen import (
+    CoffeeMaker,
     Dishwasher,
     ElectricCooktop,
     ElectricOven,
@@ -192,6 +193,7 @@ SAME_NAMED = [
     row(Boiler, S223.Boiler),
     row(ChilledBeam, S223.ChilledBeam),
     row(Chiller, S223.Chiller),
+    row(CoffeeMaker, S223.CoffeeMaker),
     row(Coil, S223.Coil),
     row(Compressor, S223.Compressor),
     row(Computer, S223.Computer),

@@ -88,3 +88,14 @@ class Dishwasher(_ElectricalEquipment):
             "waterOutlet": WaterOutletConnectionPoint,
         },
     }
+
+
+class CoffeeMaker(_ElectricalEquipment):
+    """An appliance that brews coffee."""
+
+    _class_iri: URIRef = S223.CoffeeMaker
+    _template = {
+        "cp": {
+            "electricalInlet": ElectricalInletConnectionPoint,
+        },
+    }
