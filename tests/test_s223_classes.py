@@ -75,6 +75,7 @@ from bob.equipment.hvac.heatpump import (
     GroundToAirHeatPump,
     HeatPump,
     WaterToAirHeatPump,
+    WaterToWaterHeatPump,
 )
 from bob.equipment.hvac.humidifier import Humidifier
 from bob.equipment.hvac.pump import Pump
@@ -233,6 +234,7 @@ SAME_NAMED = [
     row(VoltageSensor, S223.VoltageSensor),
     row(WaterOutlet, S223.WaterOutlet),
     row(WaterToAirHeatPump, S223.WaterToAirHeatPump),
+    row(WaterToWaterHeatPump, S223.WaterToWaterHeatPump),
     row(Window, S223.Window),
     row(WiredEthernetOutlet, S223.WiredEthernetOutlet),
     row(Zone, S223.Zone),
@@ -271,6 +273,7 @@ ANCESTORS = [
     also(AirToAirHeatPump, S223.HeatPump),
     also(GroundToAirHeatPump, S223.HeatPump),
     also(WaterToAirHeatPump, S223.HeatPump),
+    also(WaterToWaterHeatPump, S223.HeatPump),
     also(
         ThreePhaseElectricalMeter,
         S223.ElectricityMeter,

@@ -70,3 +70,20 @@ class WaterToAirHeatPump(HeatPump):
         super().__init__(config=config, **kwargs)
         self.airOutlet.paired_to(self.airInlet)  # type: ignore
         self.waterOutlet.paired_to(self.waterInlet)  # type: ignore
+
+
+class WaterToWaterHeatPump(HeatPump):
+    """A heat pump that moves heat from a source water loop to a load water
+    loop.
+    """
+
+    _class_iri: URIRef = S223.WaterToWaterHeatPump
+    sourceWaterInlet: WaterInletConnectionPoint
+    sourceWaterOutlet: WaterOutletConnectionPoint
+    loadWaterInlet: WaterInletConnectionPoint
+    loadWaterOutlet: WaterOutletConnectionPoint
+
+    def __init__(self, config: dict | None = None, **kwargs):
+        super().__init__(config=config, **kwargs)
+        self.sourceWaterOutlet.paired_to(self.sourceWaterInlet)  # type: ignore
+        self.loadWaterOutlet.paired_to(self.loadWaterInlet)  # type: ignore
