@@ -65,11 +65,20 @@ class TwoWayValve(Valve):
         self.set_medium(["fluidInlet", "fluidOutlet"], fluid)  # type: ignore
 
 
-class ThreeWayValveDiverting(Valve):
+class ThreeWayValve(Valve):
+    """A valve with three ports.  Use ``ThreeWayValveMixing`` or
+    ``ThreeWayValveDiverting``, which say which ports are inlets and which
+    are outlets.
+    """
+
+    _class_iri: URIRef = S223.ThreeWayValve
+
+
+class ThreeWayValveDiverting(ThreeWayValve):
     """A diverting valve has 1 inlet and 2 outlets
     """
 
-    _class_iri = S223.ThreeWayValve
+    _class_iri: URIRef = BOB.ThreeWayValveDiverting
     fluidInletAB: WaterInletConnectionPoint
     fluidOutletA: WaterOutletConnectionPoint
     fluidOutletB: WaterOutletConnectionPoint
@@ -87,11 +96,11 @@ class ThreeWayValveDiverting(Valve):
         self.set_medium(["fluidInletAB", "fluidOutletA", "fluidOutletB"], fluid)  # type: ignore
 
 
-class ThreeWayValveMixing(Valve):
+class ThreeWayValveMixing(ThreeWayValve):
     """A mixing valve has 2 inlet and 1 outlet
     """
 
-    _class_iri: URIRef = S223.ThreeWayValve
+    _class_iri: URIRef = BOB.ThreeWayValveMixing
     fluidInletA: WaterInletConnectionPoint
     fluidInletB: WaterInletConnectionPoint
     fluidOutlet: WaterOutletConnectionPoint

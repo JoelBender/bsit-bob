@@ -13,7 +13,7 @@ from ...properties.electricity import Amps
 from ...properties.ratio import PercentCommand
 from ...properties.states import OnOffCommand, OnOffStatus
 from ...properties.time import Hour
-from ...sensor.electricity import CurrentSensor
+from ...sensor.electricity import ElectricCurrentSensor
 from ...template import template_update
 
 _namespace = BOB
@@ -107,7 +107,7 @@ class CurrentRelay(Equipment):
 
         super().__init__(config=_config, **kwargs)
 
-        sensor = CurrentSensor(
+        sensor = ElectricCurrentSensor(
             label="currentSensor",
             ofMedium=Electricity,
         )

@@ -56,8 +56,9 @@ class EthernetSwitch(Equipment):
                 v.data_rate = Mbit_per_seconds(_data_rate)  # type: ignore[call-arg]
 
 
-class PoESwitch(Equipment):
-    """An Ethernet Switch
+class PowerOverEthernetSwitch(Equipment):
+    """An Ethernet switch whose ports also supply power to the devices
+    plugged into them, such as cameras and wireless access points.
     """
 
     _class_iri: URIRef = S223.PowerOverEthernetSwitch

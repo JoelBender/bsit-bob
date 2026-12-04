@@ -7,7 +7,7 @@ from bob.connections.electricity import (
     Electricity_600VLL_3Ph_60HzOutletConnectionPoint,
 )
 from bob.core import bind_model_namespace
-from bob.equipment.electricity.vfd import VFD
+from bob.equipment.electricity.vfd import VariableFrequencyDrive
 from bob.properties import (
     RPM,
 )
@@ -29,7 +29,7 @@ def test_create_vfd_from_template(bob_fixture):
             ("alarm_status", NormalAlarmStatus): {},
         },
     }
-    v = VFD(config=vfd_template)
+    v = VariableFrequencyDrive(config=vfd_template)
     assert type(v["rpm"]) is RPM
     assert type(v["alarm_status"]) is NormalAlarmStatus
     assert v.label == Literal("MyVFD")

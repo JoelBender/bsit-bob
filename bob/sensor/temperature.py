@@ -18,7 +18,7 @@ _namespace = BOB
 
 
 class TemperatureSetpoint(Setpoint):
-    _class_iri = S223.Setpoint
+    _class_iri = BOB.TemperatureSetpoint
     hasQuantityKind: URIRef = QUANTITYKIND.Temperature
     hasUnit: URIRef
 

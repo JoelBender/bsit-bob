@@ -35,5 +35,5 @@ def test_systems_002(bob_fixture):
     y = Y(label="y")
     y.cIn = b.cIn
 
-    # one system connection point from another
+    # one boundary connection point from another
     y.cIn << x.cOut

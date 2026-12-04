@@ -10,9 +10,11 @@ from ...connections.air import (
     AirOutletConnectionPoint,
 )
 from ...connections.electricity import (
+    ElectricalInletConnectionPoint,
     Electricity_240VLL_1Ph_60HzInletConnectionPoint,
     Electricity_600VLL_3Ph_60HzInletConnectionPoint,
 )
+from ...connections.light import LightInfraredOutletConnectionPoint
 from ...connections.liquid import (
     ChilledWaterInletConnectionPoint,
     ChilledWaterOutletConnectionPoint,
@@ -79,8 +81,24 @@ class WaterCoil(Coil):
         self.waterOutlet.paired_to(self.waterInlet)  # type: ignore
 
 
-class DXCoolingCoil(Coil):
+class CoolingCoil(Coil):
+    """A coil that cools the air passing over it.  The subclasses name what
+    carries the cold, such as chilled water or refrigerant.
+    """
+
     _class_iri = S223.CoolingCoil
+
+    def __init__(self, config: dict | None = None, **kwargs):
+        super().__init__(config=config, **kwargs)
+        self += Role.Cooling  # type: ignore
+
+
+class DXCoolingCoil(CoolingCoil):
+    """A direct-expansion cooling coil, cooled by refrigerant evaporating in
+    it.
+    """
+
+    _class_iri = BOB.DXCoolingCoil
     refrigerantInlet: RefrigerantInletConnectionPoint
     refrigerantOutlet: RefrigerantOutletConnectionPoint
 
@@ -88,12 +106,13 @@ class DXCoolingCoil(Coil):
         _config = template_update({}, config)
         kwargs = {**_config.pop("params", {}), **kwargs}
         super().__init__(config=_config, **kwargs)
-        self += Role.Cooling  # type: ignore
         self.refrigerantOutlet.paired_to(self.refrigerantInlet)  # type: ignore
 
 
-class ChilledWaterCoil(Coil):
-    _class_iri = S223.CoolingCoil
+class ChilledWaterCoil(CoolingCoil):
+    """A cooling coil with chilled water flowing through it."""
+
+    _class_iri = BOB.ChilledWaterCoil
     chilledWaterInlet: ChilledWaterInletConnectionPoint
     chilledWaterOutlet: ChilledWaterOutletConnectionPoint
 
@@ -101,12 +120,25 @@ class ChilledWaterCoil(Coil):
         _config = template_update({}, config)
         kwargs = {**_config.pop("params", {}), **kwargs}
         super().__init__(config=_config, **kwargs)
-        self += Role.Cooling  # type: ignore
         self.chilledWaterOutlet.paired_to(self.chilledWaterInlet)  # type: ignore
 
 
-class HotWaterCoil(Coil):
+class HeatingCoil(Coil):
+    """A coil that heats the air passing over it.  The subclasses name what
+    carries the heat, such as hot water.
+    """
+
     _class_iri = S223.HeatingCoil
+
+    def __init__(self, config: dict | None = None, **kwargs):
+        super().__init__(config=config, **kwargs)
+        self += Role.Heating  # type: ignore
+
+
+class HotWaterCoil(HeatingCoil):
+    """A heating coil with hot water flowing through it."""
+
+    _class_iri = BOB.HotWaterCoil
     hotWaterInlet: HotWaterInletConnectionPoint
     hotWaterOutlet: HotWaterOutletConnectionPoint
 
@@ -114,7 +146,6 @@ class HotWaterCoil(Coil):
         _config = template_update({}, config)
         kwargs = {**_config.pop("params", {}), **kwargs}
         super().__init__(config=_config, **kwargs)
-        self += Role.Heating  # type: ignore
         self.hotWaterOutlet.paired_to(self.hotWaterInlet)  # type: ignore
 
 
@@ -137,6 +168,26 @@ class HeatpumpCoil(Coil):
         self.set_medium(["gasPortA", "gasPortB"], gas)  # type: ignore
 
 
+electric_resistance_element_template: dict[str, dict] = {
+    "cp": {"electricalInlet": ElectricalInletConnectionPoint},
+}
+
+
+class ElectricResistanceElement(Equipment):
+    """Equipment that makes heat by passing electricity through a resistance.
+    The subclasses say what it heats, such as air or water, and set a
+    specific electrical inlet.
+    """
+
+    _class_iri = S223.ElectricResistanceElement
+
+    def __init__(self, config: dict | None = None, **kwargs):
+        _config = template_update(electric_resistance_element_template, config)
+        kwargs = {**_config.pop("params", {}), **kwargs}
+        super().__init__(config=_config, **kwargs)
+        self += Role.Heating  # type: ignore
+
+
 # Electrical Coil
 electricalheating_template: dict[str, dict] = {
     "cp": {"electricalInlet": Electricity_600VLL_3Ph_60HzInletConnectionPoint},
@@ -149,8 +200,10 @@ electricalheating_template: dict[str, dict] = {
 }
 
 
-class ElectricalHeatingCoil(Equipment):
-    _class_iri = S223.ElectricResistanceElement
+class ElectricalHeatingCoil(ElectricResistanceElement):
+    """An electric resistance element that heats the air passing over it."""
+
+    _class_iri = BOB.ElectricalHeatingCoil
     airInlet: AirInletConnectionPoint
     airOutlet: AirOutletConnectionPoint
     # Those could come from a valve, SCR, Triac, etc...
@@ -161,7 +214,6 @@ class ElectricalHeatingCoil(Equipment):
         _config = template_update(electricalheating_template, config)
         kwargs = {**_config.pop("params", {}), **kwargs}
         super().__init__(config=_config, **kwargs)
-        self += Role.Heating  # type: ignore
         self.airOutlet.paired_to(self.airInlet)  # type: ignore
 
 
@@ -176,9 +228,14 @@ electricalradiant_template: dict[str, dict] = {
 
 
 # Baseboard, radiant panel, heating floor
-class ElectricalRadiantHeatingCoil(Equipment):
+class RadiantHeater(Equipment):
+    """An electric heater, such as a radiant panel or a heated floor, that
+    warms people and surfaces mostly by giving off infrared radiation.
+    """
+
     _class_iri = S223.RadiantHeater
     airContact: AirBidirectionalConnectionPoint
+    infraredOutlet: LightInfraredOutletConnectionPoint
 
     def __init__(self, config: dict | None = None, **kwargs):
         _config = template_update(electricalradiant_template, config)
@@ -199,12 +256,15 @@ element_template: dict[str, dict] = {
 }
 
 
-class ImmersedResistanceHeaterElement(Equipment):
-    _class_iri = S223.ElectricResistanceElement
+class ImmersedResistanceHeaterElement(ElectricResistanceElement):
+    """An electric resistance element immersed in the water it heats, as in
+    a water heater.
+    """
+
+    _class_iri = BOB.ImmersedResistanceHeaterElement
     fluidContact: WaterBidirectionalConnectionPoint
 
     def __init__(self, config: dict | None = None, **kwargs):
         _config = template_update(element_template, config)
         kwargs = {**_config.pop("params", {}), **kwargs}
         super().__init__(config=_config, **kwargs)
-        self += Role.Heating  # type: ignore

@@ -4,11 +4,8 @@ from ..core import (
     Connection,
     ConnectionPoint,
     InletConnectionPoint,
-    InletZoneConnectionPoint,
     Medium,
     OutletConnectionPoint,
-    OutletZoneConnectionPoint,
-    ZoneConnectionPoint,
 )
 from ..enum import Light
 
@@ -26,21 +23,6 @@ class LightInletConnectionPoint(LightConnectionPoint, InletConnectionPoint):
 
 class LightOutletConnectionPoint(LightConnectionPoint, OutletConnectionPoint):
     _class_iri = S223.OutletConnectionPoint
-
-
-class LightZoneConnectionPoint(ZoneConnectionPoint):
-    hasMedium: Medium = Light
-    _class_iri = BOB.ZoneConnectionPoint
-
-
-class LightInletZoneConnectionPoint(LightZoneConnectionPoint, InletZoneConnectionPoint):
-    _class_iri = BOB.InletZoneConnectionPoint
-
-
-class LightOutletZoneConnectionPoint(
-    LightZoneConnectionPoint, OutletZoneConnectionPoint,
-):
-    _class_iri = BOB.OutletZoneConnectionPoint
 
 
 class LightVisibleConnection(Connection):
@@ -64,18 +46,19 @@ class LightVisibleOutletConnectionPoint(
     _class_iri = S223.OutletConnectionPoint
 
 
-class LightVisibleZoneConnectionPoint(ZoneConnectionPoint):
-    hasMedium = Light.Visible
-    _class_iri = BOB.ZoneConnectionPoint
+class LightInfraredConnectionPoint(ConnectionPoint):
+    """Infrared light, such as the radiant heat given off by a heater."""
+
+    hasMedium = Light.Infrared  # type: ignore[attr-defined]
 
 
-class LightVisibleInletZoneConnectionPoint(
-    LightVisibleZoneConnectionPoint, InletZoneConnectionPoint,
+class LightInfraredInletConnectionPoint(
+    LightInfraredConnectionPoint, InletConnectionPoint,
 ):
-    _class_iri = BOB.InletZoneConnectionPoint
+    _class_iri = S223.InletConnectionPoint
 
 
-class LightVisibleOutletZoneConnectionPoint(
-    LightVisibleZoneConnectionPoint, OutletZoneConnectionPoint,
+class LightInfraredOutletConnectionPoint(
+    LightInfraredConnectionPoint, OutletConnectionPoint,
 ):
-    _class_iri = BOB.OutletZoneConnectionPoint
+    _class_iri = S223.OutletConnectionPoint

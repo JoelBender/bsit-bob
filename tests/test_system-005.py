@@ -37,6 +37,6 @@ def test_systems_005(bob_fixture):
     y = Y(label="y")
     y.cIn = b.cIn
 
-    # connection to system connection point
+    # connection to a boundary connection point
     c = Connection(hasMedium=Air)
     c >> y.cIn

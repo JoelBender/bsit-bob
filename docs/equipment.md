@@ -23,29 +23,30 @@ Legend: Signature shows __init__ (minus self). s223 term is derived from _class_
 - Summary: A controller executes function blocks and connect to other Equipment
 - s223 term: `Controller` (<https://explore.open223.info/s223/Controller>)
 
-## bob.equipment.electricity.distribution
-### CircuitBreaker
-- Signature: `CircuitBreaker(config: Dict = {}, **kwargs)`
-- Summary: A Equipment is normally a physical entity that one might buy from a vendor - a tangible object designed to accomplish a specific task.
-- s223 term: `ElectricBreaker` (<https://explore.open223.info/s223/ElectricBreaker>)
-
-### Transformer
-- Signature: `Transformer(config: Dict = {}, **kwargs)`
-- Summary: A Equipment is normally a physical entity that one might buy from a vendor - a tangible object designed to accomplish a specific task.
+## bob.equipment.electricity.converter
+### ElectricEnergyTransformer
+- Signature: `ElectricEnergyTransformer(config: Optional[Dict] = None, **kwargs)`
+- Summary: A converter that changes AC electricity from one voltage to another.
 - s223 term: `ElectricEnergyTransformer` (<https://explore.open223.info/s223/ElectricEnergyTransformer>)
+
+## bob.equipment.electricity.distribution
+### ElectricityBreaker
+- Signature: `ElectricityBreaker(config: Optional[Dict] = None, **kwargs)`
+- Summary: A circuit breaker: a switch that opens by itself to cut the circuit
+- s223 term: `ElectricityBreaker` (<https://explore.open223.info/s223/ElectricityBreaker>)
 
 ## bob.equipment.electricity.meter
 ### ThreePhaseElectricalMeter
 - Signature: `ThreePhaseElectricalMeter(config: Dict = None, **kwargs)`
 - Summary: This is an attemp to model a complete Electrical meter
-- s223 term: `ElectricMeter` (<https://explore.open223.info/s223/ElectricMeter>)
+- s223 term: `ElectricityMeter` (<https://explore.open223.info/s223/ElectricityMeter>)
 
 - [WARN] bob.equipment.electricity.starter: import failed: cannot import name '_MotorStarter' from 'bob.equipment.electricity' (D:\0Programmes\Ashrae\github\bsit-bob\.venv\Lib\site-packages\bob\equipment\electricity\__init__.py)
 - [WARN] bob.equipment.electricity.switch: import failed: cannot import name '_Producer' from 'bob.core' (D:\0Programmes\Ashrae\github\bsit-bob\.venv\Lib\site-packages\bob\core.py)
 ## bob.equipment.electricity.vfd
-### VFD
-- Signature: `VFD(config: Optional[Dict] = None, **kwargs)`
-- Summary: This is required here so actuatesProperty gets its namespace from S223
+### VariableFrequencyDrive
+- Signature: `VariableFrequencyDrive(config: Optional[Dict] = None, **kwargs)`
+- Summary: A drive that sets a motor's speed by changing the frequency and
 - s223 term: `VariableFrequencyDrive` (<https://explore.open223.info/s223/VariableFrequencyDrive>)
 
 ## bob.equipment.hvac.actuator
@@ -99,9 +100,9 @@ Legend: Signature shows __init__ (minus self). s223 term is derived from _class_
 - Summary: A Equipment is normally a physical entity that one might buy from a vendor - a tangible object designed to accomplish a specific task.
 - s223 term: `ElectricResistanceElement` (<https://explore.open223.info/s223/ElectricResistanceElement>)
 
-### ElectricalRadiantHeatingCoil
-- Signature: `ElectricalRadiantHeatingCoil(config: Dict = None, **kwargs)`
-- Summary: A Equipment is normally a physical entity that one might buy from a vendor - a tangible object designed to accomplish a specific task.
+### RadiantHeater
+- Signature: `RadiantHeater(config: Dict = None, **kwargs)`
+- Summary: An electric heater, such as a radiant panel or a heated floor, that
 - s223 term: `RadiantHeater` (<https://explore.open223.info/s223/RadiantHeater>)
 
 ### HeatpumpCoil
@@ -294,15 +295,20 @@ Legend: Signature shows __init__ (minus self). s223 term is derived from _class_
 - Summary: Base class for a valve. Must be subclassed to provide inlet and outlet
 - s223 term: `Valve` (<https://explore.open223.info/s223/Valve>)
 
+### ThreeWayValve
+- Signature: `ThreeWayValve(config: Dict = None, **kwargs)`
+- Summary: A valve with three ports.  Use ``ThreeWayValveMixing`` or
+- s223 term: `ThreeWayValve` (<https://explore.open223.info/s223/ThreeWayValve>)
+
 ### ThreeWayValveDiverting
 - Signature: `ThreeWayValveDiverting(config: Dict = None, **kwargs)`
 - Summary: A diverting valve has 1 inlet and 2 outlets
-- s223 term: `ThreeWayValve` (<https://explore.open223.info/s223/ThreeWayValve>)
+- s223 term: `ThreeWayValve` (<https://explore.open223.info/s223/ThreeWayValve>), through its parent `ThreeWayValve`
 
 ### ThreeWayValveMixing
 - Signature: `ThreeWayValveMixing(config: Dict = None, **kwargs)`
 - Summary: A mixing valve has 2 inlet and 1 outlet
-- s223 term: `ThreeWayValve` (<https://explore.open223.info/s223/ThreeWayValve>)
+- s223 term: `ThreeWayValve` (<https://explore.open223.info/s223/ThreeWayValve>), through its parent `ThreeWayValve`
 
 ### TwoWayValve
 - Signature: `TwoWayValve(config: Dict = None, **kwargs)`
@@ -338,7 +344,7 @@ Legend: Signature shows __init__ (minus self). s223 term is derived from _class_
 - Summary: An Ethernet Switch
 - s223 term: `EthernetSwitch` (<https://explore.open223.info/s223/EthernetSwitch>)
 
-### PoESwitch
-- Signature: `PoESwitch(config: Dict = None, **kwargs)`
-- Summary: An Ethernet Switch
+### PowerOverEthernetSwitch
+- Signature: `PowerOverEthernetSwitch(config: Dict = None, **kwargs)`
+- Summary: An Ethernet switch whose ports also supply power to the devices
 - s223 term: `PowerOverEthernetSwitch` (<https://explore.open223.info/s223/PowerOverEthernetSwitch>)

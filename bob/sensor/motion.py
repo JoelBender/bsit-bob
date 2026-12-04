@@ -9,7 +9,7 @@ from ..core import (
     PropertyReference,
 )
 from ..enum import Light
-from ..properties import Count
+from ..properties import Count, OccupantCount
 from ..properties import MotionDetection as Motion
 from .sensor import Sensor, split_kwargs
 
@@ -17,7 +17,9 @@ _namespace = S223
 
 
 class OccupancySensor(Sensor):
-    _class_iri = S223.Sensor
+    """A sensor that detects people in a space, or counts them."""
+
+    _class_iri = S223.OccupancySensor
 
 
 class OccupantMotionSensor(OccupancySensor):
@@ -38,15 +40,17 @@ class OccupantMotionSensor(OccupancySensor):
         super().__init__(config=config, **_sensor_kwargs)
 
 
-class OccupantCounterSensor(OccupancySensor):
-    _class_iri = S223.Sensor
+class OccupantCountSensor(OccupancySensor):
+    """An occupancy sensor that counts the people in a space."""
+
+    _class_iri = S223.OccupantCountSensor
     # measuresMedium: Medium = Light
     occupantCount = Count
 
     def __init__(self, config: dict[str, Any] = {}, **kwargs: Any) -> None:
         _sensor_kwargs, _property_kwargs = split_kwargs(kwargs)
 
-        observed_property = Count(
+        observed_property = OccupantCount(
             label="observed_property",
             **_property_kwargs,
         )
@@ -56,7 +60,7 @@ class OccupantCounterSensor(OccupancySensor):
 
         counter = Function(label="Counting Function From Sensor")
         counter.hasInput(self.observedProperty)
-        counter.hasOutput(self.occupantCount)  # type: ignore[arg-type]
+        counter.hasOutput(self.occupantCount, attr="occupantCount")  # type: ignore[arg-type]
 
 
 # TODO : NOPE.... should observe something and produce a presence property

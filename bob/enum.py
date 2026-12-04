@@ -254,6 +254,9 @@ Water.Steam = Steam = Water("Steam")
 # Light
 Light.Visible = Light("Visible")
 Light.Infrared = Light("Infrared")
+# signals carried by infrared light, such as over optical fiber
+Light.Infrared.Signal = InfraredSignal = Light.Infrared("Signal")
+InfraredSignal.FiberEthernet = InfraredSignal("FiberEthernet")
 Light.Ultraviolet = Light("Ultraviolet")
 Occupant = Medium("Occupant")
 
@@ -323,7 +326,7 @@ NormalAlarmEnum = EnumerationKind("NormalAlarm", _alt_namespace=P223)
 NormalFaultEnum = EnumerationKind("NormalFault", _alt_namespace=P223)
 Occupancy = EnumerationKind("Occupancy")
 Phase = EnumerationKind("Phase")
-Position = EnumerationKind("Position")
+Position = Binary("Position")
 
 OverriddenAuto = EnumerationKind("OverriddenAuto", _alt_namespace=P223)
 ProtocolEnum = EnumerationKind("Protocol", _alt_namespace=P223)

@@ -1,12 +1,17 @@
 from ...connections.air import AirInletConnectionPoint, AirOutletConnectionPoint
-from ...core import BOB, S223, Equipment
+from ...core import BOB
 from ...sensor import Sensor
+from ...sensor.flow import AirFlowSensor
 
 _namespace = BOB
 
 
-class AirFlowMonitor(Equipment):
-    _class_iri = S223.FlowSensor
+class AirFlowMonitor(AirFlowSensor):
+    """An air flow measuring station: a flow sensor installed in the air
+    stream, with an inlet and an outlet.
+    """
+
+    _class_iri = BOB.AirFlowMonitor
     airInlet: AirInletConnectionPoint
     airOutlet: AirOutletConnectionPoint
     flowSensor: Sensor

@@ -13,9 +13,9 @@ Operators map to 223P relations or modeling conveniences used in si-builder.
   - Links: [s223:Connection](https://explore.open223.info/s223/Connection), [s223:ConnectionPoint](https://explore.open223.info/s223/ConnectionPoint), [s223:connectsAt](https://explore.open223.info/s223/connectsAt), [s223:connectsThrough](https://explore.open223.info/s223/connectsThrough), [s223:hasMedium](https://explore.open223.info/s223/hasMedium)
 
 - `X | cp` → boundary connection point exposure on systems
-  - Declares a s223:BoundaryConnectionPoint on the System and maps it to an internal CP
+  - Adds s223:hasBoundaryConnectionPoint from the System to a connection point of one of its members; systems have no connection points of their own
   - Typical form: `System | ConnectionPoint`
-  - Link: [s223:BoundaryConnectionPoint](https://explore.open223.info/s223/BoundaryConnectionPoint)
+  - Link: [s223:hasBoundaryConnectionPoint](https://explore.open223.info/s223/hasBoundaryConnectionPoint)
 
 - `prop @ external_ref` → external reference on a property
   - Adds an s223:ExternalReference to a Property/Setpoint/Observable/Actuatable
@@ -27,7 +27,7 @@ Operators map to 223P relations or modeling conveniences used in si-builder.
 
 - `sensor % target` → observation relation
   - Adds s223:observes from the Sensor to the target (connectable or Property)
-  - Links: [s223:observes](https://explore.open223.info/s223/observes), [s223:ConnectionPoint](https://explore.open223.info/s223/ConnectionPoint), [s223:BoundaryConnectionPoint](https://explore.open223.info/s223/BoundaryConnectionPoint)
+  - Links: [s223:observes](https://explore.open223.info/s223/observes), [s223:ConnectionPoint](https://explore.open223.info/s223/ConnectionPoint)
 
 Examples
 
@@ -42,7 +42,7 @@ MA_Duct.airOutlet >> AHU.mixedAirInlet
 SA_Terminal.airInlet << SA_Duct.airOutlet  # reverse form
 
 # Boundary exposure on a system
-AirSystem | SA_Duct.airOutlet             # expose a boundary CP on the system
+AirSystem | SA_Duct.airOutlet             # SA_Duct.airOutlet is a boundary CP of the system
 
 # External references (BACnet / Time series / Niagara, etc.)
 SupplyTempSensor.temperature @ some_external_reference

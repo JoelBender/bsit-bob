@@ -42,7 +42,7 @@ equipment:
         electricalInlet: Electricity_600VLL_3Ph_60HzInletConnectionPoint
         hasRole: Role.Return
     RF_VFD:
-        class: VFD
+        class: VariableFrequencyDrive
         comment: Return Air Fan VFD
         electricalInlet: Electricity_600VLL_3Ph_60HzInletConnectionPoint
         electricalOutlet: Electricity_600VLL_3Ph_60HzOutletConnectionPoint

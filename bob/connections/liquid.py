@@ -9,6 +9,7 @@ from ..core import (
     OutletConnectionPoint,
 )
 from ..enum import Fluid, GlycolSolution_15Percent, GlycolSolution_30Percent, Water
+from .pipe import Pipe
 
 _namespace = BOB
 
@@ -45,10 +46,10 @@ class FluidBidirectionalConnectionPoint(
 # === WATER
 
 
-class WaterConnection(Connection):
+class WaterConnection(Pipe):
     _volatile = ("hasMedium",)
     hasMedium: Medium = Water
-    _class_iri = S223.Connection
+    _class_iri = S223.Pipe
 
 
 class WaterConnectionPoint(ConnectionPoint):
@@ -73,9 +74,9 @@ class WaterBidirectionalConnectionPoint(
 # === HOT WATER
 
 
-class HotWaterConnection(Connection):
+class HotWaterConnection(Pipe):
     hasMedium: Medium = Water.HotWater
-    _class_iri = S223.Connection
+    _class_iri = S223.Pipe
 
 
 class HotWaterConnectionPoint(ConnectionPoint):
@@ -93,9 +94,9 @@ class HotWaterOutletConnectionPoint(HotWaterConnectionPoint, OutletConnectionPoi
 # === MIXED WATER
 
 
-class MixedWaterConnection(Connection):
+class MixedWaterConnection(Pipe):
     hasMedium: Medium = Water.MixedWater
-    _class_iri = S223.Connection
+    _class_iri = S223.Pipe
 
 
 class MixedWaterConnectionPoint(ConnectionPoint):
@@ -113,9 +114,9 @@ class MixedWaterOutletConnectionPoint(OutletConnectionPoint, MixedWaterConnectio
 # === STEAM
 
 
-class SteamConnection(Connection):
+class SteamConnection(Pipe):
     hasMedium: Medium = Water.Steam
-    _class_iri = S223.Connection
+    _class_iri = S223.Pipe
 
 
 class SteamConnectionPoint(ConnectionPoint):
@@ -133,9 +134,9 @@ class SteamOutletConnectionPoint(OutletConnectionPoint, SteamConnectionPoint):
 # === CHILLED WATER
 
 
-class ChilledWaterConnection(Connection):
+class ChilledWaterConnection(Pipe):
     hasMedium: Medium = Water.ChilledWater
-    _class_iri = S223.Connection
+    _class_iri = S223.Pipe
 
 
 class ChilledWaterConnectionPoint(ConnectionPoint):
@@ -157,9 +158,9 @@ class ChilledWaterOutletConnectionPoint(
 # === Condensate
 
 
-class CondensateConnection(Connection):
+class CondensateConnection(Pipe):
     hasMedium: Medium = Water.Condensate
-    _class_iri = S223.Connection
+    _class_iri = S223.Pipe
 
 
 class CondensateConnectionPoint(ConnectionPoint):
@@ -177,9 +178,9 @@ class CondensateOutletConnectionPoint(OutletConnectionPoint, CondensateConnectio
 # === Condenser
 
 
-class CondenserConnection(Connection):
+class CondenserConnection(Pipe):
     hasMedium: Medium = Water.Condenser
-    _class_iri = S223.Connection
+    _class_iri = S223.Pipe
 
 
 class CondenserConnectionPoint(ConnectionPoint):
@@ -197,9 +198,9 @@ class CondenserOutletConnectionPoint(OutletConnectionPoint, CondenserConnectionP
 # === Glycol Solution 15%
 
 
-class Glycol15PercentConnection(Connection):
+class Glycol15PercentConnection(Pipe):
     hasMedium: Medium = GlycolSolution_15Percent
-    _class_iri = S223.Connection
+    _class_iri = S223.Pipe
 
 
 class Glycol15PercentConnectionPoint(ConnectionPoint):
@@ -221,9 +222,9 @@ class Glycol15PercentOutletConnectionPoint(
 # === Glycol Solution 15%
 
 
-class Glycol30PercentConnection(Connection):
+class Glycol30PercentConnection(Pipe):
     hasMedium: Medium = GlycolSolution_30Percent
-    _class_iri = S223.Connection
+    _class_iri = S223.Pipe
 
 
 class Glycol30PercentConnectionPoint(ConnectionPoint):

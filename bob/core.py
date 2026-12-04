@@ -94,7 +94,7 @@ prefixes = {
     "scratch": "http://data.ashrae.org/standard223/si-builder/prototype#",
     "bob": "https://github.com/JoelBender/bsit-bob/",
     "ex": "http://example/",
-    "g36": "http://data.ashrae.org/standard223/1.0/extension/g36#",
+    "g36": "http://data.ashrae.org/standard223/1.0/extensions/g36#",
     "qudt": "http://qudt.org/schema/qudt/",
     "qudtqk": "http://qudt.org/vocab/quantitykind/",
     "unit": "http://qudt.org/vocab/unit/",
@@ -741,22 +741,19 @@ class Node(metaclass=NodeMetaclass):
                             S223.hasBoundaryConnectionPoint,
                         ),
                     )
-                elif issubclass(attr_type, ZoneConnectionPoint):
-                    cls._schema_graph.add(
-                        (
-                            attr_uriref,
-                            RDFS.subPropertyOf,
-                            BOB.hasZoneConnectionPoint,
-                        ),
-                    )
 
             elif isinstance(attr_type, EnumerationKind):
                 cls._nodes[attr] = attr_type
                 cls._attr_uriref[attr] = attr_uriref
                 cls._schema_graph.add((attr_uriref, RDF.type, RDF.Property))
                 if sh_property:
+                    # constituents have no class IRI of their own
                     cls._schema_graph.add(
-                        (sh_property, SH["class"], attr_type._class_iri),
+                        (
+                            sh_property,
+                            SH["class"],
+                            attr_type._class_iri or S223.EnumerationKind,
+                        ),
                     )
 
             else:
@@ -1230,11 +1227,27 @@ class QuantifiableActuatableProperty(QuantifiableProperty, ActuatableProperty):
 # an aspect would be much more appropriate - Christian
 #
 class Setpoint(QuantifiableProperty):
-    _class_iri: URIRef = S223.Setpoint
+    """A quantity to be held, such as a temperature setpoint.  The standard
+    has no setpoint class: a setpoint is a quantifiable property with the
+    Setpoint aspect, linked from the property it applies to by
+    ``hasSetpoint``.  Objects get the aspect by default, on top of any
+    ``hasAspect`` given.
+    """
+
+    _class_iri: URIRef = BOB.Setpoint
     hasDeadband: Literal
     hasValue: Literal
 
     def __init__(self, **kwargs):
+        from .enum import Aspect  # bob.enum imports this module
+
+        aspects = kwargs.pop("hasAspect", [])
+        if not isinstance(aspects, list):
+            aspects = [aspects]
+        if Aspect.Setpoint not in aspects:  # type: ignore[attr-defined]
+            aspects = [Aspect.Setpoint, *aspects]  # type: ignore[attr-defined]
+        kwargs["hasAspect"] = aspects
+
         _properties = {}
         for k, v in self.__annotations__.items():
             if k in kwargs:
@@ -1573,6 +1586,14 @@ Domain = EnumerationKind("Domain")
 
 
 class Constituent(EnumerationKind):
+    """A constituent of a medium, such as H2O or CO2.  Each constituent is an
+    enumeration below ``Medium.Constituent`` (s223:Medium-Constituent).
+    """
+
+    # no class of its own: the standard has no s223:Constituent, so
+    # constituents are typed s223:EnumerationKind like other enumerations
+    _class_iri = None
+
     def __init__(self, name, *args, **kwargs) -> None:
         _log.debug("Constituent.__init__ %r", name)
 
@@ -1592,15 +1613,14 @@ class Constituent(EnumerationKind):
         self._schema_graph.add((self._node_iri, RDF.type, self._node_iri))
         self._schema_graph.add((self._node_iri, RDF.type, SH.NodeShape))
 
-        self._schema_graph.add(
-            (self._node_iri, RDFS.subClassOf, _namespace["Constituent"]),
-        )
-
-        # funky parents
+        # its parents are Medium.Constituent and that enumeration's own
+        # parents, as for any other enumeration child
         self._parent = Medium.Constituent
-        Medium.Constituent._children.add(self)
-        Medium._children.add(self)
-        Substance._children.add(self)
+        pnode = Medium.Constituent
+        while pnode:
+            pnode._children.add(self)
+            self._schema_graph.add((self._node_iri, RDFS.subClassOf, pnode._node_iri))
+            pnode = pnode._parent
 
     # def __call__(self, *args, **kwargs):
     #     raise NotImplementedError("no sub-constituents")
@@ -2809,8 +2829,6 @@ class Zone(Container, Node):
 
     hasDomain: Domain
 
-    _zone_connection_points: dict[str, ZoneConnectionPoint]
-
     def __init__(self, **kwargs: Any) -> None:
         _log.debug(f"Zone.__init__ {kwargs}")
         super().__init__(**kwargs)
@@ -2821,240 +2839,13 @@ class Zone(Container, Node):
             if not kwargs["label"]:
                 raise RuntimeError("empty label")
 
-        # instantiate and associate all of the zone connection points
-        self._zone_connection_points = {}
-        for attr_name, attr_type in self._nodes.items():
-            if inspect.isclass(attr_type) and issubclass(
-                attr_type, ZoneConnectionPoint,
-            ):
-                # build an instance of this connection point
-                attr_element = attr_type(self, label=self.label + "." + attr_name)
-                self._zone_connection_points[attr_name] = attr_element
-                _log.debug(f"    - connection point {attr_name}: {attr_element}")
-
-                setattr(self, attr_name, attr_element)
-
-
-@multimethod
-def connect_mm(from_system: System, to_zone: Zone) -> None:  # noqa F811
-    """System >> Zone"""
-    _log.info(f"connect from {from_system} to {to_zone}")
-
-    # stash this in the system
-    from_system._serves_zones[to_zone.label] = to_zone
-
-    # from_system._data_graph.add((from_system._node_iri, BRICK.feeds, to_zone._node_iri))
-    # if INCLUDE_INVERSE:
-    #     from_system._data_graph.add(
-    #         (to_zone._node_iri, BRICK.isFedBy, from_system._node_iri)
-    #     )
-
-    # build a dict of mapped outlet connection points that are not
-    # already connected, organized by medium
-    from_out = defaultdict(set)
-    for connection_point in from_system._boundary_connection_points:
-        if connection_point.connectsThrough:
-            continue
-        if isinstance(connection_point, InletConnectionPoint):
-            continue
-
-        medium = getattr(connection_point, "hasMedium", None)
-        from_out[medium].add(connection_point)
-
-    # filter them to a set where there is only one for that medium so it
-    # would be unambiguous to use it
-    from_types: set[Medium]
-    from_types = set(medium for medium in from_out if len(from_out[medium]) == 1)
-    if not from_types:
-        raise RuntimeError(f"no candidate sources from {from_system} to {to_zone}")
-    _log.debug(f"    - from_types: {from_types}")
-
-    # build a dict of mapped inlet connection points that are not
-    # already connected, organized by medium
-    to_in = defaultdict(set)
-    for attr, boundary_connection_point in to_zone._zone_connection_points.items():
-        if isinstance(boundary_connection_point, OutletSystemConnectionPoint): #noqa F821
-            continue
-        connection_point = boundary_connection_point.mapsTo
-        if not connection_point:
-            continue
-        if connection_point.connectsThrough:
-            continue
-        if isinstance(connection_point, OutletConnectionPoint):
-            continue
-
-        medium = getattr(connection_point, "hasMedium", None)
-        to_in[medium].add(connection_point)
-
-    # filter them to a set where there is only one for that medium so it
-    # would be unambiguous to use it
-    to_types: set[Medium]
-    to_types = set(medium for medium in to_in if len(to_in[medium]) == 1)
-    if not to_types:
-        raise RuntimeError(f"no candidate destinations from {from_system} to {to_zone}")
-    _log.debug(f"    - to_types: {to_types}")
-
-    # find compatible pairs
-    pairs = set()
-    for from_medium, to_medium in itertools.product(from_types, to_types):
-        if validate_medium(from_medium, to_medium):
-            pairs.add((from_medium, to_medium))
-    if len(pairs) == 0:
-        raise RuntimeError("no compatiable connection points")
-    if len(pairs) > 1:
-        raise RuntimeError("too many compatiable connection points")
-
-    from_medium, to_medium = pairs.pop()
-    from_connection_point = from_out[from_medium].pop()
-    _log.debug(f"    - from_connection_point: {from_connection_point}")
-    to_connection_point = to_in[to_medium].pop()
-    _log.debug(f"    - to_connection_point: {to_connection_point}")
-
-    # continue creating the connection
-    connect_mm(from_connection_point, to_connection_point)
-
-    from_system._data_graph.add(
-        (from_system._node_iri, S223.servesZone, to_zone._node_iri),
-    )
-    if INCLUDE_INVERSE:
-        from_system._data_graph.add(
-            (to_zone._node_iri, S223.isServedBy, from_system._node_iri),
-        )
-
-
-@multimethod
-def connect_mm(zone: Zone, connection: Connection) -> None:
-    """Zone >> Connection"""
-    _log.info(f"connect from {zone} to {connection}")
-
-    if CONNECTION_HAS_MEDIUM:
-        if not (connection_medium := getattr(connection, "hasMedium", None)):
-            raise AttributeError(f"{connection} hasMedium")
-        _log.debug(f"    - connection_medium: {connection_medium}")
-
-    # build a dict of mapped outlet connection points that are not
-    # already connected, organized by medium
-    from_out = set()
-    for attr, zone_connection_point in zone._zone_connection_points.items():
-        if isinstance(zone_connection_point, InletSystemConnectionPoint): #noqa F821
-            continue
-        connection_point = zone_connection_point.mapsTo
-        if not connection_point:
-            continue
-        if connection_point.connectsThrough:
-            continue
-        if isinstance(connection_point, InletConnectionPoint):
-            continue
-
-        if not (medium := getattr(connection_point, "hasMedium", None)):
-            continue
-        if CONNECTION_HAS_MEDIUM:
-            if validate_medium(medium, connection_medium):
-                from_out.add(connection_point)
-        else:
-            from_out.add(connection_point)
-
-    if len(from_out) > 1:
-        raise RuntimeError("too many source connection points")
-
-    # get the two connection points
-    connection_point = from_out.pop()
-
-    # continue the connection
-    connect_mm(connection_point, connection)
-
-
-class ZoneConnectionPoint(Node):
-    """Zone Connection Point
-    """
-
-    _class_iri: URIRef = BOB.ZoneConnectionPoint
-    _attr_uriref: dict[str, URIRef] = {
-        "mapsTo": BOB.mapsTo,
-        "isZoneConnectionPointOf": BOB.isZoneConnectionPointOf,
-    }
-    hasMedium: Medium
-
-    isZoneConnectionPointOf: Zone
-    mapsTo: Node
-
-    def __init__(self, zone: Zone, **kwargs: Any) -> None:
-        _log.debug(f"ZoneConnectionPoint.__init__ {zone} {kwargs}")
-        # abstract base class
-        if self.__class__ is ZoneConnectionPoint:
-            raise RuntimeError("ZoneConnectionPoint is an abstract base class")
-
-        super().__init__(**kwargs)
-
-        self._data_graph.add(
-            (zone._node_iri, BOB.hasZoneConnectionPoint, self._node_iri),
-        )
-        if INCLUDE_INVERSE:
-            self.isZoneConnectionPointOf = zone
-
-        # this is one of the connection points of the zone
-        zone._zone_connection_points[str(self._node_iri)] = self
-
-    def maps_to(self, other: Junction | ConnectionPoint) -> None:
-        """Maps this connection point to a domain space connection point.
-        """
-        _log.debug(f"ZoneConnectionPoint.maps_to {other}")
-        if self.mapsTo:
-            raise RuntimeError("zone connection point already mapped")
-
-        if not isinstance(other, (Junction, ConnectionPoint)):
-            raise TypeError("ConnectionPoint expected")
-        self._data_graph.add((self._node_iri, S223.mapsTo, other._node_iri))
-        self.mapsTo = other
-
-
-@multimethod
-def connect_mm(
-    zone_connection_point: ZoneConnectionPoint, connection: Connection,
-) -> None:
-    """ZoneConnectionPoint >> Connection"""
-    raise NotImplementedError("ZoneConnectionPoint >> Connection")
-
-
-@multimethod
-def connect_mm(
-    connection: Connection, zone_connection_point: ZoneConnectionPoint,
-) -> None:
-    """Connection >> ZoneConnectionPoint"""
-    raise NotImplementedError("Connection >> ZoneConnectionPoint")
-
-
-@multimethod
-def connect_mm(
-    from_zone_connection_point: ZoneConnectionPoint,
-    to_zone_connection_point: ZoneConnectionPoint,
-) -> None:
-    """ZoneConnectionPoint >> ZoneConnectionPoint"""
-    _log.info(
-        f"connect from {from_zone_connection_point} to {to_zone_connection_point}",
-    )
-
-    from_connection_point = from_zone_connection_point.mapsTo
-    if not from_connection_point:
-        raise RuntimeError(
-            f"unmapped system connection point {from_zone_connection_point}",
-        )
-
-    to_connection_point = to_zone_connection_point.mapsTo
-    if not to_connection_point:
-        raise RuntimeError(
-            f"unmapped system connection point {to_zone_connection_point}",
-        )
-
-    connect_mm(from_connection_point, to_connection_point)
-
 
 class ZoneGroup(Container, Node):
     """A collection of zones.
     """
 
     _class_iri: URIRef = S223.ZoneGroup
-    # hasDomain: Domain
+    hasDomain: Domain
 
     def __init__(self, **kwargs: Any) -> None:
         _log.debug(f"Zone.__init__ {kwargs}")
@@ -3878,23 +3669,6 @@ class OutletConnectionPoint(ConnectionPoint):
 
 class BidirectionalConnectionPoint(ConnectionPoint):
     _class_iri: URIRef = S223.BidirectionalConnectionPoint
-
-
-#
-#   Direction Specific Zone Connection Points
-#
-
-
-class InletZoneConnectionPoint(ZoneConnectionPoint):
-    _class_iri: URIRef = BOB.InletZoneConnectionPoint
-
-
-class OutletZoneConnectionPoint(ZoneConnectionPoint):
-    _class_iri: URIRef = BOB.OutletZoneConnectionPoint
-
-
-class BidirectionalZoneConnectionPoint(ZoneConnectionPoint):
-    _class_iri: URIRef = BOB.BidirectionalZoneConnectionPoint
 
 
 def validate_medium(from_medium, to_medium):

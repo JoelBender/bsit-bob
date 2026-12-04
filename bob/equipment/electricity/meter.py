@@ -12,7 +12,7 @@ from bob.properties.electricity import (
     PowerFactor,
     Volts,
 )
-from bob.sensor.electricity import CurrentSensor, VoltageSensor
+from bob.sensor.electricity import ElectricCurrentSensor, VoltageSensor
 
 from ...core import BOB, S223, UNIT, Equipment, Node, URIRef
 from ...template import template_update
@@ -210,17 +210,17 @@ three_phase_electricalmeter_template = {
             # "ofMedium": Electricity,
             "hasAspect": ElectricalPhaseIdentifier.C,
         },
-        ("CurrentPhaseA", CurrentSensor): {
+        ("CurrentPhaseA", ElectricCurrentSensor): {
             "comment": "Current reading of phase A",
             # "ofMedium": Electricity,
             "hasAspect": ElectricalPhaseIdentifier.A,
         },
-        ("CurrentPhaseB", CurrentSensor): {
+        ("CurrentPhaseB", ElectricCurrentSensor): {
             "comment": "Current reading of phase B",
             # "ofMedium": Electricity,
             "hasAspect": ElectricalPhaseIdentifier.B,
         },
-        ("CurrentPhaseC", CurrentSensor): {
+        ("CurrentPhaseC", ElectricCurrentSensor): {
             "comment": "Current reading of phase C",
             # "ofMedium": Electricity,
             "hasAspect": ElectricalPhaseIdentifier.C,
@@ -229,7 +229,16 @@ three_phase_electricalmeter_template = {
 }
 
 
-class ThreePhaseElectricalMeter(Equipment):
+class ElectricityMeter(Equipment):
+    """Equipment that measures electricity.  To meet the standard it must
+    contain at least one current sensor and one voltage sensor, observing
+    an electrical connection or connection point.
+    """
+
+    _class_iri: URIRef = S223.ElectricityMeter
+
+
+class ThreePhaseElectricalMeter(ElectricityMeter):
     """This is an attemp to model a complete Electrical meter
     starting with all the voltages and current sensors.
     All other information being results
@@ -241,7 +250,7 @@ class ThreePhaseElectricalMeter(Equipment):
 
     """
 
-    _class_iri: URIRef = S223.ElectricMeter
+    _class_iri: URIRef = BOB.ThreePhaseElectricalMeter
 
     def __init__(self, config: dict | None = None, **kwargs):
         _config = template_update(three_phase_electricalmeter_template, config)
@@ -267,5 +276,5 @@ class ThreePhaseElectricalMeter(Equipment):
 
     def set_current_measurement_location(self, node: Node | None = None):
         for each in self._sensors:  # type: ignore
-            if isinstance(each, CurrentSensor):
+            if isinstance(each, ElectricCurrentSensor):
                 each % node  # type: ignore
