@@ -42,7 +42,7 @@ from bob.core import (
     data_graph,
 )
 from bob.enum import Air, Electricity
-from bob.equipment.appliance.computer import Computer, PersonalComputer
+from bob.equipment.appliance.computer import Computer, PersonalComputer, ServerComputer
 from bob.equipment.architectural.door import Door
 from bob.equipment.architectural.window import Window
 from bob.equipment.control.controller import Controller
@@ -248,6 +248,7 @@ SAME_NAMED = [
     row(Radiator, S223.Radiator),
     row(RFOutlet, S223.RFOutlet),
     row(Sensor, S223.Sensor),
+    row(ServerComputer, S223.ServerComputer),
     row(Shower, S223.Shower),
     row(SingleDuctTerminal, S223.SingleDuctTerminal),
     row(Sink, S223.Sink),
@@ -306,6 +307,7 @@ ANCESTORS = [
     also(ElectricEnergyInverter, S223.ElectricEnergyConverter),
     also(ElectricEnergyTransformer, S223.ElectricEnergyConverter),
     also(PersonalComputer, S223.Computer),
+    also(ServerComputer, S223.Computer),
     also(
         ThreePhaseElectricalMeter,
         S223.ElectricityMeter,

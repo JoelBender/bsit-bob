@@ -24,3 +24,11 @@ class PersonalComputer(Computer):
     """A computer used by one person at a time, such as a desktop or laptop."""
 
     _class_iri: URIRef = S223.PersonalComputer
+
+
+class ServerComputer(Computer):
+    """A computer that provides services to other computers over a network,
+    usually installed in a rack.
+    """
+
+    _class_iri: URIRef = S223.ServerComputer
