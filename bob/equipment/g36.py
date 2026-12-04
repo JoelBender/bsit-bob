@@ -12,6 +12,8 @@ from rdflib import URIRef
 from ..connections.liquid import (
     ChilledWaterInletConnectionPoint,
     ChilledWaterOutletConnectionPoint,
+    HotWaterInletConnectionPoint,
+    HotWaterOutletConnectionPoint,
 )
 from ..core import BOB, G36
 from ..template import configure_relations, template_update
@@ -36,3 +38,21 @@ class G36ChilledWaterValve(Valve):
         super().__init__(config=_config, **kwargs)
         configure_relations(self, _relations)
         self.chilledWaterOutlet.paired_to(self.chilledWaterInlet)  # type: ignore
+
+
+class G36HotWaterValve(Valve):
+    """A valve that controls a flow of hot water, such as the one that serves
+    a hot water coil.
+    """
+
+    _class_iri: URIRef = G36.HotWaterValve
+    hotWaterInlet: HotWaterInletConnectionPoint
+    hotWaterOutlet: HotWaterOutletConnectionPoint
+
+    def __init__(self, config: dict | None = None, **kwargs):
+        _config = template_update({}, config=config)
+        kwargs = {**_config.pop("params", {}), **kwargs}
+        _relations = _config.pop("relations", [])
+        super().__init__(config=_config, **kwargs)
+        configure_relations(self, _relations)
+        self.hotWaterOutlet.paired_to(self.hotWaterInlet)  # type: ignore
