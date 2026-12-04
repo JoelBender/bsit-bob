@@ -46,7 +46,7 @@ from bob.equipment.architectural.door import Door
 from bob.equipment.architectural.window import Window
 from bob.equipment.control.controller import Controller
 from bob.equipment.electricity.distribution import ElectricityOutlet, Transformer
-from bob.equipment.electricity.generation import Battery
+from bob.equipment.electricity.generation import Battery, Generator
 from bob.equipment.electricity.meter import ElectricityMeter, ThreePhaseElectricalMeter
 from bob.equipment.electricity.vfd import VFD
 from bob.equipment.hvac.actuator import Actuator
@@ -201,6 +201,7 @@ SAME_NAMED = [
     row(Function, S223.Function),
     row(Furnace, S223.Furnace),
     row(GaugePressureSensor, S223.GaugePressureSensor, with_kwargs(GaugePressureSensor, hasUnit=UNIT.PA, ofMedium=Air)),
+    row(Generator, S223.Generator),
     row(GroundToAirHeatPump, S223.GroundToAirHeatPump),
     row(HeatPump, S223.HeatPump),
     row(Humidifier, S223.Humidifier),
