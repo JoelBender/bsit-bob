@@ -2,6 +2,7 @@ import logging
 from typing import Dict, Optional
 
 from ..core import (
+    BOB,
     G36,
     Domain,
     Zone,
@@ -22,12 +23,13 @@ from . import (
 _log = logging.getLogger(__name__)
 
 # namespace
-_namespace = G36
+_namespace = BOB
 
 
 class G36Sequence(Function):
-    """This function is a subclass of a Function Block kept
-    in the namespace of G36.
+    """This function is a subclass of a Function Block for a Guideline 36
+    sequence.  The g36 extension does not define classes for sequences, so
+    these have bob IRIs and are typed s223:Function through Function.
 
     In Guideline 36, models present the notion of AI, AO, BI, BO
     and those concept can be modeled using a Function block.
@@ -37,28 +39,28 @@ class G36Sequence(Function):
     Comment of this block is the description of the sequence.
     """
 
-    _class_iri = G36.Function
+    _class_iri = BOB.G36Sequence
 
 
 class G36ZoneTemperatureControl(G36Sequence):
-    _class_iri = G36.Function
+    _class_iri = BOB.G36ZoneTemperatureControl
 
 
 class G36AirFlowControl(G36Sequence):
-    _class_iri = G36.Function
+    _class_iri = BOB.G36AirFlowControl
 
 
 class G36OccupancyControl(G36Sequence):
-    _class_iri = G36.Function
+    _class_iri = BOB.G36OccupancyControl
 
 
 class G36VentilationAndCO2Control(G36Sequence):
-    _class_iri = G36.Function
+    _class_iri = BOB.G36VentilationAndCO2Control
 
 
 # g36_4-1_VAV_TerminalUnit_CoolingOnly
 class G36VAVCoolingOnly(G36Sequence):
-    _class_iri = G36.VAVCoolingOnly
+    _class_iri = BOB.G36VAVCoolingOnly
     # From table in section 4.1
     # Defined as Function Input and Output as we will connect
     # to existing properties in the model
@@ -93,20 +95,24 @@ class G36VAVCoolingOnly(G36Sequence):
 
 
 class G36Figure_A_3(G36VAVCoolingOnly):
+    _class_iri = BOB.G36Figure_A_3
+
     def __init__(self, comment=None, **kwargs):
         super().__init__(comment=comment, **kwargs)
 
 
 class G36Figure_A_2(G36VAVCoolingOnly):
+    _class_iri = BOB.G36Figure_A_2
+
     def __init__(self, comment=None, **kwargs):
         super().__init__(comment=comment, **kwargs)
 
 
 class G36VAVCoolingOnly0(G36Sequence):
+    _class_iri = BOB.G36VAVCoolingOnly0
+
     def __init__(self, comment=None, **kwargs):
         super().__init__(comment=comment, **kwargs)
-
-    _class_iri = G36.Function
 
 
 class G36ZoneGroup(ZoneGroup):
