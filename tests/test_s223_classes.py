@@ -72,7 +72,7 @@ from bob.equipment.hvac.valve import ThreeWayValveMixing, TwoWayValve, Valve
 from bob.equipment.hvac.vav import SingleDuctTerminal
 from bob.equipment.lighting.light import Luminaire
 from bob.equipment.network.switch import EthernetSwitch, PoESwitch
-from bob.equipment.plumbing.valve import Drain
+from bob.equipment.plumbing.valve import Drain, Faucet
 from bob.externalreference.bacnet import BACnetExternalReference
 from bob.functions import Function
 from bob.sensor.electricity import ElectricCurrentSensor, VoltageSensor
@@ -155,6 +155,7 @@ SAME_NAMED = [
     row(Equipment, S223.Equipment),
     row(EthernetSwitch, S223.EthernetSwitch, with_kwargs(EthernetSwitch, ports=2, data_rate=1000)),
     row(Fan, S223.Fan),
+    row(Faucet, S223.Faucet),
     row(Filter, S223.Filter),
     row(FlowSensor, S223.FlowSensor),
     row(Function, S223.Function),

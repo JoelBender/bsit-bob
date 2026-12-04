@@ -32,3 +32,11 @@ class Drain(_WaterValve):
     """A valve that lets water leave a fixture or a system."""
 
     _class_iri: URIRef = S223.Drain
+
+
+class Faucet(_WaterValve):
+    """A valve that releases water from a supply line, such as a tap over a
+    sink.
+    """
+
+    _class_iri: URIRef = S223.Faucet
