@@ -38,8 +38,10 @@ class VoltageSensor(Sensor):
         super().__init__(config=config, **_sensor_kwargs)
 
 
-class CurrentSensor(Sensor):
-    _class_iri = S223.Sensor
+class ElectricCurrentSensor(Sensor):
+    """A sensor that observes an electric current."""
+
+    _class_iri = S223.ElectricCurrentSensor
     observes: PropertyReference  # type: ignore[assignment]
     hasMinRange: PropertyReference  # type: ignore[assignment]
     hasMaxRange: PropertyReference  # type: ignore[assignment]

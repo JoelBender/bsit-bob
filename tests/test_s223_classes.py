@@ -73,7 +73,7 @@ from bob.equipment.lighting.light import Luminaire
 from bob.equipment.network.switch import EthernetSwitch, PoESwitch
 from bob.externalreference.bacnet import BACnetExternalReference
 from bob.functions import Function
-from bob.sensor.electricity import VoltageSensor
+from bob.sensor.electricity import ElectricCurrentSensor, VoltageSensor
 from bob.sensor.flow import AirFlowSensor, FlowSensor, WaterFlowSensor
 from bob.sensor.humidity import HumiditySensor
 from bob.sensor.motion import OccupancySensor, OccupantMotionSensor, OccupantPresenceSensor
@@ -127,6 +127,7 @@ SAME_NAMED = [
     row(Damper, S223.Damper),
     row(DomainSpace, S223.DomainSpace),
     row(Door, S223.Door),
+    row(ElectricCurrentSensor, S223.ElectricCurrentSensor),
     row(EnumerableProperty, S223.EnumerableProperty),
     row(EnumeratedActuatableProperty, S223.EnumeratedActuatableProperty),
     row(EnumeratedObservableProperty, S223.EnumeratedObservableProperty),

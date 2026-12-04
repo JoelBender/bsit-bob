@@ -12,7 +12,7 @@ from bob.properties.electricity import (
     PowerFactor,
     Volts,
 )
-from bob.sensor.electricity import CurrentSensor, VoltageSensor
+from bob.sensor.electricity import ElectricCurrentSensor, VoltageSensor
 
 from ...core import BOB, S223, UNIT, Equipment, Node, URIRef
 from ...template import template_update
@@ -210,17 +210,17 @@ three_phase_electricalmeter_template = {
             # "ofMedium": Electricity,
             "hasAspect": ElectricalPhaseIdentifier.C,
         },
-        ("CurrentPhaseA", CurrentSensor): {
+        ("CurrentPhaseA", ElectricCurrentSensor): {
             "comment": "Current reading of phase A",
             # "ofMedium": Electricity,
             "hasAspect": ElectricalPhaseIdentifier.A,
         },
-        ("CurrentPhaseB", CurrentSensor): {
+        ("CurrentPhaseB", ElectricCurrentSensor): {
             "comment": "Current reading of phase B",
             # "ofMedium": Electricity,
             "hasAspect": ElectricalPhaseIdentifier.B,
         },
-        ("CurrentPhaseC", CurrentSensor): {
+        ("CurrentPhaseC", ElectricCurrentSensor): {
             "comment": "Current reading of phase C",
             # "ofMedium": Electricity,
             "hasAspect": ElectricalPhaseIdentifier.C,
@@ -267,5 +267,5 @@ class ThreePhaseElectricalMeter(Equipment):
 
     def set_current_measurement_location(self, node: Node | None = None):
         for each in self._sensors:  # type: ignore
-            if isinstance(each, CurrentSensor):
+            if isinstance(each, ElectricCurrentSensor):
                 each % node  # type: ignore
