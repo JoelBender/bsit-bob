@@ -1,6 +1,7 @@
 from rdflib import URIRef
 
 from ...connections.air import AirInletConnectionPoint, AirOutletConnectionPoint
+from ...connections.liquid import WaterInletConnectionPoint, WaterOutletConnectionPoint
 from ...connections.thermal import ThermalContactBidirectionalConnectionPoint
 from ...core import BOB, S223, Equipment
 from ...template import configure_relations, template_update
@@ -52,3 +53,20 @@ class GroundToAirHeatPump(HeatPump):
     def __init__(self, config: dict | None = None, **kwargs):
         super().__init__(config=config, **kwargs)
         self.airOutlet.paired_to(self.airInlet)  # type: ignore
+
+
+class WaterToAirHeatPump(HeatPump):
+    """A heat pump that exchanges heat between a water loop and the air
+    passing through it.
+    """
+
+    _class_iri: URIRef = S223.WaterToAirHeatPump
+    airInlet: AirInletConnectionPoint
+    airOutlet: AirOutletConnectionPoint
+    waterInlet: WaterInletConnectionPoint
+    waterOutlet: WaterOutletConnectionPoint
+
+    def __init__(self, config: dict | None = None, **kwargs):
+        super().__init__(config=config, **kwargs)
+        self.airOutlet.paired_to(self.airInlet)  # type: ignore
+        self.waterOutlet.paired_to(self.waterInlet)  # type: ignore
