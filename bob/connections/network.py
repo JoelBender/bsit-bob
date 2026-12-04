@@ -13,7 +13,7 @@ from ..core import (
     InletConnectionPoint,
     OutletConnectionPoint,
 )
-from ..enum import PowerAndSignal, Signal
+from ..enum import InfraredSignal, PowerAndSignal, Signal
 
 _namespace = BOB
 
@@ -70,6 +70,22 @@ class EthernetInletConnectionPoint(InletConnectionPoint, EthernetConnectionPoint
 
 
 class EthernetOutletConnectionPoint(OutletConnectionPoint, EthernetConnectionPoint):
+    _class_iri = S223.OutletConnectionPoint
+
+
+# === Networks - Ethernet over optical fiber
+
+
+class FiberEthernetConnectionPoint(ConnectionPoint):
+    _class_iri = BOB.FiberEthernetConnectionPoint
+    hasMedium = InfraredSignal.FiberEthernet
+
+
+class FiberEthernetInletConnectionPoint(InletConnectionPoint, FiberEthernetConnectionPoint):
+    _class_iri = S223.InletConnectionPoint
+
+
+class FiberEthernetOutletConnectionPoint(OutletConnectionPoint, FiberEthernetConnectionPoint):
     _class_iri = S223.OutletConnectionPoint
 
 

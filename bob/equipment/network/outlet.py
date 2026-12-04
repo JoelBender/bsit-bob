@@ -7,6 +7,8 @@ from rdflib import URIRef
 from ...connections.network import (
     EthernetInletConnectionPoint,
     EthernetOutletConnectionPoint,
+    FiberEthernetInletConnectionPoint,
+    FiberEthernetOutletConnectionPoint,
 )
 from ...core import BOB, S223, Equipment
 from ...template import configure_relations, template_update
@@ -37,3 +39,11 @@ class WiredEthernetOutlet(_SignalOutlet):
     _class_iri: URIRef = S223.WiredEthernetOutlet
     signalInlet: EthernetInletConnectionPoint
     signalOutlet: EthernetOutletConnectionPoint
+
+
+class FiberEthernetOutlet(_SignalOutlet):
+    """A wall jack for Ethernet over optical fiber."""
+
+    _class_iri: URIRef = S223.FiberEthernetOutlet
+    signalInlet: FiberEthernetInletConnectionPoint
+    signalOutlet: FiberEthernetOutletConnectionPoint
