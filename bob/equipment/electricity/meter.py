@@ -229,7 +229,16 @@ three_phase_electricalmeter_template = {
 }
 
 
-class ThreePhaseElectricalMeter(Equipment):
+class ElectricityMeter(Equipment):
+    """Equipment that measures electricity.  To meet the standard it must
+    contain at least one current sensor and one voltage sensor, observing
+    an electrical connection or connection point.
+    """
+
+    _class_iri: URIRef = S223.ElectricityMeter
+
+
+class ThreePhaseElectricalMeter(ElectricityMeter):
     """This is an attemp to model a complete Electrical meter
     starting with all the voltages and current sensors.
     All other information being results
@@ -241,7 +250,7 @@ class ThreePhaseElectricalMeter(Equipment):
 
     """
 
-    _class_iri: URIRef = S223.ElectricMeter
+    _class_iri: URIRef = BOB.ThreePhaseElectricalMeter
 
     def __init__(self, config: dict | None = None, **kwargs):
         _config = template_update(three_phase_electricalmeter_template, config)

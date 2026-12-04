@@ -38,7 +38,7 @@ Legend: Signature shows __init__ (minus self). s223 term is derived from _class_
 ### ThreePhaseElectricalMeter
 - Signature: `ThreePhaseElectricalMeter(config: Dict = None, **kwargs)`
 - Summary: This is an attemp to model a complete Electrical meter
-- s223 term: `ElectricMeter` (<https://explore.open223.info/s223/ElectricMeter>)
+- s223 term: `ElectricityMeter` (<https://explore.open223.info/s223/ElectricityMeter>)
 
 - [WARN] bob.equipment.electricity.starter: import failed: cannot import name '_MotorStarter' from 'bob.equipment.electricity' (D:\0Programmes\Ashrae\github\bsit-bob\.venv\Lib\site-packages\bob\equipment\electricity\__init__.py)
 - [WARN] bob.equipment.electricity.switch: import failed: cannot import name '_Producer' from 'bob.core' (D:\0Programmes\Ashrae\github\bsit-bob\.venv\Lib\site-packages\bob\core.py)

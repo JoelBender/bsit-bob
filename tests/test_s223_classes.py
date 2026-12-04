@@ -41,11 +41,12 @@ from bob.core import (
     ZoneGroup,
     data_graph,
 )
-from bob.enum import Air
+from bob.enum import Air, Electricity
 from bob.equipment.architectural.door import Door
 from bob.equipment.architectural.window import Window
 from bob.equipment.control.controller import Controller
 from bob.equipment.electricity.distribution import Transformer
+from bob.equipment.electricity.meter import ElectricityMeter, ThreePhaseElectricalMeter
 from bob.equipment.electricity.vfd import VFD
 from bob.equipment.hvac.actuator import Actuator
 from bob.equipment.hvac.airflowstation import AirFlowMonitor
@@ -144,6 +145,7 @@ SAME_NAMED = [
     row(Door, S223.Door),
     row(DuvSensor, S223.DuvSensor),
     row(ElectricCurrentSensor, S223.ElectricCurrentSensor),
+    row(ElectricityMeter, S223.ElectricityMeter),
     row(EnumerableProperty, S223.EnumerableProperty),
     row(EnumeratedActuatableProperty, S223.EnumeratedActuatableProperty),
     row(EnumeratedObservableProperty, S223.EnumeratedObservableProperty),
@@ -218,6 +220,11 @@ ANCESTORS = [
     also(AirFlowMonitor, S223.Sensor),
     also(CO2Sensor, S223.ConcentrationSensor),
     also(DaylightSensor, S223.LightSensor),
+    also(
+        ThreePhaseElectricalMeter,
+        S223.ElectricityMeter,
+        with_kwargs(ThreePhaseElectricalMeter, medium=Electricity),
+    ),
 ]
 
 
