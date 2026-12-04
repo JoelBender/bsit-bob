@@ -14,6 +14,7 @@ from collections.abc import Callable
 import pytest
 from rdflib import RDF, URIRef
 
+from bob.connections.air import Duct
 from bob.connections.electricity import ElectricalConnection
 from bob.core import (
     S223,
@@ -214,6 +215,7 @@ SAME_NAMED = [
     row(Door, S223.Door),
     row(Drain, S223.Drain),
     row(DualDuctTerminal, S223.DualDuctTerminal),
+    row(Duct, S223.Duct),
     row(DuvSensor, S223.DuvSensor),
     row(ElectricClothesDryer, S223.ElectricClothesDryer),
     row(ElectricCooktop, S223.ElectricCooktop),

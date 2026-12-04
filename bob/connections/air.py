@@ -16,6 +16,14 @@ from ..enum import Air
 _namespace = BOB
 
 
+class Duct(Connection):
+    """A connection that carries air, such as supply, return or exhaust air
+    ductwork.
+    """
+
+    _class_iri = S223.Duct
+
+
 class AirConnection(Connection):
     hasMedium: Medium = Air
     _class_iri = S223.Connection
