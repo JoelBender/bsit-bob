@@ -91,7 +91,7 @@ from bob.sensor.motion import (
     OccupantPresenceSensor,
 )
 from bob.sensor.particle import ParticulateSensor
-from bob.sensor.pressure import PressureSensor
+from bob.sensor.pressure import GaugePressureSensor, PressureSensor
 from bob.sensor.sensor import Sensor
 from bob.sensor.temperature import TemperatureSensor
 
@@ -153,6 +153,7 @@ SAME_NAMED = [
     row(Filter, S223.Filter),
     row(FlowSensor, S223.FlowSensor),
     row(Function, S223.Function),
+    row(GaugePressureSensor, S223.GaugePressureSensor, with_kwargs(GaugePressureSensor, hasUnit=UNIT.PA, ofMedium=Air)),
     row(Humidifier, S223.Humidifier),
     row(Humidistat, S223.Humidistat),
     row(HumiditySensor, S223.HumiditySensor, with_kwargs(HumiditySensor, ofMedium=Air)),

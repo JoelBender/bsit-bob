@@ -9,7 +9,7 @@ from ..core import (
 )
 from ..enum import Air, Water
 from ..functions import Function
-from ..properties.force import DifferentialStaticPressure, Pressure
+from ..properties.force import DifferentialStaticPressure, GaugePressure, Pressure
 from .sensor import Sensor, split_kwargs
 
 _namespace = BOB
@@ -19,6 +19,9 @@ class PressureSensor(Sensor):
     _class_iri = S223.PressureSensor
     observes: PropertyReference  # Temperature
     # hasObservationLocation: LocationReference
+
+    # the property class the sensor creates and observes
+    _observed_property_class: type = Pressure
 
     def __init__(self, config: dict[str, Any] = {}, **kwargs: Any) -> None:
         _sensor_kwargs, _property_kwargs = split_kwargs(kwargs)
@@ -30,7 +33,7 @@ class PressureSensor(Sensor):
                 "You must provide ofMedium when defining a pressure sensor",
             )
 
-        observed_prop = Pressure(
+        observed_prop = self._observed_property_class(
             # isObservedBy=self,
             label="observed_property",
             **_property_kwargs,
@@ -39,6 +42,16 @@ class PressureSensor(Sensor):
         _sensor_kwargs["observed_property"] = observed_prop
 
         super().__init__(config=config, **_sensor_kwargs)
+
+
+
+class GaugePressureSensor(PressureSensor):
+    """A pressure sensor that observes gauge pressure: pressure relative to
+    the surrounding atmosphere.
+    """
+
+    _class_iri = S223.GaugePressureSensor
+    _observed_property_class = GaugePressure
 
 
 class DifferentialStaticPressureSensor(Sensor):
