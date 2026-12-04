@@ -117,8 +117,13 @@ class G36ZoneGroup(ZoneGroup):
     hasDomain = Domain.HVAC  # type: ignore[attr-defined]
 
 
-class G36ZoneFromZone(Zone):
+class G36Zone(Zone):
+    """An HVAC zone, as Guideline 36 uses it.  Guideline 36 also expects its
+    temperature, occupancy and other properties to be modeled.
+    """
+
     _class_iri = G36.Zone
+    hasDomain = Domain.HVAC  # type: ignore[attr-defined]
 
 
 class G36ZoneFromDomainSpace(DomainSpace):
