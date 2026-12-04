@@ -12,6 +12,7 @@ from ..core import (
     ZoneConnectionPoint,
 )
 from ..enum import Air
+from .pipe import Pipe
 
 _namespace = BOB
 
@@ -60,9 +61,9 @@ class AirOutletZoneConnectionPoint(AirZoneConnectionPoint, OutletZoneConnectionP
     _class_iri = BOB.OutletZoneConnectionPoint
 
 
-class CompressedAirConnection(Connection):
+class CompressedAirConnection(Pipe):
     hasMedium = Air.CompressedAir
-    _class_iri = S223.Connection
+    _class_iri = S223.Pipe
 
 
 class CompressedAirConnectionPoint(ConnectionPoint):

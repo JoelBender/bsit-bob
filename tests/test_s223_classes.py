@@ -14,7 +14,7 @@ from collections.abc import Callable
 import pytest
 from rdflib import RDF, URIRef
 
-from bob.connections.air import AirConnection, Duct
+from bob.connections.air import AirConnection, CompressedAirConnection, Duct
 from bob.connections.electricity import ElectricalConnection
 from bob.connections.liquid import (
     ChilledWaterConnection,
@@ -379,6 +379,7 @@ ANCESTORS = [
     also(Glycol30PercentConnection, S223.Pipe),
     also(RefrigerantConnection, S223.Pipe),
     also(NaturalGasConnection, S223.Pipe),
+    also(CompressedAirConnection, S223.Pipe),
     also(
         ThreePhaseElectricalMeter,
         S223.ElectricityMeter,
