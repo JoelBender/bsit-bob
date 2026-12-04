@@ -72,6 +72,7 @@ from bob.equipment.hvac.valve import ThreeWayValveMixing, TwoWayValve, Valve
 from bob.equipment.hvac.vav import SingleDuctTerminal
 from bob.equipment.lighting.light import Luminaire
 from bob.equipment.network.switch import EthernetSwitch, PoESwitch
+from bob.equipment.plumbing.fixture import Bathtub
 from bob.equipment.plumbing.valve import Drain, Faucet
 from bob.externalreference.bacnet import BACnetExternalReference
 from bob.functions import Function
@@ -133,6 +134,7 @@ SAME_NAMED = [
     row(AirHandlingUnit, S223.AirHandlingUnit),
     row(AirHeatExchanger, S223.AirHeatExchanger),
     row(BACnetExternalReference, S223.BACnetExternalReference),
+    row(Bathtub, S223.Bathtub),
     row(BidirectionalConnectionPoint, S223.BidirectionalConnectionPoint, connection_point(BidirectionalConnectionPoint)),
     row(Boiler, S223.Boiler),
     row(Chiller, S223.Chiller),

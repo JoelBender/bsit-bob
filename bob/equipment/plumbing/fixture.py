@@ -1,0 +1,26 @@
+"""Plumbing fixtures: equipment that takes water from a supply and returns
+it to a drain.
+"""
+
+from rdflib import URIRef
+
+from ...connections.liquid import WaterInletConnectionPoint, WaterOutletConnectionPoint
+from ...core import BOB, S223, Equipment
+
+_namespace = BOB
+
+
+class _WaterFixture(Equipment):
+    """Shared connection points for plumbing fixtures: a water supply inlet
+    and a water outlet to the drain.
+    """
+
+    _class_iri = None
+    waterInlet: WaterInletConnectionPoint
+    waterOutlet: WaterOutletConnectionPoint
+
+
+class Bathtub(_WaterFixture):
+    """A tub filled with water for bathing."""
+
+    _class_iri: URIRef = S223.Bathtub
