@@ -18,6 +18,21 @@ from ..enum import RF, InfraredSignal, PowerAndSignal, Signal
 _namespace = BOB
 
 
+# === Signals of any kind, such as a video input
+
+
+class SignalConnectionPoint(ConnectionPoint):
+    hasMedium = Signal
+
+
+class SignalInletConnectionPoint(InletConnectionPoint, SignalConnectionPoint):
+    _class_iri = S223.InletConnectionPoint
+
+
+class SignalOutletConnectionPoint(OutletConnectionPoint, SignalConnectionPoint):
+    _class_iri = S223.OutletConnectionPoint
+
+
 # === Networks - RS485
 
 
