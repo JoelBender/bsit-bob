@@ -80,6 +80,7 @@ from bob.sensor.humidity import HumiditySensor
 from bob.sensor.light import (
     CorrelatedColorTemperatureSensor,
     DaylightSensor,
+    DuvSensor,
     IlluminanceSensor,
     LightSensor,
 )
@@ -141,6 +142,7 @@ SAME_NAMED = [
     row(Damper, S223.Damper),
     row(DomainSpace, S223.DomainSpace),
     row(Door, S223.Door),
+    row(DuvSensor, S223.DuvSensor),
     row(ElectricCurrentSensor, S223.ElectricCurrentSensor),
     row(EnumerableProperty, S223.EnumerableProperty),
     row(EnumeratedActuatableProperty, S223.EnumeratedActuatableProperty),

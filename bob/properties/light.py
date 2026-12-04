@@ -21,3 +21,13 @@ class CorrelatedColorTemperature(QuantifiableObservableProperty):
     _class_iri = BOB.CorrelatedColorTemperature
     hasQuantityKind = QUANTITYKIND.CorrelatedColorTemperature
     hasUnit = UNIT.K
+
+
+class Duv(QuantifiableObservableProperty):
+    """How far a light source's chromaticity lies above or below the
+    black-body (Planckian) locus; dimensionless.
+    """
+
+    _class_iri = BOB.Duv
+    hasQuantityKind = QUANTITYKIND.Duv
+    hasUnit = UNIT.UNITLESS
