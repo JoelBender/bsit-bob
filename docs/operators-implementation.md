@@ -3409,7 +3409,7 @@ This page is generated from the codebase. It lists operator overloads (dunder me
 - __iadd__(self, role: 'EnumerationKind') -> 'Node'  —  Add a role to an equipment
 - __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
 - __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.sensor.motion.OccupantCounterSensor
+## bob.sensor.motion.OccupantCountSensor
 - __gt__(self, other: 'Node') -> 'Node'  —  This node contains some other node.
 - __iadd__(self, role: 'EnumerationKind') -> 'Node'  —  Add a role to an equipment
 - __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.

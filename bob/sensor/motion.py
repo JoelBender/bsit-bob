@@ -40,8 +40,10 @@ class OccupantMotionSensor(OccupancySensor):
         super().__init__(config=config, **_sensor_kwargs)
 
 
-class OccupantCounterSensor(OccupancySensor):
-    _class_iri = S223.Sensor
+class OccupantCountSensor(OccupancySensor):
+    """An occupancy sensor that counts the people in a space."""
+
+    _class_iri = S223.OccupantCountSensor
     # measuresMedium: Medium = Light
     occupantCount = Count
 
@@ -58,7 +60,7 @@ class OccupantCounterSensor(OccupancySensor):
 
         counter = Function(label="Counting Function From Sensor")
         counter.hasInput(self.observedProperty)
-        counter.hasOutput(self.occupantCount)  # type: ignore[arg-type]
+        counter.hasOutput(self.occupantCount, attr="occupantCount")  # type: ignore[arg-type]
 
 
 # TODO : NOPE.... should observe something and produce a presence property

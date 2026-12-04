@@ -76,7 +76,12 @@ from bob.functions import Function
 from bob.sensor.electricity import ElectricCurrentSensor, VoltageSensor
 from bob.sensor.flow import AirFlowSensor, FlowSensor, WaterFlowSensor
 from bob.sensor.humidity import HumiditySensor
-from bob.sensor.motion import OccupancySensor, OccupantMotionSensor, OccupantPresenceSensor
+from bob.sensor.motion import (
+    OccupancySensor,
+    OccupantCountSensor,
+    OccupantMotionSensor,
+    OccupantPresenceSensor,
+)
 from bob.sensor.particle import ParticulateSensor
 from bob.sensor.pressure import PressureSensor
 from bob.sensor.sensor import Sensor
@@ -145,6 +150,7 @@ SAME_NAMED = [
     row(Luminaire, S223.Luminaire),
     row(ObservableProperty, S223.ObservableProperty),
     row(OccupancySensor, S223.OccupancySensor),
+    row(OccupantCountSensor, S223.OccupantCountSensor),
     row(OccupantMotionSensor, S223.OccupantMotionSensor),
     row(OccupantPresenceSensor, S223.OccupantPresenceSensor),
     row(OutletConnectionPoint, S223.OutletConnectionPoint, connection_point(OutletConnectionPoint)),
