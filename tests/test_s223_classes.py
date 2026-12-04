@@ -49,6 +49,7 @@ from bob.equipment.appliance.computer import (
     PersonalComputer,
     ServerComputer,
 )
+from bob.equipment.appliance.conveyance import Elevator
 from bob.equipment.appliance.display import ElectronicDisplay, Monitor, Television
 from bob.equipment.appliance.kitchen import (
     CoffeeMaker,
@@ -227,6 +228,7 @@ SAME_NAMED = [
     row(ElectricOven, S223.ElectricOven),
     row(ElectricWaterDispenser, S223.ElectricWaterDispenser),
     row(ElectronicDisplay, S223.ElectronicDisplay),
+    row(Elevator, S223.Elevator),
     row(EnumerableProperty, S223.EnumerableProperty),
     row(EnumeratedActuatableProperty, S223.EnumeratedActuatableProperty),
     row(EnumeratedObservableProperty, S223.EnumeratedObservableProperty),
