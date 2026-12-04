@@ -141,7 +141,7 @@ from bob.equipment.network.outlet import (
     USBOutlet,
     WiredEthernetOutlet,
 )
-from bob.equipment.network.switch import EthernetSwitch, PoESwitch
+from bob.equipment.network.switch import EthernetSwitch, PowerOverEthernetSwitch
 from bob.equipment.plumbing.fixture import Bathtub, FlushToilet, Shower, Sink, WaterOutlet
 from bob.equipment.plumbing.valve import Drain, Faucet
 from bob.externalreference.bacnet import BACnetExternalReference
@@ -292,6 +292,11 @@ SAME_NAMED = [
     row(PhotovoltaicModule, S223.PhotovoltaicModule),
     row(PhysicalSpace, S223.PhysicalSpace),
     row(Pipe, S223.Pipe),
+    row(
+        PowerOverEthernetSwitch,
+        S223.PowerOverEthernetSwitch,
+        with_kwargs(PowerOverEthernetSwitch, ports=2, data_rate=1000),
+    ),
     row(PressureSensor, S223.PressureSensor, with_kwargs(PressureSensor, hasUnit=UNIT.PA, ofMedium=Air)),
     row(Property, S223.Property),
     row(Pump, S223.Pump),
@@ -337,7 +342,6 @@ OTHER_NAMES = [
     row(ElectricalHeatingCoil, S223.ElectricResistanceElement),
     row(ElectricalRadiantHeatingCoil, S223.RadiantHeater),
     row(HotWaterCoil, S223.HeatingCoil),
-    row(PoESwitch, S223.PowerOverEthernetSwitch, with_kwargs(PoESwitch, ports=2, data_rate=1000)),
     row(ThreeWayValveMixing, S223.ThreeWayValve),
 ]
 

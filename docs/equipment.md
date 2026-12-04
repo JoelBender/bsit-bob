@@ -339,7 +339,7 @@ Legend: Signature shows __init__ (minus self). s223 term is derived from _class_
 - Summary: An Ethernet Switch
 - s223 term: `EthernetSwitch` (<https://explore.open223.info/s223/EthernetSwitch>)
 
-### PoESwitch
-- Signature: `PoESwitch(config: Dict = None, **kwargs)`
-- Summary: An Ethernet Switch
+### PowerOverEthernetSwitch
+- Signature: `PowerOverEthernetSwitch(config: Dict = None, **kwargs)`
+- Summary: An Ethernet switch whose ports also supply power to the devices
 - s223 term: `PowerOverEthernetSwitch` (<https://explore.open223.info/s223/PowerOverEthernetSwitch>)
