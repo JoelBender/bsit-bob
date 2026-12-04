@@ -31,6 +31,7 @@ from bob.connections.naturalgas import NaturalGasConnection
 from bob.connections.pipe import Pipe
 from bob.connections.refrigerant import RefrigerantConnection
 from bob.core import (
+    G36,
     S223,
     UNIT,
     ActuatableProperty,
@@ -92,6 +93,7 @@ from bob.equipment.electricity.generation import Battery, Generator, Photovoltai
 from bob.equipment.electricity.meter import ElectricityMeter, ThreePhaseElectricalMeter
 from bob.equipment.electricity.motor import Motor
 from bob.equipment.electricity.vfd import VariableFrequencyDrive
+from bob.equipment.g36 import G36ChilledWaterValve
 from bob.equipment.hvac.actuator import Actuator
 from bob.equipment.hvac.airflowstation import AirFlowMonitor
 from bob.equipment.hvac.airhandlingunit import AirHandlingUnit
@@ -276,6 +278,7 @@ SAME_NAMED = [
     row(FumeHood, S223.FumeHood),
     row(Function, S223.Function),
     row(Furnace, S223.Furnace),
+    row(G36ChilledWaterValve, G36.ChilledWaterValve),
     row(GaugePressureSensor, S223.GaugePressureSensor, with_kwargs(GaugePressureSensor, hasUnit=UNIT.PA, ofMedium=Air)),
     row(Generator, S223.Generator),
     row(GroundToAirHeatPump, S223.GroundToAirHeatPump),
