@@ -122,8 +122,22 @@ class ChilledWaterCoil(CoolingCoil):
         self.chilledWaterOutlet.paired_to(self.chilledWaterInlet)  # type: ignore
 
 
-class HotWaterCoil(Coil):
+class HeatingCoil(Coil):
+    """A coil that heats the air passing over it.  The subclasses name what
+    carries the heat, such as hot water.
+    """
+
     _class_iri = S223.HeatingCoil
+
+    def __init__(self, config: dict | None = None, **kwargs):
+        super().__init__(config=config, **kwargs)
+        self += Role.Heating  # type: ignore
+
+
+class HotWaterCoil(HeatingCoil):
+    """A heating coil with hot water flowing through it."""
+
+    _class_iri = BOB.HotWaterCoil
     hotWaterInlet: HotWaterInletConnectionPoint
     hotWaterOutlet: HotWaterOutletConnectionPoint
 
@@ -131,7 +145,6 @@ class HotWaterCoil(Coil):
         _config = template_update({}, config)
         kwargs = {**_config.pop("params", {}), **kwargs}
         super().__init__(config=_config, **kwargs)
-        self += Role.Heating  # type: ignore
         self.hotWaterOutlet.paired_to(self.hotWaterInlet)  # type: ignore
 
 

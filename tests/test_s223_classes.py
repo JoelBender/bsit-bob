@@ -104,6 +104,7 @@ from bob.equipment.hvac.coil import (
     CoolingCoil,
     DXCoolingCoil,
     ElectricalHeatingCoil,
+    HeatingCoil,
     HotWaterCoil,
     RadiantHeater,
 )
@@ -276,6 +277,7 @@ SAME_NAMED = [
     row(Generator, S223.Generator),
     row(GroundToAirHeatPump, S223.GroundToAirHeatPump),
     row(HeatPump, S223.HeatPump),
+    row(HeatingCoil, S223.HeatingCoil),
     row(Humidifier, S223.Humidifier),
     row(Humidistat, S223.Humidistat),
     row(HumiditySensor, S223.HumiditySensor, with_kwargs(HumiditySensor, ofMedium=Air)),
@@ -350,7 +352,6 @@ SAME_NAMED = [
 OTHER_NAMES = [
     row(ElectricalConnection, S223.Conductor),
     row(ElectricalHeatingCoil, S223.ElectricResistanceElement),
-    row(HotWaterCoil, S223.HeatingCoil),
 ]
 
 
@@ -396,6 +397,7 @@ ANCESTORS = [
     also(ThreeWayValveDiverting, S223.ThreeWayValve),
     also(DXCoolingCoil, S223.CoolingCoil),
     also(ChilledWaterCoil, S223.CoolingCoil),
+    also(HotWaterCoil, S223.HeatingCoil),
     also(
         ThreePhaseElectricalMeter,
         S223.ElectricityMeter,
