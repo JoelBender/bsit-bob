@@ -48,3 +48,14 @@ class ComputerPrinter(_ElectricalEquipment):
             "dataInlet": EthernetInletConnectionPoint,
         },
     }
+
+
+class CopyMachine(_ElectricalEquipment):
+    """A machine that copies documents."""
+
+    _class_iri: URIRef = S223.CopyMachine
+    _template = {
+        "cp": {
+            "electricalInlet": ElectricalInletConnectionPoint,
+        },
+    }

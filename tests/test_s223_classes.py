@@ -45,6 +45,7 @@ from bob.enum import Air, Electricity
 from bob.equipment.appliance.computer import (
     Computer,
     ComputerPrinter,
+    CopyMachine,
     PersonalComputer,
     ServerComputer,
 )
@@ -189,6 +190,7 @@ SAME_NAMED = [
     row(Connection, S223.Connection),
     row(Controller, S223.Controller),
     row(CoolingTower, S223.CoolingTower),
+    row(CopyMachine, S223.CopyMachine),
     row(CorrelatedColorTemperatureSensor, S223.CorrelatedColorTemperatureSensor),
     row(Damper, S223.Damper),
     row(DomainSpace, S223.DomainSpace),
