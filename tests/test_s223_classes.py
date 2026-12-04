@@ -53,6 +53,7 @@ from bob.equipment.appliance.display import ElectronicDisplay, Monitor, Televisi
 from bob.equipment.appliance.kitchen import (
     ElectricCooktop,
     ElectricOven,
+    Freezer,
     MicrowaveOven,
     Refrigerator,
 )
@@ -229,6 +230,7 @@ SAME_NAMED = [
     row(Filter, S223.Filter),
     row(FlowSensor, S223.FlowSensor),
     row(FlushToilet, S223.FlushToilet),
+    row(Freezer, S223.Freezer),
     row(FumeHood, S223.FumeHood),
     row(Function, S223.Function),
     row(Furnace, S223.Furnace),

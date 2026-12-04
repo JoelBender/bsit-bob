@@ -46,3 +46,14 @@ class Refrigerator(_ElectricalEquipment):
             "electricalInlet": ElectricalInletConnectionPoint,
         },
     }
+
+
+class Freezer(_ElectricalEquipment):
+    """An appliance that keeps food frozen."""
+
+    _class_iri: URIRef = S223.Freezer
+    _template = {
+        "cp": {
+            "electricalInlet": ElectricalInletConnectionPoint,
+        },
+    }
