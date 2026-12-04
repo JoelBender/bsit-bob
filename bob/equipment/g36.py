@@ -16,10 +16,11 @@ from ..connections.liquid import (
     HotWaterOutletConnectionPoint,
 )
 from ..core import BOB, G36
-from ..properties.states import OpenCloseCommand
+from ..properties.states import OnOffCommand, OpenCloseCommand
 from ..template import configure_relations, template_update
 from .hvac.coil import ChilledWaterCoil, ElectricalHeatingCoil, HotWaterCoil
 from .hvac.damper import Damper
+from .hvac.fan import Fan
 from .hvac.valve import Valve
 
 _namespace = BOB
@@ -106,3 +107,18 @@ class G36TwoPositionDamper(Damper):
     def __init__(self, config: dict | None = None, **kwargs):
         _config = template_update(g36_two_position_damper_template, config)
         super().__init__(config=_config, **kwargs)
+
+
+g36_fan_template: dict[str, dict] = {
+    "properties": {("onOffCommand", OnOffCommand): {}},
+}
+
+
+class G36Fan(Fan):
+    """A fan that is started and stopped by its ``onOffCommand``."""
+
+    _class_iri: URIRef = G36.Fan
+    _g36_template: dict[str, dict] = g36_fan_template
+
+    def __init__(self, config: dict | None = None, **kwargs):
+        super().__init__(config=template_update(self._g36_template, config), **kwargs)
