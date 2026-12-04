@@ -10,6 +10,8 @@ from ..core import (
     BidirectionalConnectionPoint,
     Connection,
     ConnectionPoint,
+    InletConnectionPoint,
+    OutletConnectionPoint,
 )
 from ..enum import PowerAndSignal, Signal
 
@@ -61,6 +63,14 @@ class EthernetBidirectionalConnectionPoint(
     BidirectionalConnectionPoint, EthernetConnectionPoint,
 ):
     _class_iri = S223.BidirectionalConnectionPoint
+
+
+class EthernetInletConnectionPoint(InletConnectionPoint, EthernetConnectionPoint):
+    _class_iri = S223.InletConnectionPoint
+
+
+class EthernetOutletConnectionPoint(OutletConnectionPoint, EthernetConnectionPoint):
+    _class_iri = S223.OutletConnectionPoint
 
 
 # === Networks - PoE
