@@ -95,6 +95,7 @@ from bob.sensor.particle import ParticulateSensor
 from bob.sensor.pressure import GaugePressureSensor, PressureSensor
 from bob.sensor.sensor import Sensor
 from bob.sensor.temperature import TemperatureSensor
+from bob.space.physical import OutdoorPhysicalSpace
 
 
 def label_of(cls: type[Node]) -> str:
@@ -169,6 +170,7 @@ SAME_NAMED = [
     row(OccupantCountSensor, S223.OccupantCountSensor),
     row(OccupantMotionSensor, S223.OccupantMotionSensor),
     row(OccupantPresenceSensor, S223.OccupantPresenceSensor),
+    row(OutdoorPhysicalSpace, S223.OutdoorPhysicalSpace),
     row(OutletConnectionPoint, S223.OutletConnectionPoint, connection_point(OutletConnectionPoint)),
     row(ParticulateSensor, S223.ParticulateSensor),
     row(PhysicalSpace, S223.PhysicalSpace),
