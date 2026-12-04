@@ -26,3 +26,14 @@ class ClothesWasher(_ElectricalEquipment):
             "waterOutlet": WaterOutletConnectionPoint,
         },
     }
+
+
+class ElectricClothesDryer(_ElectricalEquipment):
+    """An appliance that dries clothes with electric heat."""
+
+    _class_iri: URIRef = S223.ElectricClothesDryer
+    _template = {
+        "cp": {
+            "electricalInlet": ElectricalInletConnectionPoint,
+        },
+    }

@@ -61,7 +61,7 @@ from bob.equipment.appliance.kitchen import (
     MicrowaveOven,
     Refrigerator,
 )
-from bob.equipment.appliance.laundry import ClothesWasher
+from bob.equipment.appliance.laundry import ClothesWasher, ElectricClothesDryer
 from bob.equipment.architectural.door import Door
 from bob.equipment.architectural.window import Window
 from bob.equipment.control.controller import Controller
@@ -214,6 +214,7 @@ SAME_NAMED = [
     row(Drain, S223.Drain),
     row(DualDuctTerminal, S223.DualDuctTerminal),
     row(DuvSensor, S223.DuvSensor),
+    row(ElectricClothesDryer, S223.ElectricClothesDryer),
     row(ElectricCooktop, S223.ElectricCooktop),
     row(ElectricCurrentSensor, S223.ElectricCurrentSensor),
     row(ElectricEnergyConverter, S223.ElectricEnergyConverter),
