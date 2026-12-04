@@ -84,7 +84,7 @@ from bob.equipment.hvac.solar import SolarThermalCollector
 from bob.equipment.hvac.stats import Humidistat, Thermostat
 from bob.equipment.hvac.thermalstorage import ThermalEnergyStorageUnit
 from bob.equipment.hvac.valve import ThreeWayValveMixing, TwoWayValve, Valve
-from bob.equipment.hvac.vav import SingleDuctTerminal, TerminalUnit
+from bob.equipment.hvac.vav import DualDuctTerminal, SingleDuctTerminal, TerminalUnit
 from bob.equipment.lighting.light import Luminaire
 from bob.equipment.network.outlet import (
     FiberEthernetOutlet,
@@ -172,6 +172,7 @@ SAME_NAMED = [
     row(DomainSpace, S223.DomainSpace),
     row(Door, S223.Door),
     row(Drain, S223.Drain),
+    row(DualDuctTerminal, S223.DualDuctTerminal),
     row(DuvSensor, S223.DuvSensor),
     row(ElectricCurrentSensor, S223.ElectricCurrentSensor),
     row(ElectricityMeter, S223.ElectricityMeter),
@@ -276,6 +277,7 @@ ANCESTORS = [
     also(WaterToAirHeatPump, S223.HeatPump),
     also(WaterToWaterHeatPump, S223.HeatPump),
     also(SingleDuctTerminal, S223.TerminalUnit),
+    also(DualDuctTerminal, S223.TerminalUnit),
     also(
         ThreePhaseElectricalMeter,
         S223.ElectricityMeter,

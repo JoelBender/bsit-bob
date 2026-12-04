@@ -54,3 +54,14 @@ class SingleDuctTerminal(TerminalUnit):
 
     _class_iri: URIRef = S223.SingleDuctTerminal
     _template = single_duct_terminal_template
+
+
+class DualDuctTerminal(TerminalUnit):
+    """A terminal unit fed by a cold supply air duct (``airInlet``) and a
+    hot supply air duct (``hotAirInlet``), mixing the two streams to meet
+    the space's needs.
+    """
+
+    _class_iri: URIRef = S223.DualDuctTerminal
+    _pair_air_inlet = False
+    hotAirInlet: AirInletConnectionPoint
