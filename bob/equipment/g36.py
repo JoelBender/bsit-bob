@@ -17,6 +17,7 @@ from ..connections.liquid import (
 )
 from ..core import BOB, G36
 from ..template import configure_relations, template_update
+from .hvac.coil import ChilledWaterCoil
 from .hvac.valve import Valve
 
 _namespace = BOB
@@ -56,3 +57,11 @@ class G36HotWaterValve(Valve):
         super().__init__(config=_config, **kwargs)
         configure_relations(self, _relations)
         self.hotWaterOutlet.paired_to(self.hotWaterInlet)  # type: ignore
+
+
+class G36ChilledWaterCoil(ChilledWaterCoil):
+    """A chilled water coil.  The extension expects it to be connected to a
+    ``G36ChilledWaterValve``.
+    """
+
+    _class_iri: URIRef = G36.ChilledWaterCoil

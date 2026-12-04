@@ -93,7 +93,7 @@ from bob.equipment.electricity.generation import Battery, Generator, Photovoltai
 from bob.equipment.electricity.meter import ElectricityMeter, ThreePhaseElectricalMeter
 from bob.equipment.electricity.motor import Motor
 from bob.equipment.electricity.vfd import VariableFrequencyDrive
-from bob.equipment.g36 import G36ChilledWaterValve, G36HotWaterValve
+from bob.equipment.g36 import G36ChilledWaterCoil, G36ChilledWaterValve, G36HotWaterValve
 from bob.equipment.hvac.actuator import Actuator
 from bob.equipment.hvac.airflowstation import AirFlowMonitor
 from bob.equipment.hvac.airhandlingunit import AirHandlingUnit
@@ -278,6 +278,7 @@ SAME_NAMED = [
     row(FumeHood, S223.FumeHood),
     row(Function, S223.Function),
     row(Furnace, S223.Furnace),
+    row(G36ChilledWaterCoil, G36.ChilledWaterCoil),
     row(G36ChilledWaterValve, G36.ChilledWaterValve),
     row(G36HotWaterValve, G36.HotWaterValve),
     row(GaugePressureSensor, S223.GaugePressureSensor, with_kwargs(GaugePressureSensor, hasUnit=UNIT.PA, ofMedium=Air)),
