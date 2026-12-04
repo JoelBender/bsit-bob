@@ -18,3 +18,9 @@ class Computer(_ElectricalEquipment):
             "electricalInlet": ElectricalInletConnectionPoint,
         },
     }
+
+
+class PersonalComputer(Computer):
+    """A computer used by one person at a time, such as a desktop or laptop."""
+
+    _class_iri: URIRef = S223.PersonalComputer

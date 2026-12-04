@@ -42,7 +42,7 @@ from bob.core import (
     data_graph,
 )
 from bob.enum import Air, Electricity
-from bob.equipment.appliance.computer import Computer
+from bob.equipment.appliance.computer import Computer, PersonalComputer
 from bob.equipment.architectural.door import Door
 from bob.equipment.architectural.window import Window
 from bob.equipment.control.controller import Controller
@@ -236,6 +236,7 @@ SAME_NAMED = [
     row(OutdoorPhysicalSpace, S223.OutdoorPhysicalSpace),
     row(OutletConnectionPoint, S223.OutletConnectionPoint, connection_point(OutletConnectionPoint)),
     row(ParticulateSensor, S223.ParticulateSensor),
+    row(PersonalComputer, S223.PersonalComputer),
     row(PhotovoltaicModule, S223.PhotovoltaicModule),
     row(PhysicalSpace, S223.PhysicalSpace),
     row(PressureSensor, S223.PressureSensor, with_kwargs(PressureSensor, hasUnit=UNIT.PA, ofMedium=Air)),
@@ -304,6 +305,7 @@ ANCESTORS = [
     also(ElectricEnergyDCDCConverter, S223.ElectricEnergyConverter),
     also(ElectricEnergyInverter, S223.ElectricEnergyConverter),
     also(ElectricEnergyTransformer, S223.ElectricEnergyConverter),
+    also(PersonalComputer, S223.Computer),
     also(
         ThreePhaseElectricalMeter,
         S223.ElectricityMeter,
