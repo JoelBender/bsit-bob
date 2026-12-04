@@ -24,9 +24,11 @@ class Duct(Connection):
     _class_iri = S223.Duct
 
 
-class AirConnection(Connection):
+class AirConnection(Duct):
+    """A duct carrying air."""
+
     hasMedium: Medium = Air
-    _class_iri = S223.Connection
+    _class_iri = S223.Duct
 
 
 class AirConnectionPoint(ConnectionPoint):

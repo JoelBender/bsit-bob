@@ -14,7 +14,7 @@ from collections.abc import Callable
 import pytest
 from rdflib import RDF, URIRef
 
-from bob.connections.air import Duct
+from bob.connections.air import AirConnection, Duct
 from bob.connections.electricity import ElectricalConnection
 from bob.core import (
     S223,
@@ -352,6 +352,7 @@ ANCESTORS = [
     also(Monitor, S223.ElectronicDisplay),
     also(Television, S223.ElectronicDisplay),
     also(MicrowaveOven, S223.ElectricOven),
+    also(AirConnection, S223.Duct),
     also(
         ThreePhaseElectricalMeter,
         S223.ElectricityMeter,
