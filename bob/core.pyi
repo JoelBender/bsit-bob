@@ -143,15 +143,6 @@ class EnumerationKind(Node):
     def add_constituent(self, constituent: Any, *args: Any, **kwargs: Any) -> None: ...
 
 # Define types for the dynamically created enumeration hierarchies
-class SubstanceType(EnumerationKind):
-    Medium: Any  # MediumType
-    Particle: Any  # Particulate
-
-class MediumType(EnumerationKind):
-    Constituent: Any  # This is the Constituent class
-    Mix: Any
-    ThermalContact: Any
-
 class RoleType(EnumerationKind):
     ...
 
@@ -182,8 +173,10 @@ data_graph: Graph
 schema_graph: Graph
 
 # Variables that are dynamically created as EnumerationKind instances
-Substance: SubstanceType  # EnumerationKind instance
-Medium: MediumType  # EnumerationKind instance
+# Substance and Medium are EnumerationKind instances that bob also uses as
+# classes in annotations (hasMedium: Medium), so they are aliases of Any
+Substance: TypeAlias = Any
+Medium: TypeAlias = Any
 Domain: DomainType  # EnumerationKind instance
 
 # Medium instances
