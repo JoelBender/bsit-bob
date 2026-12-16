@@ -1,6 +1,7 @@
 from pathlib import Path
 
-from bob.core import bind_model_namespace
+from bob.connections.air import AirInletConnectionPoint, AirOutletConnectionPoint
+from bob.core import Junction, bind_model_namespace
 from bob.template import (
     SystemFromTemplate,
     config_from_yaml,
@@ -30,3 +31,10 @@ def test_create_system_from_yaml(bob_fixture):
     assert len(ahu._sensors) == 1
 
     assert ahu["SA-T"].hasObservationLocation == ahu["SupplyAirDuct"].supplyAir
+
+    # the template creates the junction's connection points on demand
+    mixed_air = ahu["MixedAirDuct"]
+    assert isinstance(mixed_air, Junction)
+    assert isinstance(mixed_air.fromReturnAir, AirInletConnectionPoint)
+    assert isinstance(mixed_air.fromOutdoorAir, AirInletConnectionPoint)
+    assert isinstance(mixed_air.toFilter, AirOutletConnectionPoint)
