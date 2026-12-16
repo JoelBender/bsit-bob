@@ -114,6 +114,9 @@ class PhysicalSpace(Container):
 class Zone(PhysicalSpace):
     def __init__(self, **kwargs: Any) -> None: ...
 
+class ZoneGroup(Container):
+    def __init__(self, **kwargs: Any) -> None: ...
+
 class DomainSpace(PhysicalSpace):
     def __init__(self, **kwargs: Any) -> None: ...
 
