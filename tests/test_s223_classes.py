@@ -97,17 +97,7 @@ from bob.equipment.electricity.generation import Battery, Generator, Photovoltai
 from bob.equipment.electricity.meter import ElectricityMeter, ThreePhaseElectricalMeter
 from bob.equipment.electricity.motor import Motor
 from bob.equipment.electricity.vfd import VariableFrequencyDrive
-from bob.equipment.g36 import (
-    G36ChilledWaterCoil,
-    G36ChilledWaterValve,
-    G36Damper,
-    G36ElectricHeatingCoil,
-    G36Fan,
-    G36FanWithVFD,
-    G36HotWaterCoil,
-    G36HotWaterValve,
-    G36TwoPositionDamper,
-)
+from bob.equipment import g36
 from bob.equipment.hvac.actuator import Actuator
 from bob.equipment.hvac.airflowstation import AirFlowMonitor
 from bob.equipment.hvac.airhandlingunit import AirHandlingUnit
@@ -211,18 +201,23 @@ def with_kwargs(cls: type[Node], **kwargs) -> Callable[[], Node]:
     return lambda: cls(label=label_of(cls), **kwargs)
 
 
+def _name(cls: type[Node]) -> str:
+    """The class name, qualified for the g36 classes that share s223 names."""
+    return f"g36.{cls.__name__}" if cls.__module__ == g36.__name__ else cls.__name__
+
+
 def row(cls: type[Node], iri: URIRef, build: Callable[[], Node] | None = None, **marks):
     return pytest.param(
         build or with_kwargs(cls),
         iri,
-        id=cls.__name__,
+        id=_name(cls),
         **marks,
     )
 
 
 def also(cls: type[Node], iri: URIRef, build: Callable[[], Node] | None = None):
     """A standard ancestor (or variant parent) type the objects must also carry."""
-    return pytest.param(build or with_kwargs(cls), iri, id=f"{cls.__name__}-{iri.split('#')[-1]}")
+    return pytest.param(build or with_kwargs(cls), iri, id=f"{_name(cls)}-{iri.split('#')[-1]}")
 
 
 # classes with the same name as their s223 class
@@ -294,15 +289,15 @@ SAME_NAMED = [
     row(FumeHood, S223.FumeHood),
     row(Function, S223.Function),
     row(Furnace, S223.Furnace),
-    row(G36ChilledWaterCoil, G36.ChilledWaterCoil),
-    row(G36ChilledWaterValve, G36.ChilledWaterValve),
-    row(G36Damper, G36.Damper),
-    row(G36ElectricHeatingCoil, G36.ElectricHeatingCoil),
-    row(G36Fan, G36.Fan),
-    row(G36FanWithVFD, G36.FanWithVFD),
-    row(G36HotWaterCoil, G36.HotWaterCoil),
-    row(G36HotWaterValve, G36.HotWaterValve),
-    row(G36TwoPositionDamper, G36.TwoPositionDamper),
+    row(g36.ChilledWaterCoil, G36.ChilledWaterCoil),
+    row(g36.ChilledWaterValve, G36.ChilledWaterValve),
+    row(g36.Damper, G36.Damper),
+    row(g36.ElectricHeatingCoil, G36.ElectricHeatingCoil),
+    row(g36.Fan, G36.Fan),
+    row(g36.FanWithVFD, G36.FanWithVFD),
+    row(g36.HotWaterCoil, G36.HotWaterCoil),
+    row(g36.HotWaterValve, G36.HotWaterValve),
+    row(g36.TwoPositionDamper, G36.TwoPositionDamper),
     row(G36Zone, G36.Zone),
     row(G36ZoneGroup, G36.ZoneGroup),
     row(GaugePressureSensor, S223.GaugePressureSensor, with_kwargs(GaugePressureSensor, hasUnit=UNIT.PA, ofMedium=Air)),
@@ -424,7 +419,7 @@ ANCESTORS = [
     also(HotWaterCoil, S223.HeatingCoil),
     also(ElectricalHeatingCoil, S223.ElectricResistanceElement),
     also(ImmersedResistanceHeaterElement, S223.ElectricResistanceElement),
-    also(G36FanWithVFD, G36.Fan),
+    also(g36.FanWithVFD, G36.Fan),
     also(G36ZoneGroup, S223.ZoneGroup),
     also(G36Zone, S223.Zone),
     also(ElectricalConnection, S223.Conductor),

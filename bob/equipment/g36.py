@@ -2,9 +2,9 @@
 standard.
 
 Each class adds a ``g36:`` type to an s223 equipment class and builds what
-the extension expects of it.  The names carry a ``G36`` prefix because the
-extension reuses s223 names, such as ``Damper`` and ``Fan``, and bob finds
-classes for templates by name.
+the extension expects of it.  The classes have the extension's names, so
+several match the name of the s223 class they extend, such as ``Damper``
+and ``Fan``; the s223 classes are imported with a leading underscore.
 """
 
 from rdflib import URIRef
@@ -19,15 +19,17 @@ from ..core import BOB, G36
 from ..properties.ratio import PercentCommand
 from ..properties.states import OnOffCommand, OpenCloseCommand
 from ..template import configure_relations, template_update
-from .hvac.coil import ChilledWaterCoil, ElectricalHeatingCoil, HotWaterCoil
-from .hvac.damper import Damper
-from .hvac.fan import Fan
-from .hvac.valve import Valve
+from .hvac.coil import ChilledWaterCoil as _ChilledWaterCoil
+from .hvac.coil import ElectricalHeatingCoil as _ElectricalHeatingCoil
+from .hvac.coil import HotWaterCoil as _HotWaterCoil
+from .hvac.damper import Damper as _Damper
+from .hvac.fan import Fan as _Fan
+from .hvac.valve import Valve as _Valve
 
 _namespace = BOB
 
 
-class G36ChilledWaterValve(Valve):
+class ChilledWaterValve(_Valve):
     """A valve that controls a flow of chilled water, such as the one that
     serves a chilled water coil.
     """
@@ -45,7 +47,7 @@ class G36ChilledWaterValve(Valve):
         self.chilledWaterOutlet.paired_to(self.chilledWaterInlet)  # type: ignore
 
 
-class G36HotWaterValve(Valve):
+class HotWaterValve(_Valve):
     """A valve that controls a flow of hot water, such as the one that serves
     a hot water coil.
     """
@@ -63,23 +65,23 @@ class G36HotWaterValve(Valve):
         self.hotWaterOutlet.paired_to(self.hotWaterInlet)  # type: ignore
 
 
-class G36ChilledWaterCoil(ChilledWaterCoil):
+class ChilledWaterCoil(_ChilledWaterCoil):
     """A chilled water coil.  The extension expects it to be connected to a
-    ``G36ChilledWaterValve``.
+    ``ChilledWaterValve``.
     """
 
     _class_iri: URIRef = G36.ChilledWaterCoil
 
 
-class G36HotWaterCoil(HotWaterCoil):
+class HotWaterCoil(_HotWaterCoil):
     """A hot water coil.  The extension expects it to be connected to a
-    ``G36HotWaterValve``.
+    ``HotWaterValve``.
     """
 
     _class_iri: URIRef = G36.HotWaterCoil
 
 
-class G36ElectricHeatingCoil(ElectricalHeatingCoil):
+class ElectricHeatingCoil(_ElectricalHeatingCoil):
     """An electric heating coil.  Its ``modulation`` command sets the heat
     output as a percentage.
     """
@@ -87,7 +89,7 @@ class G36ElectricHeatingCoil(ElectricalHeatingCoil):
     _class_iri: URIRef = G36.ElectricHeatingCoil
 
 
-class G36Damper(Damper):
+class Damper(_Damper):
     """A modulating damper."""
 
     _class_iri: URIRef = G36.Damper
@@ -98,7 +100,7 @@ g36_two_position_damper_template: dict[str, dict] = {
 }
 
 
-class G36TwoPositionDamper(Damper):
+class TwoPositionDamper(_Damper):
     """A damper that is either open or closed, commanded by its
     ``openCloseCommand``.
     """
@@ -115,7 +117,7 @@ g36_fan_template: dict[str, dict] = {
 }
 
 
-class G36Fan(Fan):
+class Fan(_Fan):
     """A fan that is started and stopped by its ``onOffCommand``."""
 
     _class_iri: URIRef = G36.Fan
@@ -133,7 +135,7 @@ g36_fan_with_vfd_template: dict[str, dict] = {
 }
 
 
-class G36FanWithVFD(G36Fan):
+class FanWithVFD(Fan):
     """A fan driven by a variable frequency drive: started and stopped by its
     ``onOffCommand``, with its speed set by ``speedCommand`` as a percentage.
     """

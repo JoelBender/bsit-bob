@@ -8,6 +8,11 @@ import bob
 from .core import UNIT, Substance
 from .enum import Constituent, Medium, Particulate
 
+# The g36 classes have the names of the s223 classes they extend, such as
+# Fan, so a bare name in a template finds the s223 class, and "g36.<Name>"
+# finds the g36 class.
+G36_MODULE = "bob.equipment.g36"
+
 class_cache: dict[str, type] = {}
 module_cache: dict[str, list[str]] = {}
 enum_cache: dict[str, type] = {}
@@ -67,12 +72,19 @@ def get_class_from_name(classname: str | None = None, module = bob) -> t.Any:
             return getattr(Particulate,classname)  # type: ignore
         if _super == "Constituent":
             return getattr(Constituent,classname)  # type: ignore
+        if _super == "g36":
+            g36_class = vars(importlib.import_module(G36_MODULE)).get(classname)
+            if not inspect.isclass(g36_class) or g36_class.__module__ != G36_MODULE:
+                raise TypeError(f"Class g36.{classname} not found in {G36_MODULE}")
+            return g36_class
 
     if "|" in classname:
         _module, classname = classname.split("|")
         module = importlib.import_module(_module)  # type: ignore
     load_modules(module)
     for each in module_cache[module.__name__]:
+        if each == G36_MODULE:
+            continue
         try:
             submodule = importlib.import_module(f"{each}")
         except ImportError:
