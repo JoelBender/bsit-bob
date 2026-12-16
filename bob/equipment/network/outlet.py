@@ -26,7 +26,7 @@ class _SignalOutlet(Equipment):
     set the connection point types, and so the medium.
     """
 
-    _class_iri = None
+    _class_iri: URIRef | None = None
 
     def __init__(self, config: dict | None = None, **kwargs):
         _config = template_update({}, config=config)

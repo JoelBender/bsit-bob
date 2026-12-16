@@ -8,6 +8,7 @@ __all__ = ["ConnectionPoint", "EnumerationKind", "Equipment", "Graph", "Node", "
 
 # Base Node class
 class Node:
+    _class_iri: URIRef | None
     _node_iri: URIRef
     _data_graph: Graph
     _schema_graph: Graph
@@ -47,11 +48,9 @@ class BidirectionalConnectionPoint(ConnectionPoint):
     def __init__(self, **kwargs: Any) -> None: ...
 
 class InletConnectionPoint(ConnectionPoint):
-    _class_iri: URIRef
     def __init__(self, **kwargs: Any) -> None: ...
 
 class OutletConnectionPoint(ConnectionPoint):
-    _class_iri: URIRef
     def __init__(self, **kwargs: Any) -> None: ...
 
 class BoundaryConnectionPoint(ConnectionPoint):
@@ -98,17 +97,14 @@ class Container(Node):
     def __init__(self, **kwargs: Any) -> None: ...
 
 class Connectable(Node):
-    _class_iri: URIRef
     _connection_points: dict[str, ConnectionPoint]
     def __init__(self, **kwargs: Any) -> None: ...
 
 class Equipment(Container, Connectable):
-    _class_iri: URIRef
     hasPhysicalLocation: Any  # PhysicalSpace
     def __init__(self, **kwargs: Any) -> None: ...
 
 class PhysicalSpace(Container):
-    _class_iri: URIRef
     def __init__(self, **kwargs: Any) -> None: ...
 
 class Zone(PhysicalSpace):
@@ -131,7 +127,6 @@ class System(Container):
 
 class Connection(Node):
     hasMedium: Any
-    _class_iri: URIRef
     def __init__(self, **kwargs: Any) -> None: ...
 
 # EnumerationKind and related classes

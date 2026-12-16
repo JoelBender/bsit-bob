@@ -15,7 +15,7 @@ class _WaterFixture(Equipment):
     and a water outlet to the drain.
     """
 
-    _class_iri = None
+    _class_iri: URIRef | None = None
     waterInlet: WaterInletConnectionPoint
     waterOutlet: WaterOutletConnectionPoint
 

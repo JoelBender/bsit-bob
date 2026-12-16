@@ -1,3 +1,5 @@
+from rdflib import URIRef
+
 from bob.core import P223, S223, Equipment, Property
 from bob.equipment.hvac.actuator import Actuator
 from bob.template import configure_relations, template_update
@@ -18,7 +20,7 @@ class _ElectricalEquipment(Equipment):
     ``Motor(label="m", electricalInlet=Electricity_480VLL_3Ph_60HzInletConnectionPoint)``.
     """
 
-    _class_iri = None
+    _class_iri: URIRef | None = None
     _template: dict = {}
 
     def __init__(self, config: dict | None = None, **kwargs):

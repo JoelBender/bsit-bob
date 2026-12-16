@@ -15,7 +15,8 @@ class _WaterValve(Valve):
     outlet, with water passing from the inlet to the outlet.
     """
 
-    _class_iri = None
+    # no class of its own, but Valve has declared the type as URIRef
+    _class_iri: URIRef | None = None  # type: ignore[assignment]
     waterInlet: WaterInletConnectionPoint
     waterOutlet: WaterOutletConnectionPoint
 
