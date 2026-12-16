@@ -1,7 +1,9 @@
 from pathlib import Path
 
+import pytest
+
 from bob.connections.air import AirInletConnectionPoint, AirOutletConnectionPoint
-from bob.core import Junction, bind_model_namespace
+from bob.core import S223, Junction, System, bind_model_namespace
 from bob.template import (
     SystemFromTemplate,
     config_from_yaml,
@@ -38,3 +40,13 @@ def test_create_system_from_yaml(bob_fixture):
     assert isinstance(mixed_air.fromReturnAir, AirInletConnectionPoint)
     assert isinstance(mixed_air.fromOutdoorAir, AirInletConnectionPoint)
     assert isinstance(mixed_air.toFilter, AirOutletConnectionPoint)
+
+    # members of a system are equipment or systems, not junctions
+    members = set(ahu._data_graph.objects(ahu._node_iri, S223.hasMember))
+    assert len(members) == 10
+    assert not any(junction._node_iri in members for junction in ahu._junctions)
+
+
+def test_junction_is_not_system_member(bob_fixture):
+    with pytest.raises(TypeError):
+        System(label="system") > Junction(label="junction")

@@ -1666,8 +1666,13 @@ class System(Container):
                         raise ValueError(f"label already used: {self[thing_name]}")
                     thing = thing_class(label=thing_name, **thing_kwargs)
 
-                    if isinstance(thing, (Equipment, System, Junction)):
+                    if isinstance(thing, (Equipment, System)):
                         self > thing
+                    if isinstance(thing, Junction):
+                        # A junction can't be a member of a system (members are
+                        # equipment or systems), so like a connection it is only
+                        # reachable in python for the template to refer to it
+                        self[thing_name] = thing
                     if isinstance(thing, Connection):
                         # For reachability, we need to add the connection to the system
                         # this is purely in python and no RDF relation is created
@@ -1733,14 +1738,6 @@ def contains_mm(system: System, equipment: Equipment) -> None:
 
 
 @multimethod
-def contains_mm(system: System, junction: Junction) -> None:
-    """System > Junction"""
-    _log.info(f"system {system} hasMember Junction {junction}")
-
-    system._data_graph.add((system._node_iri, S223.hasMember, junction._node_iri))
-
-
-@multimethod
 def contains_mm(system: System, subsystem: System) -> None:
     """System > System"""
     _log.info(f"system {system} hasMember subsystem {subsystem}")
@@ -1750,13 +1747,13 @@ def contains_mm(system: System, subsystem: System) -> None:
 
 @multimethod
 def contains_mm(system: System, thing_list: List[Node]) -> None:  # noqa F811
-    """System > List[Union[Equipment,System, Junction]]"""
+    """System > List[Union[Equipment, System]]"""
     _log.info(f"system {system} hasMember list of things {thing_list}")
 
     ###TODO: the signature should be thing_list: List[Union[Equipment,System]]
 
     for thing in thing_list:
-        if not isinstance(thing, (Equipment, System, Junction)):
+        if not isinstance(thing, (Equipment, System)):
             raise TypeError(f"Equipment or system expected: {thing}")
         contains_mm(system, thing)
 
