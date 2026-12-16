@@ -1,20 +1,20 @@
 from ..core import (
     BOB,
     S223,
-    Connection,
     ConnectionPoint,
     InletConnectionPoint,
     Medium,
     OutletConnectionPoint,
 )
 from ..enum import NaturalGas
+from .pipe import Pipe
 
 _namespace = BOB
 
 
-class NaturalGasConnection(Connection):
+class NaturalGasConnection(Pipe):
     hasMedium: Medium = NaturalGas
-    _class_iri = S223.Connection
+    _class_iri = S223.Pipe
 
 
 class NaturalGasConnectionPoint(ConnectionPoint):

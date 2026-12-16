@@ -22,8 +22,13 @@ __|___|__|___|___|__
 
 
 class Actuator(Equipment):
+    """Equipment that moves other equipment, such as a damper or valve
+    actuator.  One actuator can move several pieces of equipment, such as an
+    exhaust air damper and a mixed air damper on the same linkage, so call
+    ``actuates`` once for each.
+    """
+
     _class_iri = S223.Actuator
-    actuates: Equipment
 
     def __init__(self, config: dict | None = None, **kwargs):
         _config = template_update({}, config=config)
@@ -32,6 +37,13 @@ class Actuator(Equipment):
         _relations = _config.pop("relations", [])
         super().__init__(config=_config, **kwargs)
         configure_relations(self, _relations)
+
+    def actuates(self, equipment: Equipment) -> Equipment:
+        """Add equipment this actuator moves, returns the equipment."""
+        if not isinstance(equipment, Equipment):
+            raise TypeError(f"equipment expected: {equipment!r}")
+        self._data_graph.add((self._node_iri, S223.actuates, equipment._node_iri))
+        return equipment
 
     def actuatedby(self, actuatedby: Property):
         self._data_graph.add(

@@ -29,4 +29,7 @@ boundaries:
 
 Notes
 - Junction and its CPs share one s223:Substance-Medium.
+- In a system template, junctions are not members of the system (s223:hasMember
+  is for equipment and systems); they are reachable by label, like connections.
+  Equipment can contain junctions.
 - Use boundaries to validate partial models without dangling-CP errors.

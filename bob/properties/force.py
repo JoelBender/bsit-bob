@@ -31,6 +31,19 @@ class Pressure(QuantifiableObservableProperty):
 class AirPressure(Pressure):
     ofMedium = Air
 
+class GaugePressure(QuantifiableObservableProperty):
+    """Pressure measured relative to the surrounding atmosphere."""
+
+    _class_iri = BOB.GaugePressure
+    hasQuantityKind = QUANTITYKIND.GaugePressure
+
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self._data_graph.add(
+            (self._node_iri, QUDT.isDeltaQuantity, Literal(True, datatype=XSD.boolean)),
+        )
+
+
 class DifferentialStaticPressure(QuantifiableObservableProperty):
     hasQuantityKind = QUANTITYKIND.ForcePerArea
     ofMedium: Medium  # set from the sensor

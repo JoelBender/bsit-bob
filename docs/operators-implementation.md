@@ -2,106 +2,6 @@
 
 This page is generated from the codebase. It lists operator overloads (dunder methods) and multimethods used by si-builder to simplify modeling.
 
-## bob.application.AirHandlingUnit
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.application.AirToAirHeatPump
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.application.Boiler
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.application.Chiller
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.application.CoolingTower
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.application.DualDuctTerminal
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.application.ElectricalDistribution
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.application.ElectricalPanel
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.application.FanCoilUnit
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.application.FanPoweredTerminal
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.application.FumeHood
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.application.Furnace
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.application.GroundToAirHeatPump
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.application.HeatExchanger
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.application.HeatPump
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.application.HotWaterHeater
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.application.SingleDuctTerminal
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.application.TerminalUnit
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.application.WaterToAirHeatPump
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.application.WaterToWaterHeatPump
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
 ## bob.bacnet.AnalogInputObject
 - __gt__(self, value, /)  —  Return self>value.
 - __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
@@ -177,22 +77,7 @@ This page is generated from the codebase. It lists operator overloads (dunder me
 - __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
 - __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
 - __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.connections.air.AirInletZoneConnectionPoint
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
 ## bob.connections.air.AirOutletConnectionPoint
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.connections.air.AirOutletZoneConnectionPoint
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.connections.air.AirZoneConnectionPoint
 - __gt__(self, value, /)  —  Return self>value.
 - __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
 - __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
@@ -2107,17 +1992,7 @@ This page is generated from the codebase. It lists operator overloads (dunder me
 - __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
 - __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
 - __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.connections.light.LightInletZoneConnectionPoint
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
 ## bob.connections.light.LightOutletConnectionPoint
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.connections.light.LightOutletZoneConnectionPoint
 - __gt__(self, value, /)  —  Return self>value.
 - __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
 - __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
@@ -2137,27 +2012,7 @@ This page is generated from the codebase. It lists operator overloads (dunder me
 - __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
 - __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
 - __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.connections.light.LightVisibleInletZoneConnectionPoint
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
 ## bob.connections.light.LightVisibleOutletConnectionPoint
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.connections.light.LightVisibleOutletZoneConnectionPoint
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.connections.light.LightVisibleZoneConnectionPoint
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.connections.light.LightZoneConnectionPoint
 - __gt__(self, value, /)  —  Return self>value.
 - __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
 - __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
@@ -2372,31 +2227,6 @@ This page is generated from the codebase. It lists operator overloads (dunder me
 - __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
 - __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
 - __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.connections.mechanical.MechanicalBidirectionalConnectionPoint
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.connections.mechanical.MechanicalConnection
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.connections.mechanical.MechanicalConnectionPoint
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.connections.mechanical.MechanicalInletConnectionPoint
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.connections.mechanical.MechanicalOutletConnectionPoint
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
 ## bob.connections.naturalgas.NaturalGasConnection
 - __gt__(self, value, /)  —  Return self>value.
 - __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
@@ -2477,22 +2307,7 @@ This page is generated from the codebase. It lists operator overloads (dunder me
 - __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
 - __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
 - __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.connections.occupancy.OccupancyInletZoneConnectionPoint
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
 ## bob.connections.occupancy.OccupancyOutletConnectionPoint
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.connections.occupancy.OccupancyOutletZoneConnectionPoint
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.connections.occupancy.OccupancyZoneConnectionPoint
 - __gt__(self, value, /)  —  Return self>value.
 - __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
 - __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
@@ -2529,11 +2344,6 @@ This page is generated from the codebase. It lists operator overloads (dunder me
 - __matmul__(self, other: 'Any') -> 'Any'  —  Add an external reference to the node property @ ref
 - __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
 ## bob.core.BidirectionalConnectionPoint
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.core.BidirectionalZoneConnectionPoint
 - __gt__(self, value, /)  —  Return self>value.
 - __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
 - __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
@@ -2623,11 +2433,6 @@ This page is generated from the codebase. It lists operator overloads (dunder me
 - __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
 - __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
 - __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.core.InletZoneConnectionPoint
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
 ## bob.core.Junction
 - __gt__(self, value, /)  —  Return self>value.
 - __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
@@ -2653,11 +2458,6 @@ This page is generated from the codebase. It lists operator overloads (dunder me
 ## bob.core.OptionalConnectionPoint
 - __gt__(self, value, /)  —  Return self>value.
 ## bob.core.OutletConnectionPoint
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.core.OutletZoneConnectionPoint
 - __gt__(self, value, /)  —  Return self>value.
 - __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
 - __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
@@ -2719,11 +2519,6 @@ This page is generated from the codebase. It lists operator overloads (dunder me
 - __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
 - __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
 - __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.core.ZoneConnectionPoint
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
 ## bob.core.ZoneGroup
 - __gt__(self, other: 'Node') -> 'Node'  —  This node contains some other node.
 - __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
@@ -2754,17 +2549,12 @@ This page is generated from the codebase. It lists operator overloads (dunder me
 - __iadd__(self, role: 'EnumerationKind') -> 'Node'  —  Add a role to an equipment
 - __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
 - __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.equipment.electricity._VFD
+## bob.equipment.electricity.distribution.ElectricityBreaker
 - __gt__(self, other: 'Node') -> 'Node'  —  This node contains some other node.
 - __iadd__(self, role: 'EnumerationKind') -> 'Node'  —  Add a role to an equipment
 - __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
 - __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.equipment.electricity.distribution.CircuitBreaker
-- __gt__(self, other: 'Node') -> 'Node'  —  This node contains some other node.
-- __iadd__(self, role: 'EnumerationKind') -> 'Node'  —  Add a role to an equipment
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.equipment.electricity.distribution.Transformer
+## bob.equipment.electricity.converter.ElectricEnergyTransformer
 - __gt__(self, other: 'Node') -> 'Node'  —  This node contains some other node.
 - __iadd__(self, role: 'EnumerationKind') -> 'Node'  —  Add a role to an equipment
 - __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
@@ -2776,7 +2566,7 @@ This page is generated from the codebase. It lists operator overloads (dunder me
 - __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
 - [WARN] import failed: bob.equipment.electricity.starter: cannot import name '_MotorStarter' from 'bob.equipment.electricity' (D:\0Programmes\Ashrae\github\bsit-bob\.venv\Lib\site-packages\bob\equipment\electricity\__init__.py)
 - [WARN] import failed: bob.equipment.electricity.switch: cannot import name '_Producer' from 'bob.core' (D:\0Programmes\Ashrae\github\bsit-bob\.venv\Lib\site-packages\bob\core.py)
-## bob.equipment.electricity.vfd.VFD
+## bob.equipment.electricity.vfd.VariableFrequencyDrive
 - __gt__(self, other: 'Node') -> 'Node'  —  This node contains some other node.
 - __iadd__(self, role: 'EnumerationKind') -> 'Node'  —  Add a role to an equipment
 - __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
@@ -2826,7 +2616,7 @@ This page is generated from the codebase. It lists operator overloads (dunder me
 - __iadd__(self, role: 'EnumerationKind') -> 'Node'  —  Add a role to an equipment
 - __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
 - __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.equipment.hvac.coil.ElectricalRadiantHeatingCoil
+## bob.equipment.hvac.coil.RadiantHeater
 - __gt__(self, other: 'Node') -> 'Node'  —  This node contains some other node.
 - __iadd__(self, role: 'EnumerationKind') -> 'Node'  —  Add a role to an equipment
 - __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
@@ -3046,7 +2836,7 @@ This page is generated from the codebase. It lists operator overloads (dunder me
 - __iadd__(self, role: 'EnumerationKind') -> 'Node'  —  Add a role to an equipment
 - __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
 - __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.equipment.network.switch.PoESwitch
+## bob.equipment.network.switch.PowerOverEthernetSwitch
 - __gt__(self, other: 'Node') -> 'Node'  —  This node contains some other node.
 - __iadd__(self, role: 'EnumerationKind') -> 'Node'  —  Add a role to an equipment
 - __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
@@ -3309,12 +3099,6 @@ This page is generated from the codebase. It lists operator overloads (dunder me
 - __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
 - __matmul__(self, other: 'Any') -> 'Any'  —  Add an external reference to the node property @ ref
 - __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.properties.setpoint.Setpoint
-- __gt__(self, value, /)  —  Return self>value.
-- __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
-- __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
-- __matmul__(self, other: 'Any') -> 'Any'  —  Add an external reference to the node property @ ref
-- __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
 ## bob.properties.states.DaylightDetected
 - __gt__(self, value, /)  —  Return self>value.
 - __iadd__(self, other: 'Any') -> 'Any'  —  Add something (aspect, role...) to the node prop += aspect
@@ -3411,7 +3195,7 @@ This page is generated from the codebase. It lists operator overloads (dunder me
 - __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
 - __matmul__(self, other: 'Any') -> 'Any'  —  Add an external reference to the node property @ ref
 - __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.sensor.electricity.CurrentSensor
+## bob.sensor.electricity.ElectricCurrentSensor
 - __gt__(self, other: 'Node') -> 'Node'  —  This node contains some other node.
 - __iadd__(self, role: 'EnumerationKind') -> 'Node'  —  Add a role to an equipment
 - __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
@@ -3509,7 +3293,7 @@ This page is generated from the codebase. It lists operator overloads (dunder me
 - __iadd__(self, role: 'EnumerationKind') -> 'Node'  —  Add a role to an equipment
 - __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.
 - __rshift__(self, other: 'Any') -> 'Any'  —  Build a connection from this thing to another thing.
-## bob.sensor.motion.OccupantCounterSensor
+## bob.sensor.motion.OccupantCountSensor
 - __gt__(self, other: 'Node') -> 'Node'  —  This node contains some other node.
 - __iadd__(self, role: 'EnumerationKind') -> 'Node'  —  Add a role to an equipment
 - __lshift__(self, other: 'Any') -> 'Any'  —  Build a connection to this thing from another thing.

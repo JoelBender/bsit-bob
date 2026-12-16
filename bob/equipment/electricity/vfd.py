@@ -1,24 +1,14 @@
-from typing import Dict, Optional
-
 from rdflib import URIRef
 
 from ...connections.electricity import (
     ElectricalInletConnectionPoint,
     ElectricalOutletConnectionPoint,
 )
-from ...core import (
-    S223,
-    SCRATCH,
-    logging,
-)
-from ...equipment.electricity import _VFD
-from ...template import configure_relations, template_update
-
-# logging
-_log = logging.getLogger(__name__)
+from ...core import BOB, S223
+from . import _ElectricalEquipment
 
 # namespace
-_namespace = SCRATCH
+_namespace = BOB
 
 
 vfd_template = {
@@ -27,17 +17,13 @@ vfd_template = {
         "electricalOutlet": ElectricalOutletConnectionPoint,
     },
     "properties": {},
-    "parts": {},
 }
 
 
-class VFD(_VFD):
-    _class_iri: URIRef = S223.VariableFrequencyDrive
+class VariableFrequencyDrive(_ElectricalEquipment):
+    """A drive that sets a motor's speed by changing the frequency and
+    voltage of the electricity it supplies to it.
+    """
 
-    def __init__(self, config: dict | None = None, **kwargs):
-        _config = template_update(vfd_template, config)
-        kwargs = {**_config.pop("params", {}), **kwargs}
-        _log.debug(f"VFD.__init__ {_config} {kwargs}")
-        _relations = _config.pop("relations", [])
-        super().__init__(_config, **kwargs)
-        configure_relations(self, _relations)
+    _class_iri: URIRef = S223.VariableFrequencyDrive
+    _template = vfd_template

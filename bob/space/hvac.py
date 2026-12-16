@@ -1,9 +1,7 @@
 from bob.connections.air import (
     AirBidirectionalConnectionPoint,
     AirInletConnectionPoint,
-    AirInletZoneConnectionPoint,
     AirOutletConnectionPoint,
-    AirOutletZoneConnectionPoint,
 )
 from bob.properties import (
     AirChangePerHour,
@@ -48,10 +46,6 @@ class HVACSpace(DomainSpace):
 class HVACZone(Zone):
     _class_iri = BOB.HVACZone
     hasDomain = Domain.HVAC
-
-    # Connection points
-    airInlet: AirInletZoneConnectionPoint
-    airOutlet: AirOutletZoneConnectionPoint
 
     # Properties
     occupancy: OccupancyStatus

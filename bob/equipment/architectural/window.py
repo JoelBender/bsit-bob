@@ -14,3 +14,11 @@ class Window(Equipment):
     outdoor: AirOutletConnectionPoint
     naturalLightInlet: LightVisibleInletConnectionPoint
     naturalLightOutlet: LightVisibleOutletConnectionPoint
+
+
+class WindowShade(Equipment):
+    """A blind, shade or screen that covers a window to cut glare, light or
+    solar heat.  Add connection points for a motorized shade.
+    """
+
+    _class_iri = S223.WindowShade

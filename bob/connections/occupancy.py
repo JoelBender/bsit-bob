@@ -4,11 +4,8 @@ from ..core import (
     Connection,
     ConnectionPoint,
     InletConnectionPoint,
-    InletZoneConnectionPoint,
     Medium,
     OutletConnectionPoint,
-    OutletZoneConnectionPoint,
-    ZoneConnectionPoint,
 )
 
 _namespace = BOB
@@ -29,20 +26,3 @@ class OccupancyInletConnectionPoint(OccupancyConnectionPoint, InletConnectionPoi
 
 class OccupancyOutletConnectionPoint(OccupancyConnectionPoint, OutletConnectionPoint):
     _class_iri = S223.OutletConnectionPoint
-
-
-class OccupancyZoneConnectionPoint(ZoneConnectionPoint):
-    hasMedium: Medium
-    _class_iri = S223.ZoneConnectionPoint
-
-
-class OccupancyInletZoneConnectionPoint(
-    OccupancyZoneConnectionPoint, InletZoneConnectionPoint,
-):
-    _class_iri = BOB.InletZoneConnectionPoint
-
-
-class OccupancyOutletZoneConnectionPoint(
-    OccupancyZoneConnectionPoint, OutletZoneConnectionPoint,
-):
-    _class_iri = BOB.OutletZoneConnectionPoint

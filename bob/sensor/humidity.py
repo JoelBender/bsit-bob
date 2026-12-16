@@ -20,7 +20,7 @@ _namespace = BOB
 
 
 class HumiditySetpoint(Setpoint):
-    _class_iri = S223.Setpoint
+    _class_iri = BOB.HumiditySetpoint
     hasQuantityKind: URIRef = QUANTITYKIND.RelativeHumidity
     hasUnit: URIRef = UNIT.PERCENT_RH
 

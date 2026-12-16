@@ -17,5 +17,4 @@ class LightingSpace(DomainSpace):
 class LightingZone(Zone):
     _class_iri = BOB.LightingZone
     hasDomain = Domain.Lighting
-    # lightInlet: LightVisibleInletZoneConnectionPoint
     occupancy: PropertyReference  # promoted from a space

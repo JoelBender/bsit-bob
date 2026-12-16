@@ -56,6 +56,41 @@ Base for external references; attach with property @ ref.
 ### EnumerationKind(Node)
 Lightweight “class factory” for enumerations (Medium, Role, Domain, etc.)
 
+#### Python classes vs RDF classes
+"Class" means different things on the two sides of bob, and enumerations are
+where they part ways:
+
+| In Python | In RDF | Example |
+|---|---|---|
+| a class | a class, named by its `_class_iri` | `Damper` → `s223:Damper` |
+| an instance of that class | an instance (`rdf:type`) | `Damper(label="d1")` → `ex:d1 a s223:Damper` |
+| an instance of an `EnumerationKind` class | a **class** | `CH4` → `s223:Constituent-CH4`, an `rdfs:Class` below `s223:Medium-Constituent` |
+
+The last row is a pun. In RDF one IRI can name an individual and a class at
+the same time, and 223 uses that for its enumerations: a value such as
+`s223:Constituent-CH4` is both something a medium can be (an individual) and a
+class with a place in a hierarchy, `rdfs:subClassOf s223:Medium-Constituent`.
+bob builds each enumeration value as a Python object, so it can be passed
+around as a value (`ofConstituent=CH4`, `hasMedium = Water.ChilledWater`), and
+writes the class side into the schema graph: the value is typed `rdfs:Class`,
+`sh:NodeShape` and itself, and made a subclass of each of its ancestors. A
+child's IRI is its parent's name and its own joined by a hyphen, so
+`Water("ChilledWater")` is `s223:Water-ChilledWater`.
+
+A few consequences worth knowing:
+- An enumeration value is never a Python subclass of its parent: `CH4` is an
+  instance of the Python class `Constituent` (`isinstance(CH4, Constituent)`),
+  and its parent is the value `Medium.Constituent` (`CH4._parent`).
+- The Python class and the RDF class can come apart. The Python class
+  `Constituent` is only the factory for constituents and has no RDF class of
+  its own (`_class_iri = None`); the RDF class `s223:Medium-Constituent` is the
+  Python *instance* `Medium.Constituent`.
+- Enumeration values are typed `s223:EnumerationKind` through the Python
+  class, like any other bob object is typed through its class.
+- The schema graph leaves out statements about terms in the s223 namespace,
+  because the standard defines them; bob writes the class side only for
+  values it adds itself, such as the `p223:` ones.
+
 ## Namespaces in Bob
 - S223, P223, SCRATCH, BOB, EX, G36, QUDT, QUANTITYKIND, UNIT, BRICK, SCHEMAORG are pre-bound via bind_namespace.
 - Class _class_iri and property IRIs are auto-derived from namespaces unless explicitly set.

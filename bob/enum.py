@@ -1,5 +1,4 @@
 from .core import (
-    G36,
     P223,
     QUANTITYKIND,
     S223,
@@ -254,6 +253,9 @@ Water.Steam = Steam = Water("Steam")
 # Light
 Light.Visible = Light("Visible")
 Light.Infrared = Light("Infrared")
+# signals carried by infrared light, such as over optical fiber
+Light.Infrared.Signal = InfraredSignal = Light.Infrared("Signal")
+InfraredSignal.FiberEthernet = InfraredSignal("FiberEthernet")
 Light.Ultraviolet = Light("Ultraviolet")
 Occupant = Medium("Occupant")
 
@@ -312,7 +314,7 @@ OnOff.On = OnOff("On")
 OnOff.Off = OnOff("Off")
 OnOff.Unknown = OnOff("Unknown")
 
-G36AlarmLevel = EnumerationKind("G36AlarmLevels", _alt_namespace=G36)
+G36AlarmLevel = EnumerationKind("G36AlarmLevels", _alt_namespace=P223)
 HandOffAutoEnum = EnumerationKind("HandOffAuto", _alt_namespace=P223)
 HVACOperatingMode = EnumerationKind("HVACOperatingMode")
 HVACOperatingStatus = EnumerationKind("HVACOperatingStatus")
@@ -323,7 +325,7 @@ NormalAlarmEnum = EnumerationKind("NormalAlarm", _alt_namespace=P223)
 NormalFaultEnum = EnumerationKind("NormalFault", _alt_namespace=P223)
 Occupancy = EnumerationKind("Occupancy")
 Phase = EnumerationKind("Phase")
-Position = EnumerationKind("Position")
+Position = Binary("Position")
 
 OverriddenAuto = EnumerationKind("OverriddenAuto", _alt_namespace=P223)
 ProtocolEnum = EnumerationKind("Protocol", _alt_namespace=P223)
@@ -405,17 +407,17 @@ UniversalSignalTypeEnum.Incremental = BinarySignalTypeEnum(
     "Incremental", _alt_namespace=P223,
 )
 
-G36AlarmLevel.Level1 = EnumerationKind(
-    "Level1", comment="Life Safetey Message", _alt_namespace=G36,
+G36AlarmLevel.Level1 = G36AlarmLevel(
+    "Level1", comment="Life Safety Message", _alt_namespace=P223,
 )
-G36AlarmLevel.Level2 = EnumerationKind(
-    "Level2", comment="Critical Equipment Message", _alt_namespace=G36,
+G36AlarmLevel.Level2 = G36AlarmLevel(
+    "Level2", comment="Critical Equipment Message", _alt_namespace=P223,
 )
-G36AlarmLevel.Level3 = EnumerationKind(
-    "Level3", comment="Urgent Message", _alt_namespace=G36,
+G36AlarmLevel.Level3 = G36AlarmLevel(
+    "Level3", comment="Urgent Message", _alt_namespace=P223,
 )
-G36AlarmLevel.Level4 = EnumerationKind(
-    "Level4", comment="Normal Message", _alt_namespace=G36,
+G36AlarmLevel.Level4 = G36AlarmLevel(
+    "Level4", comment="Normal Message", _alt_namespace=P223,
 )
 
 HandOffAutoEnum.Hand = HandOffAutoEnum("Hand", _alt_namespace=P223)

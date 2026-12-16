@@ -8,6 +8,7 @@ __all__ = ["ConnectionPoint", "EnumerationKind", "Equipment", "Graph", "Node", "
 
 # Base Node class
 class Node:
+    _class_iri: URIRef | None
     _node_iri: URIRef
     _data_graph: Graph
     _schema_graph: Graph
@@ -47,11 +48,9 @@ class BidirectionalConnectionPoint(ConnectionPoint):
     def __init__(self, **kwargs: Any) -> None: ...
 
 class InletConnectionPoint(ConnectionPoint):
-    _class_iri: URIRef
     def __init__(self, **kwargs: Any) -> None: ...
 
 class OutletConnectionPoint(ConnectionPoint):
-    _class_iri: URIRef
     def __init__(self, **kwargs: Any) -> None: ...
 
 class BoundaryConnectionPoint(ConnectionPoint):
@@ -85,48 +84,33 @@ class Function(_Function):
     def hasInput(self, *args: Any, **kwargs: Any) -> Any: ...
     def hasOutput(self, *args: Any, **kwargs: Any) -> Any: ...
 
-class Setpoint(Property):
+class Setpoint(QuantifiableProperty):
+    hasDeadband: Any
     def __init__(self, **kwargs: Any) -> None: ...
 
 # Constants and flags
 INCLUDE_INVERSE: Any
 SCRATCH: Any
 
-# Missing system connection points
-class InletSystemConnectionPoint(ConnectionPoint):
-    def __init__(self, **kwargs: Any) -> None: ...
-
-class OutletSystemConnectionPoint(ConnectionPoint):
-    def __init__(self, **kwargs: Any) -> None: ...
-
-class ZoneConnectionPoint(ConnectionPoint):
-    def __init__(self, **kwargs: Any) -> None: ...
-
-class InletZoneConnectionPoint(ZoneConnectionPoint):
-    def __init__(self, **kwargs: Any) -> None: ...
-
-class OutletZoneConnectionPoint(ZoneConnectionPoint):
-    def __init__(self, **kwargs: Any) -> None: ...
-
 # Container and Equipment classes
 class Container(Node):
     def __init__(self, **kwargs: Any) -> None: ...
 
 class Connectable(Node):
-    _class_iri: URIRef
     _connection_points: dict[str, ConnectionPoint]
     def __init__(self, **kwargs: Any) -> None: ...
 
 class Equipment(Container, Connectable):
-    _class_iri: URIRef
     hasPhysicalLocation: Any  # PhysicalSpace
     def __init__(self, **kwargs: Any) -> None: ...
 
 class PhysicalSpace(Container):
-    _class_iri: URIRef
     def __init__(self, **kwargs: Any) -> None: ...
 
 class Zone(PhysicalSpace):
+    def __init__(self, **kwargs: Any) -> None: ...
+
+class ZoneGroup(Container):
     def __init__(self, **kwargs: Any) -> None: ...
 
 class DomainSpace(PhysicalSpace):
@@ -143,7 +127,6 @@ class System(Container):
 
 class Connection(Node):
     hasMedium: Any
-    _class_iri: URIRef
     def __init__(self, **kwargs: Any) -> None: ...
 
 # EnumerationKind and related classes
@@ -160,15 +143,6 @@ class EnumerationKind(Node):
     def add_constituent(self, constituent: Any, *args: Any, **kwargs: Any) -> None: ...
 
 # Define types for the dynamically created enumeration hierarchies
-class SubstanceType(EnumerationKind):
-    Medium: Any  # MediumType
-    Particle: Any  # Particulate
-
-class MediumType(EnumerationKind):
-    Constituent: Any  # This is the Constituent class
-    Mix: Any
-    ThermalContact: Any
-
 class RoleType(EnumerationKind):
     ...
 
@@ -190,6 +164,7 @@ BOB: NamespaceType
 S223: NamespaceType
 P223: NamespaceType
 G36: NamespaceType
+STANDARD_NAMESPACES: tuple[str, ...]
 QUANTITYKIND: NamespaceType
 UNIT: NamespaceType
 
@@ -198,8 +173,10 @@ data_graph: Graph
 schema_graph: Graph
 
 # Variables that are dynamically created as EnumerationKind instances
-Substance: SubstanceType  # EnumerationKind instance
-Medium: MediumType  # EnumerationKind instance
+# Substance and Medium are EnumerationKind instances that bob also uses as
+# classes in annotations (hasMedium: Medium), so they are aliases of Any
+Substance: TypeAlias = Any
+Medium: TypeAlias = Any
 Domain: DomainType  # EnumerationKind instance
 
 # Medium instances

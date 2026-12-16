@@ -42,6 +42,8 @@ def test_electricity_attributes() -> None:
 
     print(f"110V AC: {voltage_110}")
     print(f"120V AC: {voltage_120}")
+    print(f"AC: {ac_base}")
+    print(f"DC: {dc_base}")
     print(f"12V DC: {dc12v}")
     print(f"24V DC: {dc24v}")
 

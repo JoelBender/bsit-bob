@@ -1,7 +1,7 @@
 """Physical Space subclasses, see also Real Estate Core.
 """
 
-from ..core import BOB, PhysicalSpace
+from ..core import BOB, S223, PhysicalSpace
 from ..properties.physical import Area
 
 _namespace = BOB
@@ -16,6 +16,15 @@ class Building(PhysicalSpace):
 
 
 class Roof(PhysicalSpace):
+    area: Area
+
+
+class OutdoorPhysicalSpace(PhysicalSpace):
+    """A physical space outside of any building, such as a courtyard or the
+    area around a building.
+    """
+
+    _class_iri = S223.OutdoorPhysicalSpace
     area: Area
 
 

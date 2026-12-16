@@ -182,6 +182,7 @@ Glycol: Any
 Microwave: Any
 RF: Any
 Signal: Any
+InfraredSignal: Any
 
 # Additional enum classes that are imported by various modules
 Motion: TypeAlias = Any
