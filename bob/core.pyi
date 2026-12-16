@@ -85,7 +85,8 @@ class Function(_Function):
     def hasInput(self, *args: Any, **kwargs: Any) -> Any: ...
     def hasOutput(self, *args: Any, **kwargs: Any) -> Any: ...
 
-class Setpoint(Property):
+class Setpoint(QuantifiableProperty):
+    hasDeadband: Any
     def __init__(self, **kwargs: Any) -> None: ...
 
 # Constants and flags
