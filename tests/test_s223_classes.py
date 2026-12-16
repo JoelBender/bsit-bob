@@ -163,7 +163,7 @@ from bob.equipment.plumbing.fixture import Bathtub, FlushToilet, Shower, Sink, W
 from bob.equipment.plumbing.valve import Drain, Faucet
 from bob.externalreference.bacnet import BACnetExternalReference
 from bob.functions import Function
-from bob.producer.g36 import G36Zone, G36ZoneGroup
+from bob.producer import g36 as g36_producer
 from bob.sensor.electricity import ElectricCurrentSensor, VoltageSensor
 from bob.sensor.flow import AirFlowSensor, FlowSensor, WaterFlowSensor
 from bob.sensor.gas import CO2Sensor, ConcentrationSensor
@@ -203,7 +203,8 @@ def with_kwargs(cls: type[Node], **kwargs) -> Callable[[], Node]:
 
 def _name(cls: type[Node]) -> str:
     """The class name, qualified for the g36 classes that share s223 names."""
-    return f"g36.{cls.__name__}" if cls.__module__ == g36.__name__ else cls.__name__
+    g36_modules = (g36.__name__, g36_producer.__name__)
+    return f"g36.{cls.__name__}" if cls.__module__ in g36_modules else cls.__name__
 
 
 def row(cls: type[Node], iri: URIRef, build: Callable[[], Node] | None = None, **marks):
@@ -298,8 +299,8 @@ SAME_NAMED = [
     row(g36.HotWaterCoil, G36.HotWaterCoil),
     row(g36.HotWaterValve, G36.HotWaterValve),
     row(g36.TwoPositionDamper, G36.TwoPositionDamper),
-    row(G36Zone, G36.Zone),
-    row(G36ZoneGroup, G36.ZoneGroup),
+    row(g36_producer.Zone, G36.Zone),
+    row(g36_producer.ZoneGroup, G36.ZoneGroup),
     row(GaugePressureSensor, S223.GaugePressureSensor, with_kwargs(GaugePressureSensor, hasUnit=UNIT.PA, ofMedium=Air)),
     row(Generator, S223.Generator),
     row(GroundToAirHeatPump, S223.GroundToAirHeatPump),
@@ -420,8 +421,8 @@ ANCESTORS = [
     also(ElectricalHeatingCoil, S223.ElectricResistanceElement),
     also(ImmersedResistanceHeaterElement, S223.ElectricResistanceElement),
     also(g36.FanWithVFD, G36.Fan),
-    also(G36ZoneGroup, S223.ZoneGroup),
-    also(G36Zone, S223.Zone),
+    also(g36_producer.ZoneGroup, S223.ZoneGroup),
+    also(g36_producer.Zone, S223.Zone),
     also(ElectricalConnection, S223.Conductor),
     also(Electricity_480VLL_3Ph_60HzConnection, S223.Conductor),
     also(

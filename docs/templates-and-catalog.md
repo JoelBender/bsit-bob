@@ -109,7 +109,7 @@ How parsing works (config_from_yaml)
 - Resolves class names to Python classes with get_class_from_name("Fan"), etc.
   - A bare name finds the s223 class. The Guideline 36 classes share names
     with the s223 classes they extend, so name them with a g36 prefix, such
-    as "g36.Fan" or "g36.TwoPositionDamper".
+    as "g36.Fan", "g36.TwoPositionDamper" or "g36.Zone".
 - Collects entities into categories:
   - "equipment", "properties", "sensors", "connections", "junctions", "cp"
 - Keeps plain-text values for known text fields (label, comment, hasValue, …)

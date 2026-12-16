@@ -5,13 +5,8 @@ import typing as t
 
 import bob
 
-from .core import UNIT, Substance
+from .core import G36, UNIT, Substance
 from .enum import Constituent, Medium, Particulate
-
-# The g36 classes have the names of the s223 classes they extend, such as
-# Fan, so a bare name in a template finds the s223 class, and "g36.<Name>"
-# finds the g36 class.
-G36_MODULE = "bob.equipment.g36"
 
 class_cache: dict[str, type] = {}
 module_cache: dict[str, list[str]] = {}
@@ -48,6 +43,30 @@ def load_modules(module = bob, force: bool = False) -> None:
         module_cache[module.__name__] = get_modules_from(module.__name__)
 
 
+def is_g36_class(obj: t.Any) -> bool:
+    """A class for a g36 class of the standard.  These have the names of the
+    s223 classes they extend, such as Fan and Zone, so a bare name in a
+    template finds the s223 class, and "g36.<Name>" finds the g36 class.
+    """
+    return inspect.isclass(obj) and str(vars(obj).get("_class_iri", "")).startswith(
+        str(G36),
+    )
+
+
+def get_g36_class(classname: str) -> type:
+    """The class for the g36 class named classname, wherever bob defines it."""
+    load_modules(bob)
+    for each in module_cache[bob.__name__]:
+        try:
+            submodule = importlib.import_module(each)
+        except ImportError:
+            continue
+        obj = vars(submodule).get(classname)
+        if is_g36_class(obj) and obj.__module__ == each:
+            return obj  # type: ignore[return-value]
+    raise TypeError(f"Class g36.{classname} not found in {bob.__name__}")
+
+
 def get_class_from_name(classname: str | None = None, module = bob) -> t.Any:
     global class_cache
     global module_cache
@@ -73,18 +92,14 @@ def get_class_from_name(classname: str | None = None, module = bob) -> t.Any:
         if _super == "Constituent":
             return getattr(Constituent,classname)  # type: ignore
         if _super == "g36":
-            g36_class = vars(importlib.import_module(G36_MODULE)).get(classname)
-            if not inspect.isclass(g36_class) or g36_class.__module__ != G36_MODULE:
-                raise TypeError(f"Class g36.{classname} not found in {G36_MODULE}")
-            return g36_class
+            class_cache[f"g36.{classname}"] = get_g36_class(classname)
+            return class_cache[f"g36.{classname}"]
 
     if "|" in classname:
         _module, classname = classname.split("|")
         module = importlib.import_module(_module)  # type: ignore
     load_modules(module)
     for each in module_cache[module.__name__]:
-        if each == G36_MODULE:
-            continue
         try:
             submodule = importlib.import_module(f"{each}")
         except ImportError:
@@ -97,7 +112,7 @@ def get_class_from_name(classname: str | None = None, module = bob) -> t.Any:
                 _class = getattr(importlib.import_module(f"{submodule.__name__}"), name)
                 enum_cache[name] = _class
 
-            if inspect.isclass(obj):
+            if inspect.isclass(obj) and not is_g36_class(obj):
                 if name == classname:
                     if _super is not None:
                         _key = f"{_super}.{classname}"

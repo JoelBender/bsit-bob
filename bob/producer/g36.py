@@ -5,9 +5,9 @@ from ..core import (
     BOB,
     G36,
     Domain,
-    Zone,
-    ZoneGroup,
 )
+from ..core import Zone as _Zone
+from ..core import ZoneGroup as _ZoneGroup
 from ..sensor.flow import FlowSetpoint
 from ..sensor.temperature import TemperatureSetpoint
 from ..template import template_update
@@ -115,14 +115,14 @@ class G36VAVCoolingOnly0(G36Sequence):
         super().__init__(comment=comment, **kwargs)
 
 
-class G36ZoneGroup(ZoneGroup):
+class ZoneGroup(_ZoneGroup):
     """A group of HVAC zones, as Guideline 36 uses them."""
 
     _class_iri = G36.ZoneGroup
     hasDomain = Domain.HVAC  # type: ignore[attr-defined]
 
 
-class G36Zone(Zone):
+class Zone(_Zone):
     """An HVAC zone, as Guideline 36 uses it.  Guideline 36 also expects its
     temperature, occupancy and other properties to be modeled.
     """
