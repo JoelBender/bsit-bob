@@ -213,6 +213,8 @@ def configure_relations(
             source.add_property(target)
         elif operator == "observes":
             source.observes = target
+        elif operator == "actuates":
+            source.actuates(target)
 
 
 class SystemFromTemplate(System):
@@ -557,6 +559,9 @@ def config_from_yaml(yaml_file: str | Path | dict = ""):
         if re.match(r".*_observes$", key) and isinstance(value, list):
             for _connection in value:
                 add_to_relation_dict(_connection, "observes", separator=" -> ")
+        if re.match(r".*_actuates$", key) and isinstance(value, list):
+            for _connection in value:
+                add_to_relation_dict(_connection, "actuates", separator=" -> ")
 
     # observation location
     observation_location = yaml_content.get("sensors_observation_location", [])

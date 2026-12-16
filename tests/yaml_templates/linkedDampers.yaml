@@ -1,0 +1,18 @@
+name: linked_dampers
+template_class: Equipment
+params:
+    label: Economizer dampers
+    comment: Exhaust air and mixed air dampers on one linkage
+equipment:
+    EADPR:
+        class: Damper
+        comment: Exhaust air damper
+    MADPR:
+        class: Damper
+        comment: Mixed air damper
+    ACT:
+        class: Actuator
+        comment: Moves both dampers through the linkage
+equipment_actuates:
+    - ACT -> EADPR
+    - ACT -> MADPR

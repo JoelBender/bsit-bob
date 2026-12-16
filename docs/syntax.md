@@ -44,6 +44,18 @@ YAML uses a single operator "->" for all directional relations to keep templates
       - SAT_Sensor -> AHU.supplyAirTemperature
     ```
 
+- <name>_actuates (e.g. equipment_actuates)
+  - Actuator moves equipment: Actuator -> Equipment.
+  - One actuator can move several pieces of equipment, such as dampers on
+    the same linkage; list each one.
+  - Equivalent Python: actuator.actuates(equipment)
+  - Example:
+    ```yaml
+    equipment_actuates:
+      - ACT -> EADPR
+      - ACT -> MADPR
+    ```
+
 - internal_references / external_references
   - Map a source property to an internal/external reference: Source -> Target.
   - Example:
