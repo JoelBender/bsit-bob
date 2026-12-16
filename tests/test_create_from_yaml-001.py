@@ -1,6 +1,7 @@
 from pathlib import Path
 
-from bob.core import bind_model_namespace
+from bob.connections.electricity import Electricity_600VLL_3Ph_60HzInletConnectionPoint
+from bob.core import S223, bind_model_namespace
 from bob.template import (
     EquipmentFromTemplate,
     config_from_yaml,
@@ -15,3 +16,10 @@ def test_create_equipment_with_junction_from_yaml(bob_fixture):
     c = config_from_yaml(str(yaml_path))
 
     ahu = EquipmentFromTemplate(config=c)
+
+    # one electrical inlet, the one from the template, which the fan's maps to
+    cps = set(ahu._data_graph.objects(ahu._node_iri, S223.hasConnectionPoint))
+    assert len(cps) == 3
+    assert isinstance(ahu.electricalInlet, Electricity_600VLL_3Ph_60HzInletConnectionPoint)
+    assert ahu.electricalInlet._node_iri in cps
+    assert (ahu["TheFan"].electricalInlet._node_iri, S223.mapsTo, ahu.electricalInlet._node_iri) in ahu._data_graph

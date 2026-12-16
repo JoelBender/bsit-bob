@@ -4,7 +4,7 @@ params:
     label: Fan in a duct
     comment: Just a Fan in a duct
 cp:
-    electricityInlet:  Electricity_600VLL_3Ph_60HzInletConnectionPoint
+    electricalInlet: Electricity_600VLL_3Ph_60HzInletConnectionPoint
 junctions:
     TheDuctBefore:
         class: Junction
@@ -32,3 +32,4 @@ air_connections:
 mapsTo:
     - TheDuctBefore.airIn -> airInlet
     - TheDuctAfter.airOut -> airOutlet
+    - TheFan.electricalInlet -> electricalInlet
