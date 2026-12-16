@@ -180,13 +180,13 @@ class SchemaGraph(Graph):
     def add(self, triple: tuple[Any, Any, Any]) -> Any:
         """Add a triple to the schema graph for statements about things in the
         model being build (like subtypes of an equipment) but not about things
-        in the S223 namespace.
+        the standard defines, in the S223 and G36 namespaces.
         """
         # _log.debug(f"SchemaGraph.add {triple}")
         subj, pred, obj = triple
 
-        # exclude the schema content in the S223 namespace by default
-        if subj.startswith(S223):  # and (not isinstance(obj, BNode)):
+        # exclude the schema content in the standard's namespaces by default
+        if str(subj).startswith(STANDARD_NAMESPACES):
             return self
 
         # passes the tests
@@ -233,6 +233,11 @@ EX = bind_namespace("ex", os.getenv("BOB_EX", prefixes["ex"]))
 
 # This namespace is used for all related logics in Guideline 36
 G36 = bind_namespace("g36", prefixes["g36"])
+
+# the standard defines the classes in these namespaces, so bob doesn't
+# restate them in its schema graph (compare with str.startswith, rdflib's
+# URIRef.startswith doesn't accept a tuple)
+STANDARD_NAMESPACES = (str(S223), str(G36))
 
 # everything in this module belongs in the standard
 _namespace = S223
@@ -655,7 +660,9 @@ class Node(metaclass=NodeMetaclass):
 
             # create a property restriction for the attribute
             sh_property: BNode | None = None
-            if cls._class_iri is not None and not cls._class_iri.startswith(S223):
+            if cls._class_iri is not None and not str(cls._class_iri).startswith(
+                STANDARD_NAMESPACES,
+            ):
                 sh_property = BNode()
                 cls._schema_graph.add((sh_property, RDF.type, SH.PropertyShape))
                 cls._schema_graph.add((sh_property, SH.path, attr_uriref))

@@ -174,6 +174,7 @@ BOB: NamespaceType
 S223: NamespaceType
 P223: NamespaceType
 G36: NamespaceType
+STANDARD_NAMESPACES: tuple[str, ...]
 QUANTITYKIND: NamespaceType
 UNIT: NamespaceType
 
