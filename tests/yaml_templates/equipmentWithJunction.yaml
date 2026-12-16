@@ -1,9 +1,11 @@
 name: FanInADuct
-template_class: Fan
+template_class: Equipment
 params: 
     label: Fan in a duct
     comment: Just a Fan in a duct
 cp:
+    airInlet: AirInletConnectionPoint
+    airOutlet: AirOutletConnectionPoint
     electricalInlet: Electricity_600VLL_3Ph_60HzInletConnectionPoint
 junctions:
     TheDuctBefore:
